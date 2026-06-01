@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-800 antialiased;
+  }
+  .font-display { font-family: 'Fraunces', Georgia, serif; }
+}
+
+/* Landing page entrance animations */
+.landing .reveal { opacity: 0; transform: translateY(16px); animation: reveal-up 0.7s cubic-bezier(0.22,1,0.36,1) forwards; }
+.landing .reveal-1 { animation-delay: 0.05s; }
+.landing .reveal-2 { animation-delay: 0.15s; }
+.landing .reveal-3 { animation-delay: 0.28s; }
+.landing .reveal-4 { animation-delay: 0.42s; }
+.landing .reveal-5 { animation-delay: 0.56s; }
+@keyframes reveal-up { to { opacity: 1; transform: translateY(0); } }
+
+@layer components {
+  .card {
+    @apply bg-white rounded-xl border border-slate-200 shadow-sm;
+  }
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-navy text-white hover:bg-navy-800 focus:ring-navy;
+  }
+  .btn-accent {
+    @apply btn bg-accent text-white hover:brightness-110 focus:ring-accent;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-slate-600 hover:bg-slate-100;
+  }
+  .btn-outline {
+    @apply btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-50;
+  }
+  .input {
+    @apply w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-navy focus:ring-1 focus:ring-navy outline-none;
+  }
+  .label {
+    @apply block text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1;
+  }
+}
