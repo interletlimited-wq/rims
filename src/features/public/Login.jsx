@@ -5,6 +5,16 @@ import { ArrowRight, KeyRound } from "lucide-react";
 
 const roleHome = { government: "/government", university: "/university", innovator: "/innovator", hub: "/hub", receiver: "/receiver", committee: "/committee", manager: "/hub" };
 
+// Representative accounts for the evaluation panel — one per console.
+const DEMO_CARDS = [
+  { id: "acct_gov", label: "Government / STI" },
+  { id: "acct_uni_mak", label: "University Admin" },
+  { id: "acct_inv", label: "Innovator" },
+  { id: "acct_hub", label: "Hub Manager" },
+  { id: "acct_receiver", label: "Application Receiver" },
+  { id: "acct_com_chair", label: "Review Committee" },
+];
+
 export default function Login() {
   const { state, dispatch } = useStore();
   const navigate = useNavigate();
@@ -43,25 +53,45 @@ export default function Login() {
       <p className="text-sm text-slate-500 mt-5 text-center">
         No account? <Link to="/register" className="text-navy font-semibold hover:underline">Register</Link>
       </p>
-      <div className="mt-8 border-t border-slate-200 pt-5">
-        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-400 mb-2">
-          <KeyRound size={13} /> Demo accounts
+      <div className="mt-8 border-t border-hairline pt-5">
+        <div className="flex items-center gap-2 text-[13px] font-semibold text-ink mb-1">
+          <KeyRound size={14} /> Demo accounts for evaluation
         </div>
-        <select
-          className="input"
-          defaultValue=""
-          onChange={(e) => { const a = state.accounts.find((x) => x.id === e.target.value); if (a) quick(a); }}
-        >
-          <option value="" disabled>Select an account to log in…</option>
-          {Object.entries(state.accounts.reduce((g, a) => { (g[a.role] = g[a.role] || []).push(a); return g; }, {})).map(([role, accts]) => (
-            <optgroup key={role} label={role.toUpperCase()}>
-              {accts.map((a) => (
-                <option key={a.id} value={a.id}>{a.name} - {a.email} ({a.password})</option>
-              ))}
-            </optgroup>
-          ))}
-        </select>
-        <p className="text-xs text-slate-400 mt-2">Selecting an account logs you in immediately.</p>
+        <p className="text-xs text-secondary mb-3">Click any card to sign in — no password needed.</p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          {DEMO_CARDS.map((card) => {
+            const a = state.accounts.find((x) => x.id === card.id);
+            if (!a) return null;
+            return (
+              <button key={card.id} type="button" onClick={() => quick(a)}
+                className="text-left rounded-[2px] border border-hairline p-3 hover:border-navy hover:bg-navy-50 transition group">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm font-semibold text-ink">{card.label}</span>
+                  <ArrowRight size={14} className="text-muted group-hover:text-navy" />
+                </div>
+                <div className="text-xs text-secondary mt-0.5 truncate">{a.name}</div>
+                <div className="text-xs text-muted mt-0.5 font-mono truncate">{a.email}</div>
+              </button>
+            );
+          })}
+        </div>
+        <details className="mt-3">
+          <summary className="text-xs text-secondary cursor-pointer hover:text-navy">All demo accounts and passwords</summary>
+          <select
+            className="input mt-2"
+            defaultValue=""
+            onChange={(e) => { const a = state.accounts.find((x) => x.id === e.target.value); if (a) quick(a); }}
+          >
+            <option value="" disabled>Select an account to sign in…</option>
+            {Object.entries(state.accounts.reduce((g, a) => { (g[a.role] = g[a.role] || []).push(a); return g; }, {})).map(([role, accts]) => (
+              <optgroup key={role} label={role.toUpperCase()}>
+                {accts.map((a) => (
+                  <option key={a.id} value={a.id}>{a.name} - {a.email} ({a.password})</option>
+                ))}
+              </optgroup>
+            ))}
+          </select>
+        </details>
       </div>
     </AuthLayout>
   );

@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useStore } from "../../store/store";
 import {
   Landmark, Building2, Lightbulb, Compass, ArrowRight,
   Network, GraduationCap, Briefcase, ShieldCheck, Globe2,
@@ -19,6 +20,12 @@ const actors = [
 ];
 
 export default function LandingPage() {
+  const { state } = useStore();
+  const stats = [
+    [String(state.hubs.length), "Regional hubs"],
+    [String(state.universities.length), "Universities"],
+    [String(state.innovators.length), "Innovators"],
+  ];
   return (
     <div className="landing min-h-screen bg-[#0c1830] text-white">
       {/* top nav - sticky */}
@@ -78,7 +85,7 @@ export default function LandingPage() {
             </div>
 
             <div className="reveal reveal-5 mt-10 flex gap-10">
-              {[["4", "Regional hubs"], ["STEM + Humanities", "Disciplines"], ["1", "Unified ecosystem"]].map(([n, l]) => (
+              {stats.map(([n, l]) => (
                 <div key={l}>
                   <div className="font-display text-xl font-semibold text-white">{n}</div>
                   <div className="text-xs text-white/50 mt-1">{l}</div>

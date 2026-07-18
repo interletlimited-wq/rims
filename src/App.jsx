@@ -9,7 +9,12 @@ import GovernmentDashboard from "./features/government/GovernmentDashboard";
 import UniversityOnboarding from "./features/government/UniversityOnboarding";
 import HubRegistration from "./features/government/HubRegistration";
 import HubOversight from "./features/government/HubOversight";
+import InnovatorApprovals from "./features/government/InnovatorApprovals";
+import CollaborationStandards from "./features/government/CollaborationStandards";
 import UniversityDashboard from "./features/university/UniversityDashboard";
+import AcademicStructure from "./features/university/AcademicStructure";
+import StaffCommittees from "./features/university/StaffCommittees";
+import Students from "./features/university/Students";
 import { InnovatorOverview, InnovatorProjects, InnovatorOpportunities } from "./features/innovator/InnovatorWorkspace";
 import ApplicationWizard from "./features/innovator/ApplicationWizard";
 import Chat from "./features/innovator/Chat";
@@ -24,7 +29,8 @@ import { HubOverview, HubMembers, HubMentorship, HubActivities, HubResources, Hu
 import ReceiverConsole from "./features/hub/ReceiverConsole";
 import CommitteeConsole from "./features/hub/CommitteeConsole";
 import ManagerDecision from "./features/hub/ManagerDecision";
-import Placeholder from "./components/Placeholder";
+import ComingSoon from "./components/ComingSoon";
+import { FlaskConical } from "lucide-react";
 
 import { useStore } from "./store/store";
 
@@ -50,14 +56,17 @@ export default function App() {
       <Route path="/government/hubs" element={<Shell><HubRegistration /></Shell>} />
       <Route path="/government/hubs/:hubId" element={<Shell><HubOversight /></Shell>} />
       <Route path="/government/onboarding" element={<Shell><UniversityOnboarding /></Shell>} />
-      <Route path="/government/approvals" element={<Shell><Placeholder title="Innovator Approvals" note="Review and approve innovators per hub." /></Shell>} />
-      <Route path="/government/standards" element={<Shell><Placeholder title="Collaboration Standards" note="Configure data sharing, IP policy, reporting and benchmarks per hub." /></Shell>} />
+      <Route path="/government/approvals" element={<Shell><InnovatorApprovals /></Shell>} />
+      <Route path="/government/standards" element={<Shell><CollaborationStandards /></Shell>} />
 
       <Route path="/university" element={<Shell><UniversityDashboard /></Shell>} />
-      <Route path="/university/structure" element={<Shell><Placeholder title="Academic Structure" note="Build colleges, schools/faculties, departments, programmes." /></Shell>} />
-      <Route path="/university/staff" element={<Shell><Placeholder title="Staff & Committees" note="Onboard lecturers/supervisors; form R&I committees." /></Shell>} />
-      <Route path="/university/students" element={<Shell><Placeholder title="Students" note="Onboard undergraduate and graduate students." /></Shell>} />
-      <Route path="/university/research" element={<Shell><Placeholder title="Research & Innovations" note="Proposal submission and committee assessment." /></Shell>} />
+      <Route path="/university/structure" element={<Shell><AcademicStructure /></Shell>} />
+      <Route path="/university/staff" element={<Shell><StaffCommittees /></Shell>} />
+      <Route path="/university/students" element={<Shell><Students /></Shell>} />
+      <Route path="/university/research" element={<Shell><ComingSoon title="Research & Innovations" icon={FlaskConical}
+        headline="Research & innovation pipeline"
+        lines={["Submit research proposals and route them through departmental, college and university committees for assessment.",
+                "Track each proposal from submission to approved, funded or published — with outcomes carried into the national ecosystem."]} /></Shell>} />
 
       <Route path="/innovator" element={<Shell><InnovatorOverview /></Shell>} />
       <Route path="/innovator/apply" element={<Shell><ApplicationWizard /></Shell>} />
