@@ -83,7 +83,7 @@ export default function CommitteeConsole() {
               {(live.review?.votes || []).length === 0 ? <p className="text-sm text-slate-400">No votes yet.</p> : (
                 <div className="space-y-2">
                   {live.review.votes.map((v, idx) => (
-                    <div key={idx} className="flex items-start justify-between rounded-lg border border-slate-200 p-2.5">
+                    <div key={idx} className="flex items-start justify-between rounded-[2px] border border-hairline p-2.5">
                       <div><div className="text-sm font-medium text-slate-700">{v.by}</div>{v.comment && <div className="text-xs text-slate-500 mt-0.5">{v.comment}</div>}</div>
                       <Badge tone={v.decision === "recommend" ? "green" : "red"}>{v.decision === "recommend" ? "Recommend" : "Not recommend"}</Badge>
                     </div>
@@ -94,7 +94,7 @@ export default function CommitteeConsole() {
 
             {/* MY VOTE (all roles vote) */}
             {!myVote(live) ? (
-              <div className="rounded-lg border border-slate-200 p-3">
+              <div className="rounded-[2px] border border-hairline p-3">
                 <label className="label">Your comment (required)</label>
                 <textarea className="input" rows={2} value={comment} onChange={(e) => setComment(e.target.value)} placeholder="Reason for your recommendation…" />
                 <div className="flex gap-2 mt-2 justify-end">
@@ -106,7 +106,7 @@ export default function CommitteeConsole() {
 
             {/* SECRETARY: attach minutes once all voted */}
             {myRole === "secretary" && (live.review?.votes || []).length >= VOTERS && (
-              <div className="rounded-lg border border-slate-200 p-3">
+              <div className="rounded-[2px] border border-hairline p-3">
                 <div className="flex items-center gap-2 text-navy font-semibold mb-2"><FileText size={16} /> Minutes (required)</div>
                 <textarea className="input" rows={3} value={minutes} onChange={(e) => setMinutes(e.target.value)} placeholder="Record the committee's deliberation and decision…" />
                 <div className="flex items-center justify-between mt-2">
@@ -118,7 +118,7 @@ export default function CommitteeConsole() {
 
             {/* CHAIR: consolidate once all voted AND minutes attached */}
             {myRole === "chair" && (live.review?.votes || []).length >= VOTERS && (
-              <div className="rounded-lg border border-slate-200 p-3">
+              <div className="rounded-[2px] border border-hairline p-3">
                 <div className="flex items-center gap-2 text-navy font-semibold mb-2"><Gavel size={16} /> Chair consolidation</div>
                 {!live.review?.minutes ? (
                   <p className="text-sm text-amber-600">Waiting for the secretary to attach minutes before you can consolidate.</p>

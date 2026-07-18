@@ -70,7 +70,7 @@ export default function ManagerDecision() {
             {/* committee summary */}
             <div>
               <div className="text-xs font-semibold text-accent mb-2">Committee outcome</div>
-              <div className="rounded-lg border border-slate-200 p-3 space-y-2">
+              <div className="rounded-[2px] border border-hairline p-3 space-y-2">
                 <div className="text-sm"><span className="text-slate-400">Tally:</span> {(live.review?.votes || []).filter((v) => v.decision === "recommend").length} recommend / {(live.review?.votes || []).filter((v) => v.decision === "not_recommend").length} not recommend</div>
                 {(live.review?.votes || []).map((v, i) => (
                   <div key={i} className="text-xs flex justify-between border-t border-slate-100 pt-1.5">
@@ -91,7 +91,7 @@ export default function ManagerDecision() {
             </div>
 
             {/* decision */}
-            <div className="rounded-lg border border-slate-200 p-3">
+            <div className="rounded-[2px] border border-hairline p-3">
               <label className="label">Decision comment (required)</label>
               <textarea className="input" rows={2} value={comment} onChange={(e) => setComment(e.target.value)} placeholder="Record your reasoning…" />
               <div className="flex gap-2 mt-2 justify-end">
