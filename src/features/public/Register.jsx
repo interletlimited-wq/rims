@@ -110,7 +110,7 @@ export default function Register() {
             <Err k="confirmPassword" />
           </div>
           {formError && <p className="text-sm text-red-600">{formError}</p>}
-          <button className="btn-primary w-full justify-center py-2.5">Create account <ArrowRight size={16} /></button>
+          <button className="btn-primary w-full justify-center py-2.5">Create Account <ArrowRight size={16} /></button>
           <p className="text-xs text-slate-400 text-center">After signing up, you'll complete a guided application to a regional hub.</p>
         </form>
       )}
@@ -119,19 +119,19 @@ export default function Register() {
         <div className="rounded-lg border border-slate-200 p-5 text-sm text-slate-600 space-y-3">
           <div className="flex items-start gap-2"><Info size={18} className="text-navy shrink-0 mt-0.5" /><p>Universities are onboarded by the <strong>Ministry of ICT &amp; National Guidance</strong>, which provisions a University Admin account.</p></div>
           <div className="text-slate-500">Contact: <span className="font-medium">admin@moict.go.ug</span></div>
-          <Link to="/login" className="btn-outline">Go to login</Link>
+          <Link to="/login" className="btn-outline">Go to Login</Link>
         </div>
       )}
 
       {type === "government" && (
         <div className="rounded-lg border border-slate-200 p-5 text-sm text-slate-600 space-y-3">
           <div className="flex items-start gap-2"><Info size={18} className="text-navy shrink-0 mt-0.5" /><p>Government / STI accounts are provisioned internally and cannot be self-registered.</p></div>
-          <Link to="/login" className="btn-outline">Go to login</Link>
+          <Link to="/login" className="btn-outline">Go to Login</Link>
         </div>
       )}
 
       <p className="text-sm text-slate-500 mt-6 text-center">
-        Already have an account? <Link to="/login" className="text-navy font-semibold hover:underline">Log in</Link>
+        Already have an account? <Link to="/login" className="text-navy font-semibold hover:underline">Log In</Link>
       </p>
     </AuthLayout>
   );

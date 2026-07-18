@@ -44,8 +44,8 @@ export default function LandingPage() {
           <Link to="/career-guidance" className="hover:text-white transition">Career Guidance</Link>
         </nav>
         <div className="flex items-center gap-2">
-          <Link to="/login" className="text-sm font-semibold text-white/80 hover:text-white px-4 py-2">Log in</Link>
-          <Link to="/register" className="btn-cta bg-accent text-white hover:brightness-110 text-sm">Get started <ArrowRight size={15} /></Link>
+          <Link to="/login" className="text-sm font-semibold text-white/80 hover:text-white px-4 py-2">Log In</Link>
+          <Link to="/register" className="btn-cta bg-accent text-white hover:brightness-110 text-sm">Get Started <ArrowRight size={15} /></Link>
         </div>
       </div>
       </header>
@@ -74,7 +74,7 @@ export default function LandingPage() {
             </p>
             <div className="reveal reveal-4 mt-7 flex flex-wrap items-center gap-3">
               <Link to="/register" className="btn-cta bg-accent text-white hover:brightness-110 px-5 py-3 text-base">
-                Create an account <ArrowRight size={18} />
+                Create Account <ArrowRight size={18} />
               </Link>
               <Link to="/login" className="btn-cta border border-white/20 text-white hover:bg-white/10 px-5 py-3 text-base">
                 Log in
@@ -152,8 +152,8 @@ export default function LandingPage() {
             effort into a coordinated national programme.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link to="/register" className="btn-cta bg-accent text-white hover:brightness-110 px-6 py-3 text-base">Get started <ArrowRight size={18} /></Link>
-            <Link to="/login" className="btn-cta border border-white/20 text-white hover:bg-white/10 px-6 py-3 text-base">Log in</Link>
+            <Link to="/register" className="btn-cta bg-accent text-white hover:brightness-110 px-6 py-3 text-base">Get Started <ArrowRight size={18} /></Link>
+            <Link to="/login" className="btn-cta border border-white/20 text-white hover:bg-white/10 px-6 py-3 text-base">Log In</Link>
           </div>
         </div>
       </section>

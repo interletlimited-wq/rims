@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useStore, selectors } from "../../store/store";
 import { PageHeader, Badge, Modal, EmptyState } from "../../components/ui";
-import { fmtDate } from "../../lib/helpers";
+import { fmtDate, fmtDateTime } from "../../lib/helpers";
 import { Video, Plus, Calendar, Clock, Users2, Trash2, Zap, X, Check, Search } from "lucide-react";
 
 export default function Meetings() {
@@ -47,7 +47,7 @@ export default function Meetings() {
       <div className="flex items-start justify-between gap-3">
         <div>
           <div className="font-semibold text-slate-800 flex items-center gap-2">{m.instant && <Zap size={15} className="text-accent" />}{m.title}</div>
-          {m.when && <div className="text-xs text-slate-500 flex items-center gap-1 mt-1"><Calendar size={12} /> {fmtDate(m.when)} · {new Date(m.when).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</div>}
+          {m.when && <div className="text-xs text-slate-500 flex items-center gap-1 mt-1"><Calendar size={12} /> {fmtDateTime(m.when)}</div>}
           {m.agenda && <p className="text-sm text-slate-500 mt-2">{m.agenda}</p>}
           <div className="text-xs text-slate-400 mt-2 flex items-center gap-1"><Users2 size={12} /> {[me.id === m.hostId ? "You (host)" : nameOf(m.hostId), ...(m.attendees || []).map(nameOf), ...(m.externals || [])].join(", ")}</div>
         </div>
@@ -64,11 +64,11 @@ export default function Meetings() {
       <PageHeader title="Meetings" subtitle="Schedule meetings, start instant calls, and meet with your team or external partners."
         actions={<div className="flex gap-2">
           <button className="btn-accent" onClick={instantCall}><Zap size={16} /> Instant call</button>
-          <button className="btn-primary" onClick={() => setOpen(true)}><Plus size={16} /> New meeting</button>
+          <button className="btn-primary" onClick={() => setOpen(true)}><Plus size={16} /> New Meeting</button>
         </div>} />
 
       <h2 className="font-bold text-navy mb-3 flex items-center gap-2"><Clock size={16} /> Upcoming</h2>
-      {upcoming.length === 0 ? <EmptyState title="No upcoming meetings" hint="Schedule one or start an instant call." /> : (
+      {upcoming.length === 0 ? <EmptyState icon={Calendar} title="No upcoming meetings" hint="Schedule a meeting or start an instant call." action={<button className="btn-primary" onClick={() => setOpen(true)}><Plus size={16} /> New Meeting</button>} /> : (
         <div className="grid md:grid-cols-2 gap-4 mb-8">{upcoming.map((m) => <MeetingCard key={m.id} m={m} />)}</div>
       )}
 
@@ -78,7 +78,7 @@ export default function Meetings() {
       </>)}
 
       <Modal open={open} onClose={() => setOpen(false)} title="Schedule a meeting"
-        footer={<><button className="btn-outline" onClick={() => setOpen(false)}>Cancel</button><button className="btn-primary" onClick={schedule}>Schedule</button></>}>
+        footer={<><button className="btn-ghost" onClick={() => setOpen(false)}>Cancel</button><button className="btn-primary" onClick={schedule}>Schedule</button></>}>
         <div className="space-y-4">
           <div><label className="label">Title</label><input className="input" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="e.g. Project kickoff" /></div>
           <div><label className="label">Date & time</label><input type="datetime-local" className="input" value={form.when} onChange={(e) => setForm({ ...form, when: e.target.value })} /></div>

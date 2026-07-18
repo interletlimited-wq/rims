@@ -35,7 +35,7 @@ export default function Profile() {
   return (
     <div className="max-w-4xl">
       <PageHeader title="Profile & Team" subtitle="Manage your profile and your collaborators."
-        actions={!edit ? <button className="btn-outline" onClick={() => setEdit(true)}><UserCog size={16} /> Edit profile</button>
+        actions={!edit ? <button className="btn-outline" onClick={() => setEdit(true)}><UserCog size={16} /> Edit Profile</button>
           : <button className="btn-primary" onClick={save}><Save size={16} /> Save</button>} />
 
       {/* Profile */}
@@ -76,9 +76,9 @@ export default function Profile() {
       {/* Team */}
       <div className="flex items-center justify-between mb-3">
         <h2 className="font-bold text-navy flex items-center gap-2"><Users size={18} /> Team</h2>
-        <button className="btn-primary" onClick={() => setAddOpen(true)}><Plus size={16} /> Add member</button>
+        <button className="btn-primary" onClick={() => setAddOpen(true)}><Plus size={16} /> Add Member</button>
       </div>
-      {team.length === 0 ? <EmptyState title="No team members yet" hint="Add collaborators and assign them roles." /> : (
+      {team.length === 0 ? <EmptyState icon={Users} title="No team members yet" hint="Add collaborators and assign them roles." action={<button className="btn-primary" onClick={() => setAddOpen(true)}><Plus size={16} /> Add Member</button>} /> : (
         <div className="card divide-y divide-slate-100">
           {team.map((m) => (
             <div key={m.id} className="p-4 flex items-center justify-between gap-4">
@@ -104,7 +104,7 @@ export default function Profile() {
       </div>
 
       <Modal open={addOpen} onClose={() => setAddOpen(false)} title="Add team member"
-        footer={<><button className="btn-outline" onClick={() => setAddOpen(false)}>Cancel</button><button className="btn-primary" onClick={addMember}>Add</button></>}>
+        footer={<><button className="btn-ghost" onClick={() => setAddOpen(false)}>Cancel</button><button className="btn-primary" onClick={addMember}>Add</button></>}>
         <div className="space-y-3">
           <div><label className="label">Name</label><input className="input" value={member.name} onChange={(e) => setMember({ ...member, name: e.target.value })} /></div>
           <div><label className="label">Email (optional)</label><input className="input" value={member.email} onChange={(e) => setMember({ ...member, email: e.target.value })} /></div>
@@ -118,7 +118,7 @@ export default function Profile() {
 function Row({ label, value, full }) {
   return (
     <div className={full ? "md:col-span-2" : ""}>
-      <span className="text-xs font-semibold uppercase tracking-wide text-slate-400">{label}</span>
+      <span className="text-xs font-semibold text-slate-400">{label}</span>
       <div className="text-slate-700 mt-0.5">{value || "-"}</div>
     </div>
   );

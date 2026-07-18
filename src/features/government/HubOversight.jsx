@@ -8,7 +8,7 @@ export default function HubOversight() {
   const { hubId } = useParams();
   const { state } = useStore();
   const hub = state.hubs.find((h) => h.id === hubId);
-  if (!hub) return <EmptyState title="Hub not found" action={<Link to="/government/hubs" className="btn-primary">Back to hubs</Link>} />;
+  if (!hub) return <EmptyState title="Hub not found" action={<Link to="/government/hubs" className="btn-primary">Back to Hubs</Link>} />;
 
   const members = state.innovators.filter((i) => i.hubId === hub.id);
   const pending = members.filter((m) => m.status === "pending");
@@ -20,7 +20,7 @@ export default function HubOversight() {
 
   return (
     <div>
-      <Link to="/government/hubs" className="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-navy mb-3"><ArrowLeft size={15} /> Back to hubs</Link>
+      <Link to="/government/hubs" className="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-navy mb-3"><ArrowLeft size={15} /> Back to Hubs</Link>
       <PageHeader
         title={hub.name}
         subtitle={<span className="flex items-center gap-1"><MapPin size={13} /> {hub.region} region · Manager: {hub.managerName}</span>}

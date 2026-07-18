@@ -19,7 +19,7 @@ export default function ProjectDetail() {
   const [pass, setPass] = useState("");
   const [err, setErr] = useState("");
 
-  if (!project) return <EmptyState title="Project not found" action={<Link to="/innovator/projects" className="btn-primary">Back to projects</Link>} />;
+  if (!project) return <EmptyState title="Project not found" action={<Link to="/innovator/projects" className="btn-primary">Back to Projects</Link>} />;
 
   const docs = (state.documents || []).filter((d) => d.projectId === project.id);
 
@@ -41,7 +41,7 @@ export default function ProjectDetail() {
 
   return (
     <div className="max-w-4xl">
-      <Link to="/innovator/projects" className="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-navy mb-3"><ArrowLeft size={15} /> Back to projects</Link>
+      <Link to="/innovator/projects" className="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-navy mb-3"><ArrowLeft size={15} /> Back to Projects</Link>
       <PageHeader title={project.title}
         actions={<div className="flex gap-1.5"><Badge tone="info">{titleCase(project.kind)}</Badge><Badge tone="slate">{project.discipline}</Badge></div>} />
 
@@ -55,10 +55,10 @@ export default function ProjectDetail() {
 
       <div className="flex items-center justify-between mb-3">
         <h2 className="font-bold text-navy flex items-center gap-2"><FileText size={18} /> Documents & Resources</h2>
-        <button className="btn-primary" onClick={() => setAddOpen(true)}><Plus size={16} /> Add document</button>
+        <button className="btn-primary" onClick={() => setAddOpen(true)}><Plus size={16} /> Add Document</button>
       </div>
 
-      {docs.length === 0 ? <EmptyState title="No documents" hint="Add project documents and resources here." /> : (
+      {docs.length === 0 ? <EmptyState icon={FileText} title="No documents yet" hint="Add project documents and resources here." action={<button className="btn-primary" onClick={() => setAddOpen(true)}><Plus size={16} /> Add Document</button>} /> : (
         <div className="card divide-y divide-slate-100">
           {docs.map((d) => (
             <div key={d.id} className="p-4 flex items-center justify-between gap-4">
@@ -88,7 +88,7 @@ export default function ProjectDetail() {
 
       {/* Add document */}
       <Modal open={addOpen} onClose={() => setAddOpen(false)} title="Add document"
-        footer={<><button className="btn-outline" onClick={() => setAddOpen(false)}>Cancel</button><button className="btn-primary" onClick={addDoc}>Add</button></>}>
+        footer={<><button className="btn-ghost" onClick={() => setAddOpen(false)}>Cancel</button><button className="btn-primary" onClick={addDoc}>Add</button></>}>
         <div className="space-y-3">
           <div><label className="label">File name</label><input className="input" value={file.name} onChange={(e) => setFile({ ...file, name: e.target.value })} placeholder="e.g. Technical_Spec.pdf" /></div>
           <div className="grid grid-cols-2 gap-3">
@@ -101,7 +101,7 @@ export default function ProjectDetail() {
 
       {/* Encrypt */}
       <Modal open={!!encrypting} onClose={() => setEncrypting(null)} title="Encrypt document"
-        footer={<><button className="btn-outline" onClick={() => setEncrypting(null)}>Cancel</button><button className="btn-accent" onClick={doEncrypt}><Lock size={15} /> Encrypt</button></>}>
+        footer={<><button className="btn-ghost" onClick={() => setEncrypting(null)}>Cancel</button><button className="btn-accent" onClick={doEncrypt}><Lock size={15} /> Encrypt</button></>}>
         <p className="text-sm text-slate-600 mb-3">Set a passphrase to lock <strong>{encrypting?.name}</strong>. You'll need it to unlock later.</p>
         <label className="label">Passphrase</label>
         <input type="password" className="input" value={pass} onChange={(e) => setPass(e.target.value)} placeholder="Choose a passphrase" />
@@ -110,7 +110,7 @@ export default function ProjectDetail() {
 
       {/* Unlock */}
       <Modal open={!!unlocking} onClose={() => setUnlocking(null)} title="Unlock document"
-        footer={<><button className="btn-outline" onClick={() => setUnlocking(null)}>Cancel</button><button className="btn-primary" onClick={doUnlock}><Unlock size={15} /> Unlock</button></>}>
+        footer={<><button className="btn-ghost" onClick={() => setUnlocking(null)}>Cancel</button><button className="btn-primary" onClick={doUnlock}><Unlock size={15} /> Unlock</button></>}>
         <p className="text-sm text-slate-600 mb-3">Enter the passphrase to unlock this document.</p>
         <label className="label">Passphrase</label>
         <input type="password" className="input" value={pass} onChange={(e) => setPass(e.target.value)} />

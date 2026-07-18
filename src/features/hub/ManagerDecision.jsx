@@ -35,7 +35,7 @@ export default function ManagerDecision() {
       </div>
 
       <h2 className="font-bold text-navy mb-3">Awaiting final decision</h2>
-      {pending.length === 0 ? <EmptyState title="Nothing awaiting decision" hint="Applications the chair forwards will appear here." /> : (
+      {pending.length === 0 ? <EmptyState icon={Gavel} title="Nothing awaiting decision" hint="Applications the chair forwards will appear here." /> : (
         <div className="card divide-y divide-slate-100 mb-8">
           {pending.map((inv) => (
             <div key={inv.id} className="p-4 flex items-center justify-between gap-4">
@@ -69,7 +69,7 @@ export default function ManagerDecision() {
 
             {/* committee summary */}
             <div>
-              <div className="text-xs font-semibold uppercase tracking-wide text-accent mb-2">Committee outcome</div>
+              <div className="text-xs font-semibold text-accent mb-2">Committee outcome</div>
               <div className="rounded-lg border border-slate-200 p-3 space-y-2">
                 <div className="text-sm"><span className="text-slate-400">Tally:</span> {(live.review?.votes || []).filter((v) => v.decision === "recommend").length} recommend / {(live.review?.votes || []).filter((v) => v.decision === "not_recommend").length} not recommend</div>
                 {(live.review?.votes || []).map((v, i) => (

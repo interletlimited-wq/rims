@@ -48,7 +48,7 @@ export default function Login() {
           <input type="password" className="input" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••" />
         </div>
         {error && <p className="text-sm text-red-600">{error}</p>}
-        <button className="btn-primary w-full justify-center py-2.5">Log in <ArrowRight size={16} /></button>
+        <button className="btn-primary w-full justify-center py-2.5">Log In <ArrowRight size={16} /></button>
       </form>
       <p className="text-sm text-slate-500 mt-5 text-center">
         No account? <Link to="/register" className="text-navy font-semibold hover:underline">Register</Link>

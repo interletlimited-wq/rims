@@ -51,7 +51,7 @@ export default function CommitteeConsole() {
       </div>
 
       <h2 className="font-bold text-navy mb-3">Applications for review</h2>
-      {queue.length === 0 ? <EmptyState title="Nothing to review" hint="Applications forwarded by the receiver appear here." /> : (
+      {queue.length === 0 ? <EmptyState icon={Vote} title="Nothing to review" hint="Applications forwarded by the receiver appear here." /> : (
         <div className="card divide-y divide-slate-100">
           {queue.map((inv) => {
             const votes = inv.review?.votes || [];
@@ -79,7 +79,7 @@ export default function CommitteeConsole() {
 
             {/* votes so far */}
             <div>
-              <div className="text-xs font-semibold uppercase tracking-wide text-accent mb-2">Votes ({(live.review?.votes || []).length}/{VOTERS})</div>
+              <div className="text-xs font-semibold text-accent mb-2">Votes ({(live.review?.votes || []).length}/{VOTERS})</div>
               {(live.review?.votes || []).length === 0 ? <p className="text-sm text-slate-400">No votes yet.</p> : (
                 <div className="space-y-2">
                   {live.review.votes.map((v, idx) => (
@@ -111,7 +111,7 @@ export default function CommitteeConsole() {
                 <textarea className="input" rows={3} value={minutes} onChange={(e) => setMinutes(e.target.value)} placeholder="Record the committee's deliberation and decision…" />
                 <div className="flex items-center justify-between mt-2">
                   <span className="text-xs text-slate-400">{live.review?.minutes ? "Minutes attached ✓" : "Attach minutes (mock file: committee-minutes.pdf)"}</span>
-                  <button className="btn-primary px-3 py-1.5 text-sm disabled:opacity-50" disabled={!minutes.trim()} onClick={saveMinutes}>Save minutes</button>
+                  <button className="btn-primary px-3 py-1.5 text-sm disabled:opacity-50" disabled={!minutes.trim()} onClick={saveMinutes}>Save Minutes</button>
                 </div>
               </div>
             )}

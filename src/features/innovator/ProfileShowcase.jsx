@@ -97,7 +97,7 @@ export default function ProfileShowcase({ innovator, editable }) {
       </div>
 
       <Modal open={!!modal} onClose={() => setModal(null)} title={modal ? `Add - ${modal.label}` : ""}
-        footer={<><button className="btn-outline" onClick={() => setModal(null)}>Cancel</button><button className="btn-primary" onClick={addEntry}>Add</button></>}>
+        footer={<><button className="btn-ghost" onClick={() => setModal(null)}>Cancel</button><button className="btn-primary" onClick={addEntry}>Add</button></>}>
         <div className="space-y-3">
           <div><label className="label">Title</label><input className="input" value={entry.title} onChange={(e) => setEntry({ ...entry, title: e.target.value })} /></div>
           <div><label className="label">Description</label><textarea className="input" rows={3} value={entry.description} onChange={(e) => setEntry({ ...entry, description: e.target.value })} /></div>

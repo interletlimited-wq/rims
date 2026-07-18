@@ -32,7 +32,7 @@ export default function MeetingRoom() {
   useEffect(() => { endRef.current?.scrollIntoView({ behavior: "smooth" }); }, [messages.length]);
 
   if (!me) return <EmptyState title="No profile" />;
-  if (!meeting) return <EmptyState title="Meeting not found" action={<button className="btn-primary" onClick={() => navigate("/innovator/meetings")}>Back to meetings</button>} />;
+  if (!meeting) return <EmptyState title="Meeting not found" action={<button className="btn-primary" onClick={() => navigate("/innovator/meetings")}>Back to Meetings</button>} />;
 
   // build participant list (host + attendees + externals + me), simulated states
   const nameOf = (id) => state.innovators.find((i) => i.id === id)?.name || id;

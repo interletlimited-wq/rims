@@ -102,10 +102,10 @@ export default function ApplicationWizard() {
   if (!innovator) return <div className="p-6">No innovator profile found.</div>;
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      <div className="max-w-3xl mx-auto px-6 py-10">
-        <h1 className="font-display text-3xl font-semibold text-navy">Hub Application</h1>
-        <p className="text-slate-500 mt-1 mb-8">Complete your guided application to a regional innovation hub.</p>
+    <div>
+      <div className="max-w-[720px]">
+        <h1 className="text-2xl font-bold text-navy">Hub Application</h1>
+        <p className="text-secondary mt-1 mb-8">Complete your guided application to a regional innovation hub.</p>
 
         {/* stepper */}
         <div className="flex items-center justify-between mb-8">
@@ -172,7 +172,7 @@ export default function ApplicationWizard() {
           {STEPS[step].id === "fit" && (
             <div className="space-y-4">
               <div className="flex items-center gap-2 text-navy font-semibold mb-2"><Target size={18} /> Fit & what you need</div>
-              <div><label className="label">Apply to hub</label><select className={cls("hubId")} value={data.hubId} onChange={(e) => set("hubId", e.target.value)} onBlur={() => blur("hubId")}>{state.hubs.map((h) => <option key={h.id} value={h.id}>{h.name}</option>)}</select><Err k="hubId" /></div>
+              <div><label className="label">Apply to Hub</label><select className={cls("hubId")} value={data.hubId} onChange={(e) => set("hubId", e.target.value)} onBlur={() => blur("hubId")}>{state.hubs.map((h) => <option key={h.id} value={h.id}>{h.name}</option>)}</select><Err k="hubId" /></div>
               <div><label className="label">Why this hub?</label><textarea className={cls("why")} rows={3} value={data.why} onChange={(e) => set("why", e.target.value)} onBlur={() => blur("why")} placeholder="Why is this hub the right fit (min 20 chars)?" /><Err k="why" /></div>
               <div>
                 <label className="label">Support you're seeking</label>
@@ -238,7 +238,7 @@ export default function ApplicationWizard() {
 function Review({ label, value }) {
   return (
     <div className="flex gap-4 border-b border-slate-100 py-2">
-      <span className="text-xs font-semibold uppercase tracking-wide text-slate-400 w-40 shrink-0">{label}</span>
+      <span className="text-xs font-semibold text-slate-400 w-40 shrink-0">{label}</span>
       <span className="text-sm text-slate-700">{value || "-"}</span>
     </div>
   );

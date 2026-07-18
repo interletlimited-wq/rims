@@ -87,7 +87,7 @@ export default function Connect() {
               <div className="flex flex-wrap gap-x-12 gap-y-3">
                 {info.map(([label, value]) => (
                   <div key={label}>
-                    <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">{label}</div>
+                    <div className="text-[11px] font-semibold text-slate-400">{label}</div>
                     <div className="text-slate-700 mt-0.5">{value}</div>
                   </div>
                 ))}
@@ -113,7 +113,7 @@ export default function Connect() {
 
       {incoming.length > 0 && (
         <div className="card p-4 mb-5 border-accent/30">
-          <div className="text-xs font-semibold uppercase tracking-wide text-accent mb-2">Connection requests ({incoming.length})</div>
+          <div className="text-xs font-semibold text-accent mb-2">Connection requests ({incoming.length})</div>
           {incoming.map((c) => {
             const from = state.innovators.find((i) => i.id === c.from);
             return (
@@ -134,7 +134,8 @@ export default function Connect() {
         <input className="input pl-9" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by name or field…" />
       </div>
 
-      {filtered.length === 0 ? <EmptyState title="No innovators found" /> : (
+      {filtered.length === 0 ? <EmptyState icon={Search} title="No innovators match your search" hint="Try a different name or field."
+        action={q ? <button className="btn-neutral" onClick={() => setQ("")}>Clear Filters</button> : null} /> : (
         <div className="card divide-y divide-slate-100">
           {filtered.map((o) => (
             <div key={o.id} className="p-4 flex items-center justify-between gap-4">
@@ -157,7 +158,7 @@ export default function Connect() {
 function Row({ label, value, full }) {
   return (
     <div className={full ? "md:col-span-2" : ""}>
-      <span className="text-xs font-semibold uppercase tracking-wide text-slate-400">{label}</span>
+      <span className="text-xs font-semibold text-slate-400">{label}</span>
       <div className="text-slate-700 mt-0.5">{value || "-"}</div>
     </div>
   );

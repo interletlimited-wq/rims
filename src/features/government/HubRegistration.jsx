@@ -30,11 +30,11 @@ export default function HubRegistration() {
       <PageHeader
         title="Regional Hubs"
         subtitle="Register and oversee the regional innovation hubs that connect universities, innovators, industry and local government."
-        actions={<button className="btn-primary" onClick={() => setOpen(true)}><Plus size={16} /> Register hub</button>}
+        actions={<button className="btn-primary" onClick={() => setOpen(true)}><Plus size={16} /> Register Hub</button>}
       />
 
       {state.hubs.length === 0 ? (
-        <EmptyState title="No hubs registered" hint="Register the first regional innovation hub." />
+        <EmptyState icon={Landmark} title="No hubs registered yet" hint="Register the first regional innovation hub to begin." action={<button className="btn-primary" onClick={() => setOpen(true)}><Plus size={16} /> Register Hub</button>} />
       ) : (
         <div className="grid md:grid-cols-2 gap-4">
           {state.hubs.map((h) => (
@@ -57,7 +57,7 @@ export default function HubRegistration() {
               </div>
               <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
                 <span className="text-xs text-muted">Manager: {h.managerName || "-"}</span>
-                <Link to={`/government/hubs/${h.id}`} className="btn-neutral btn-sm text-xs">View hub <ArrowRight size={14} /></Link>
+                <Link to={`/government/hubs/${h.id}`} className="btn-neutral btn-sm text-xs">View Hub <ArrowRight size={14} /></Link>
               </div>
             </div>
           ))}

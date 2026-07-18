@@ -37,7 +37,7 @@ export default function Forum() {
   if (active) {
     return (
       <div className="max-w-3xl">
-        <button onClick={() => setActiveId(null)} className="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-navy mb-3"><ArrowLeft size={15} /> Back to forum</button>
+        <button onClick={() => setActiveId(null)} className="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-navy mb-3"><ArrowLeft size={15} /> Back to Forum</button>
         <div className="card p-5">
           <h1 className="font-display text-2xl font-semibold text-navy">{active.title}</h1>
           <div className="text-xs text-slate-400 mt-1">{active.authorName} · {fmtDate(active.ts)}</div>
@@ -64,9 +64,9 @@ export default function Forum() {
     <div>
       <PageHeader title="Hub Forum"
         subtitle={<span className="flex items-center gap-1"><Lock size={13} /> Private to approved members of {hub?.name}</span>}
-        actions={<button className="btn-primary" onClick={() => setOpenNew(true)}><Plus size={16} /> New topic</button>} />
+        actions={<button className="btn-primary" onClick={() => setOpenNew(true)}><Plus size={16} /> New Topic</button>} />
 
-      {threads.length === 0 ? <EmptyState title="No topics yet" hint="Start the first discussion." /> : (
+      {threads.length === 0 ? <EmptyState icon={MessagesSquare} title="No topics yet" hint="Start the first discussion in your hub." action={<button className="btn-primary" onClick={() => setOpenNew(true)}><Plus size={16} /> New Topic</button>} /> : (
         <div className="space-y-3">
           {threads.map((t) => {
             const count = (state.forumReplies || []).filter((r) => r.threadId === t.id).length;
@@ -90,7 +90,7 @@ export default function Forum() {
       )}
 
       <Modal open={openNew} onClose={() => setOpenNew(false)} title="New forum topic"
-        footer={<><button className="btn-outline" onClick={() => setOpenNew(false)}>Cancel</button><button className="btn-primary" onClick={create}>Post topic</button></>}>
+        footer={<><button className="btn-ghost" onClick={() => setOpenNew(false)}>Cancel</button><button className="btn-primary" onClick={create}>Post Topic</button></>}>
         <div className="space-y-3">
           <div><label className="label">Title</label><input className="input" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} /></div>
           <div><label className="label">Message</label><textarea className="input" rows={4} value={form.body} onChange={(e) => setForm({ ...form, body: e.target.value })} /></div>

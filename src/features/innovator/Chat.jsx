@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { useStore, selectors } from "../../store/store";
 import { PageHeader, EmptyState } from "../../components/ui";
+import { fmtTime } from "../../lib/helpers";
 import { Hash, Send, Users, MessageCircle } from "lucide-react";
 
 // deterministic id for a 1:1 thread between two innovator ids
@@ -49,13 +50,13 @@ export default function Chat() {
         <div className="grid grid-cols-12 h-full">
           {/* sidebar */}
           <div className="col-span-4 border-r border-slate-200 overflow-y-auto">
-            <div className="px-3 py-2 text-[11px] font-semibold uppercase tracking-wide text-slate-400">Channels</div>
+            <div className="px-3 py-2 text-[11px] font-semibold text-slate-400">Channels</div>
             {hubChannel && (
               <button onClick={() => setActive(hubChannel.id)} className={`w-full text-left px-3 py-2.5 flex items-center gap-2 text-sm ${activeId === hubChannel.id ? "bg-navy-50 text-navy font-semibold" : "text-slate-600 hover:bg-slate-50"}`}>
                 <Hash size={15} /> {hubChannel.name}
               </button>
             )}
-            <div className="px-3 py-2 mt-2 text-[11px] font-semibold uppercase tracking-wide text-slate-400">Direct messages</div>
+            <div className="px-3 py-2 mt-2 text-[11px] font-semibold text-slate-400">Direct messages</div>
             {peers.length === 0 ? <p className="px-3 text-xs text-slate-400">No other approved members yet.</p> : peers.map((p) => {
               const id = dmId(me.id, p.id);
               return (
@@ -80,7 +81,7 @@ export default function Chat() {
                     <div className={`max-w-[70%] rounded-2xl px-3.5 py-2 ${mine ? "bg-navy text-white" : "bg-white border border-slate-200 text-slate-700"}`}>
                       {!mine && <div className="text-[11px] font-semibold text-accent mb-0.5">{m.senderName}</div>}
                       <div className="text-sm">{m.body}</div>
-                      <div className={`text-[10px] mt-1 ${mine ? "text-white/60" : "text-slate-400"}`}>{new Date(m.ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</div>
+                      <div className={`text-[10px] mt-1 ${mine ? "text-white/60" : "text-slate-400"}`}>{fmtTime(m.ts)}</div>
                     </div>
                   </div>
                 );

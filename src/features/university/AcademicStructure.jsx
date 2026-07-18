@@ -45,7 +45,7 @@ function TreeRow({ node, nodes, staffName, depth }) {
   return (
     <li>
       <div className="flex items-center gap-3 py-1.5" style={{ paddingLeft: depth * 20 }}>
-        <span className="text-[10px] uppercase tracking-wide text-muted w-20 shrink-0">{node.type}</span>
+        <span className="text-[10px] text-muted w-20 shrink-0">{node.type}</span>
         <span className="text-sm text-ink font-medium">{node.name}</span>
         {head && <span className="text-xs text-secondary">· {head}</span>}
       </div>

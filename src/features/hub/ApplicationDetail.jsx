@@ -58,7 +58,7 @@ export default function ApplicationDetail({ innovator, hub }) {
 function Section({ title, children }) {
   return (
     <div>
-      <div className="text-xs font-semibold uppercase tracking-wide text-accent mb-2">{title}</div>
+      <div className="text-xs font-semibold text-accent mb-2">{title}</div>
       <div className="rounded-lg border border-slate-200 divide-y divide-slate-100">{children}</div>
     </div>
   );

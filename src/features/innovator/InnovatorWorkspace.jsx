@@ -27,7 +27,7 @@ export function InnovatorOverview() {
           <div className="h-14 w-14 rounded-2xl bg-accent-50 text-accent grid place-items-center mx-auto mb-4"><ClipboardList size={26} /></div>
           <h2 className="font-bold text-navy text-lg">Complete your hub application</h2>
           <p className="text-sm text-slate-500 mt-2 max-w-md mx-auto">Tell us about you, your innovation or research, which hub you're applying to, and what support you need. It takes a few minutes.</p>
-          <Link to="/innovator/apply" className="btn-primary mt-5 inline-flex"><Rocket size={16} /> Start application</Link>
+          <Link to="/innovator/apply" className="btn-primary mt-5 inline-flex"><Rocket size={16} /> Start Application</Link>
         </div>
       </div>
     );
@@ -47,7 +47,7 @@ export function InnovatorOverview() {
           </p>
           <div className="mt-5"><Badge tone="amber">Pending approval</Badge></div>
           <div className="mt-6 text-left rounded-lg border border-slate-200 p-4">
-            <div className="text-xs font-semibold uppercase tracking-wide text-slate-400 mb-2">Submitted application</div>
+            <div className="text-xs font-semibold text-slate-400 mb-2">Submitted application</div>
             <div className="text-sm text-slate-700 font-medium">{innovator.application?.innovationTitle}</div>
             <p className="text-sm text-slate-500 mt-1">{innovator.application?.summary}</p>
           </div>
@@ -121,8 +121,8 @@ export function InnovatorProjects() {
 
   return (
     <div>
-      <PageHeader title="My Projects" subtitle="Manage your innovations and research." actions={<button className="btn-primary" onClick={() => setOpen(true)}><Plus size={16} /> New project</button>} />
-      {myProjects.length === 0 ? <EmptyState title="No projects yet" hint="Add your first innovation or research project." /> : (
+      <PageHeader title="My Projects" subtitle="Manage your innovations and research." actions={<button className="btn-primary" onClick={() => setOpen(true)}><Plus size={16} /> New Project</button>} />
+      {myProjects.length === 0 ? <EmptyState icon={Rocket} title="No projects yet" hint="Add your first innovation or research project." action={<button className="btn-primary" onClick={() => setOpen(true)}><Plus size={16} /> New Project</button>} /> : (
         <div className="space-y-3">
           {myProjects.map((p) => (
             <div key={p.id} className="card p-5">
@@ -144,7 +144,7 @@ export function InnovatorProjects() {
         </div>
       )}
       <Modal open={open} onClose={() => setOpen(false)} title="New project"
-        footer={<><button className="btn-outline" onClick={() => setOpen(false)}>Cancel</button><button className="btn-primary" onClick={create}>Create</button></>}>
+        footer={<><button className="btn-ghost" onClick={() => setOpen(false)}>Cancel</button><button className="btn-primary" onClick={create}>Create</button></>}>
         <div className="space-y-3">
           <div><label className="label">Title</label><input className={`input ${errs.title && touched.title ? "border-red-400" : ""}`} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} onBlur={() => setTouched({ ...touched, title: true })} />{errs.title && touched.title && <p className="text-xs text-red-600 mt-1">{errs.title}</p>}</div>
           <div className="grid grid-cols-2 gap-3">
@@ -230,6 +230,6 @@ export function InnovatorOpportunities() {
 function Locked() {
   return (
     <EmptyState title="Locked until approved" hint="Your hub application must be approved before you can access this. Check your workspace overview for status."
-      action={<Link to="/innovator" className="btn-primary">Back to overview</Link>} />
+      action={<Link to="/innovator" className="btn-primary">Back to Overview</Link>} />
   );
 }

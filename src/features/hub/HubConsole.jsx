@@ -54,7 +54,7 @@ export function HubMembers() {
     <div>
       <HubHeader hub={hub} />
       <h2 className="font-bold text-navy mb-4">Members & Approvals</h2>
-      {members.length === 0 ? <EmptyState title="No members yet" hint="Innovators who register into this hub will appear here." /> : (
+      {members.length === 0 ? <EmptyState icon={Users} title="No members yet" hint="Innovators who register into this hub will appear here." /> : (
         <div className="card overflow-x-auto">
           <table className="table-rims">
             <thead><tr>
@@ -96,9 +96,9 @@ export function HubMentorship() {
   const create = () => { if (!form.title) return; dispatch({ type: "ADD", collection: "mentorshipProgrammes", id: true, item: { id: uid("men"), hubId: hub.id, applicants: [], ...form, slots: Number(form.slots) } }); setForm({ title: "", mentor: "", slots: 5, description: "" }); setOpen(false); };
   return (
     <div>
-      <HubHeader hub={hub}><button className="btn-primary" onClick={() => setOpen(true)}><Plus size={16} /> New programme</button></HubHeader>
+      <HubHeader hub={hub}><button className="btn-primary" onClick={() => setOpen(true)}><Plus size={16} /> New Programme</button></HubHeader>
       <h2 className="font-bold text-navy mb-4">Mentorship programmes</h2>
-      {list.length === 0 ? <EmptyState title="No programmes" hint="Create a mentorship programme for members." /> : (
+      {list.length === 0 ? <EmptyState icon={Award} title="No mentorship programmes yet" hint="Create a mentorship programme for members to apply to." action={<button className="btn-primary" onClick={() => setOpen(true)}><Plus size={16} /> New Programme</button>} /> : (
         <div className="grid md:grid-cols-2 gap-4">
           {list.map((m) => (
             <div key={m.id} className="card p-5">
@@ -109,7 +109,7 @@ export function HubMentorship() {
           ))}
         </div>
       )}
-      <Modal open={open} onClose={() => setOpen(false)} title="New mentorship programme" footer={<><button className="btn-outline" onClick={() => setOpen(false)}>Cancel</button><button className="btn-primary" onClick={create}>Create</button></>}>
+      <Modal open={open} onClose={() => setOpen(false)} title="New mentorship programme" footer={<><button className="btn-ghost" onClick={() => setOpen(false)}>Cancel</button><button className="btn-primary" onClick={create}>Create</button></>}>
         <div className="space-y-3">
           <Field label="Title"><input className="input" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} /></Field>
           <Field label="Mentor"><input className="input" value={form.mentor} onChange={(e) => setForm({ ...form, mentor: e.target.value })} /></Field>
@@ -132,9 +132,9 @@ export function HubActivities() {
   const create = () => { if (!form.title) return; dispatch({ type: "ADD", collection: "activities", id: true, item: { id: uid("act"), hubId: hub.id, participants: [], ...form } }); setForm({ title: "", type: "competition", deadline: "", prize: "" }); setOpen(false); };
   return (
     <div>
-      <HubHeader hub={hub}><button className="btn-primary" onClick={() => setOpen(true)}><Plus size={16} /> New activity</button></HubHeader>
+      <HubHeader hub={hub}><button className="btn-primary" onClick={() => setOpen(true)}><Plus size={16} /> New Activity</button></HubHeader>
       <h2 className="font-bold text-navy mb-4">Activities & competitions</h2>
-      {list.length === 0 ? <EmptyState title="No activities" hint="Create a competition or challenge." /> : (
+      {list.length === 0 ? <EmptyState icon={Trophy} title="No activities yet" hint="Create a competition or challenge for members to join." action={<button className="btn-primary" onClick={() => setOpen(true)}><Plus size={16} /> New Activity</button>} /> : (
         <div className="grid md:grid-cols-2 gap-4">
           {list.map((a) => (
             <div key={a.id} className="card p-5">
@@ -145,7 +145,7 @@ export function HubActivities() {
           ))}
         </div>
       )}
-      <Modal open={open} onClose={() => setOpen(false)} title="New activity" footer={<><button className="btn-outline" onClick={() => setOpen(false)}>Cancel</button><button className="btn-primary" onClick={create}>Create</button></>}>
+      <Modal open={open} onClose={() => setOpen(false)} title="New activity" footer={<><button className="btn-ghost" onClick={() => setOpen(false)}>Cancel</button><button className="btn-primary" onClick={create}>Create</button></>}>
         <div className="space-y-3">
           <Field label="Title"><input className="input" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} /></Field>
           <Field label="Type"><select className="input" value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })}><option value="competition">Competition</option><option value="challenge">Challenge</option></select></Field>
@@ -169,9 +169,9 @@ export function HubResources() {
   const toggle = (r) => dispatch({ type: "UPDATE", collection: "resources", id: r.id, patch: { availability: r.availability === "available" ? "in-use" : "available" } });
   return (
     <div>
-      <HubHeader hub={hub}><button className="btn-primary" onClick={() => setOpen(true)}><Plus size={16} /> Add resource</button></HubHeader>
+      <HubHeader hub={hub}><button className="btn-primary" onClick={() => setOpen(true)}><Plus size={16} /> Add Resource</button></HubHeader>
       <h2 className="font-bold text-navy mb-4">Resources & facilities</h2>
-      {list.length === 0 ? <EmptyState title="No resources" hint="Add equipment or facilities members can use." /> : (
+      {list.length === 0 ? <EmptyState icon={Box} title="No resources yet" hint="Add equipment or facilities members can use." action={<button className="btn-primary" onClick={() => setOpen(true)}><Plus size={16} /> Add Resource</button>} /> : (
         <div className="grid md:grid-cols-2 gap-4">
           {list.map((r) => (
             <div key={r.id} className="card p-5">
@@ -181,7 +181,7 @@ export function HubResources() {
           ))}
         </div>
       )}
-      <Modal open={open} onClose={() => setOpen(false)} title="Add resource / facility" footer={<><button className="btn-outline" onClick={() => setOpen(false)}>Cancel</button><button className="btn-primary" onClick={create}>Add</button></>}>
+      <Modal open={open} onClose={() => setOpen(false)} title="Add resource / facility" footer={<><button className="btn-ghost" onClick={() => setOpen(false)}>Cancel</button><button className="btn-primary" onClick={create}>Add</button></>}>
         <div className="space-y-3">
           <Field label="Name"><input className="input" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></Field>
           <Field label="Category"><select className="input" value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })}><option>Facility</option><option>Equipment</option><option>Tool</option></select></Field>
@@ -203,9 +203,9 @@ export function HubProgrammes() {
   const create = () => { if (!form.title) return; dispatch({ type: "ADD", collection: "programmes", id: true, item: { id: uid("pgm"), hubId: hub.id, ...form } }); setForm({ title: "", source: "Government of Uganda", type: "Funding", deadline: "", description: "" }); setOpen(false); };
   return (
     <div>
-      <HubHeader hub={hub}><button className="btn-primary" onClick={() => setOpen(true)}><Plus size={16} /> Post programme</button></HubHeader>
+      <HubHeader hub={hub}><button className="btn-primary" onClick={() => setOpen(true)}><Plus size={16} /> Post Programme</button></HubHeader>
       <h2 className="font-bold text-navy mb-4">Programmes & opportunities</h2>
-      {list.length === 0 ? <EmptyState title="No programmes" hint="Distribute funding, fellowships or capacity-building to members." /> : (
+      {list.length === 0 ? <EmptyState icon={Gift} title="No programmes yet" hint="Distribute funding, fellowships or capacity-building to members." action={<button className="btn-primary" onClick={() => setOpen(true)}><Plus size={16} /> Post Programme</button>} /> : (
         <div className="space-y-3">
           {list.map((p) => (
             <div key={p.id} className="card p-4 flex items-start justify-between gap-4">
@@ -215,7 +215,7 @@ export function HubProgrammes() {
           ))}
         </div>
       )}
-      <Modal open={open} onClose={() => setOpen(false)} title="Post a programme / opportunity" footer={<><button className="btn-outline" onClick={() => setOpen(false)}>Cancel</button><button className="btn-primary" onClick={create}>Post</button></>}>
+      <Modal open={open} onClose={() => setOpen(false)} title="Post a programme / opportunity" footer={<><button className="btn-ghost" onClick={() => setOpen(false)}>Cancel</button><button className="btn-primary" onClick={create}>Post</button></>}>
         <div className="space-y-3">
           <Field label="Title"><input className="input" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} /></Field>
           <Field label="Source"><input className="input" value={form.source} onChange={(e) => setForm({ ...form, source: e.target.value })} /></Field>

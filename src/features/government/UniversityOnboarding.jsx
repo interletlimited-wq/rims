@@ -37,11 +37,11 @@ export default function UniversityOnboarding() {
       <PageHeader
         title="University Onboarding"
         subtitle="MoICT / STI onboards universities into RIMS and provisions their University Admin account."
-        actions={<button className="btn-primary" onClick={() => setOpen(true)}><Plus size={16} /> Onboard university</button>}
+        actions={<button className="btn-primary" onClick={() => setOpen(true)}><Plus size={16} /> Onboard University</button>}
       />
 
       {state.universities.length === 0 ? (
-        <EmptyState title="No universities yet" hint="Onboard the first institution to get started." />
+        <EmptyState icon={Building2} title="No universities onboarded yet" hint="Onboard the first institution to get started." action={<button className="btn-primary" onClick={() => setOpen(true)}><Plus size={16} /> Onboard University</button>} />
       ) : (
         <div className="card overflow-x-auto">
           <table className="table-rims">
@@ -98,7 +98,7 @@ export default function UniversityOnboarding() {
             </div>
           </div>
           <div className="border-t border-slate-200 pt-4">
-            <div className="text-xs font-semibold uppercase tracking-wide text-slate-400 mb-3">University Admin account</div>
+            <div className="text-xs font-semibold text-slate-400 mb-3">University Admin account</div>
             <div className="space-y-3">
               <div>
                 <label className="label">Admin name</label>
