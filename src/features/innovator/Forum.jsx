@@ -14,7 +14,7 @@ export default function Forum() {
 
   if (!me) return <EmptyState title="No profile" />;
   if (me.status !== "approved") {
-    return <EmptyState title="Forum is members-only" hint="This private forum is open only to approved members of your hub." action={<span className="inline-flex items-center gap-1 text-slate-400 text-sm"><Lock size={14} /> Awaiting approval</span>} />;
+    return <EmptyState title="Forum is members-only" hint="This private forum is open only to approved members of your hub." action={<span className="inline-flex items-center gap-1 text-muted text-sm"><Lock size={14} /> Awaiting approval</span>} />;
   }
 
   const hub = state.hubs.find((h) => h.id === me.hubId);
@@ -37,24 +37,24 @@ export default function Forum() {
   if (active) {
     return (
       <div className="max-w-3xl">
-        <button onClick={() => setActiveId(null)} className="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-navy mb-3"><ArrowLeft size={15} /> Back to Forum</button>
+        <button onClick={() => setActiveId(null)} className="inline-flex items-center gap-1 text-sm text-secondary hover:text-navy mb-3"><ArrowLeft size={15} /> Back to Forum</button>
         <div className="card p-5">
           <h1 className="font-display text-2xl font-semibold text-navy">{active.title}</h1>
-          <div className="text-xs text-slate-400 mt-1">{active.authorName} · {fmtDate(active.ts)}</div>
-          <p className="text-slate-700 mt-3">{active.body}</p>
+          <div className="text-xs text-muted mt-1">{active.authorName} · {fmtDate(active.ts)}</div>
+          <p className="text-ink mt-3">{active.body}</p>
         </div>
         <h2 className="font-bold text-navy mt-6 mb-3">{replies.length} {replies.length === 1 ? "reply" : "replies"}</h2>
         <div className="space-y-3">
           {replies.map((r) => (
             <div key={r.id} className="card p-4">
-              <div className="text-sm text-slate-700">{r.body}</div>
-              <div className="text-xs text-slate-400 mt-2">{r.authorName} · {fmtDate(r.ts)}</div>
+              <div className="text-sm text-ink">{r.body}</div>
+              <div className="text-xs text-muted mt-2">{r.authorName} · {fmtDate(r.ts)}</div>
             </div>
           ))}
         </div>
         <div className="card p-3 mt-4 flex gap-2">
           <input className="input flex-1" value={reply} onChange={(e) => setReply(e.target.value)} onKeyDown={(e) => e.key === "Enter" && postReply()} placeholder="Write a reply…" />
-          <button className="btn-primary" onClick={postReply}><Send size={16} /></button>
+          <button className="btn-primary btn-icon" onClick={postReply}><Send size={16} /></button>
         </div>
       </div>
     );
@@ -74,11 +74,11 @@ export default function Forum() {
               <button key={t.id} onClick={() => setActiveId(t.id)} className="card p-5 w-full text-left hover:border-navy transition">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-start gap-3">
-                    <div className="h-10 w-10 rounded-lg bg-navy-50 text-navy grid place-items-center shrink-0"><MessagesSquare size={18} /></div>
+                    <div className="h-10 w-10 rounded-[2px] bg-navy-50 text-navy grid place-items-center shrink-0"><MessagesSquare size={18} /></div>
                     <div>
-                      <div className="font-semibold text-slate-800">{t.title}</div>
-                      <p className="text-sm text-slate-500 mt-0.5 line-clamp-1">{t.body}</p>
-                      <div className="text-xs text-slate-400 mt-1">{t.authorName} · {fmtDate(t.ts)}</div>
+                      <div className="font-semibold text-ink">{t.title}</div>
+                      <p className="text-sm text-secondary mt-0.5 line-clamp-1">{t.body}</p>
+                      <div className="text-xs text-muted mt-1">{t.authorName} · {fmtDate(t.ts)}</div>
                     </div>
                   </div>
                   <Badge tone="slate">{count} {count === 1 ? "reply" : "replies"}</Badge>

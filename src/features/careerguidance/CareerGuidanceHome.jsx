@@ -32,13 +32,13 @@ export default function CareerGuidanceHome() {
           </div>
           <div className="space-y-3">
             {state.careerPaths.map((cp) => (
-              <div key={cp.id} className="border border-slate-200 rounded-lg p-3">
+              <div key={cp.id} className="border border-slate-200 rounded-[2px] p-3">
                 <div className="flex items-center justify-between">
-                  <span className="font-semibold text-slate-800">{cp.title}</span>
+                  <span className="font-semibold text-ink">{cp.title}</span>
                   <Badge tone={cp.discipline === "STEM" ? "blue" : "navy"}>{cp.discipline}</Badge>
                 </div>
-                <p className="text-sm text-slate-500 mt-1">{cp.description}</p>
-                <div className="text-xs text-slate-400 mt-2">
+                <p className="text-sm text-secondary mt-1">{cp.description}</p>
+                <div className="text-xs text-muted mt-2">
                   Example jobs: {cp.exampleJobs.join(", ")}
                 </div>
               </div>
@@ -53,12 +53,12 @@ export default function CareerGuidanceHome() {
           </div>
           <div className="space-y-3">
             {state.guidanceMaterials.map((m) => (
-              <div key={m.id} className="border border-slate-200 rounded-lg p-3">
+              <div key={m.id} className="border border-slate-200 rounded-[2px] p-3">
                 <div className="flex items-center justify-between">
-                  <span className="font-semibold text-slate-800">{m.title}</span>
+                  <span className="font-semibold text-ink">{m.title}</span>
                   <Badge tone="slate">{titleCaseLocal(m.type)}</Badge>
                 </div>
-                <p className="text-sm text-slate-500 mt-1">{m.summary}</p>
+                <p className="text-sm text-secondary mt-1">{m.summary}</p>
               </div>
             ))}
           </div>

@@ -47,7 +47,7 @@ export default function Profile() {
             <div className="flex items-center gap-2 mt-1">
               <Badge tone="info">{isEntity ? "Entity / Organisation" : "Individual"}</Badge>
               <Badge tone={me.status === "approved" ? "green" : me.status === "pending" ? "amber" : "slate"}>{titleCase(me.status)}</Badge>
-              {hub && <span className="text-xs text-slate-400">{hub.name}</span>}
+              {hub && <span className="text-xs text-muted">{hub.name}</span>}
             </div>
           </div>
         </div>
@@ -83,15 +83,15 @@ export default function Profile() {
           {team.map((m) => (
             <div key={m.id} className="p-4 flex items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <span className="h-9 w-9 rounded-full bg-slate-200 grid place-items-center text-sm font-bold text-slate-600">{m.name.charAt(0)}</span>
-                <div><div className="font-medium text-slate-800">{m.name}</div><div className="text-xs text-slate-400">{m.email || "-"}</div></div>
+                <span className="h-9 w-9 rounded-full bg-slate-200 grid place-items-center text-sm font-bold text-secondary">{m.name.charAt(0)}</span>
+                <div><div className="font-medium text-ink">{m.name}</div><div className="text-xs text-muted">{m.email || "-"}</div></div>
               </div>
               <div className="flex items-center gap-2">
                 <select className="input py-1 text-sm" value={m.role} onChange={(e) => dispatch({ type: "UPDATE_TEAM_ROLE", innovatorId: me.id, memberId: m.id, role: e.target.value })}>
                   {ROLES.map((r) => <option key={r}>{r}</option>)}
                 </select>
                 <Badge tone={roleTone[m.role] || "slate"}>{m.role}</Badge>
-                <button className="btn-ghost p-1.5 text-red-500 hover:bg-red-50" onClick={() => dispatch({ type: "REMOVE_TEAM_MEMBER", innovatorId: me.id, memberId: m.id })}><Trash2 size={15} /></button>
+                <button className="btn-ghost btn-icon text-danger hover:bg-danger-bg" onClick={() => dispatch({ type: "REMOVE_TEAM_MEMBER", innovatorId: me.id, memberId: m.id })}><Trash2 size={15} /></button>
               </div>
             </div>
           ))}
@@ -118,8 +118,8 @@ export default function Profile() {
 function Row({ label, value, full }) {
   return (
     <div className={full ? "md:col-span-2" : ""}>
-      <span className="text-xs font-semibold text-slate-400">{label}</span>
-      <div className="text-slate-700 mt-0.5">{value || "-"}</div>
+      <span className="text-xs font-semibold text-muted">{label}</span>
+      <div className="text-ink mt-0.5">{value || "-"}</div>
     </div>
   );
 }

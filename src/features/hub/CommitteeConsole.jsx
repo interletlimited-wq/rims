@@ -58,13 +58,13 @@ export default function CommitteeConsole() {
             return (
               <div key={inv.id} className="p-4 flex items-center justify-between gap-4">
                 <div>
-                  <div className="font-medium text-slate-800">{inv.name} <span className="text-xs text-slate-400">· {titleCase(inv.type)}</span></div>
-                  <div className="text-sm text-slate-500">{inv.application?.innovationTitle}</div>
-                  <div className="text-xs text-slate-400 mt-1">{votes.length}/{VOTERS} voted{inv.workflowStage === "chair_review" ? " · awaiting chair" : ""}{inv.review?.minutes ? " · minutes attached" : ""}</div>
+                  <div className="font-medium text-ink">{inv.name} <span className="text-xs text-muted">· {titleCase(inv.type)}</span></div>
+                  <div className="text-sm text-secondary">{inv.application?.innovationTitle}</div>
+                  <div className="text-xs text-muted mt-1">{votes.length}/{VOTERS} voted{inv.workflowStage === "chair_review" ? " · awaiting chair" : ""}{inv.review?.minutes ? " · minutes attached" : ""}</div>
                 </div>
                 <div className="flex items-center gap-2">
                   {myVote(inv) ? <Badge tone={myVote(inv).decision === "recommend" ? "green" : "red"}>You voted</Badge> : <Badge tone="amber">Vote needed</Badge>}
-                  <button className="btn-primary px-3 py-1.5 text-xs" onClick={() => open(inv)}><Eye size={14} /> Open</button>
+                  <button className="btn-primary btn-sm text-xs" onClick={() => open(inv)}><Eye size={14} /> Open</button>
                 </div>
               </div>
             );
@@ -80,11 +80,11 @@ export default function CommitteeConsole() {
             {/* votes so far */}
             <div>
               <div className="text-xs font-semibold text-accent mb-2">Votes ({(live.review?.votes || []).length}/{VOTERS})</div>
-              {(live.review?.votes || []).length === 0 ? <p className="text-sm text-slate-400">No votes yet.</p> : (
+              {(live.review?.votes || []).length === 0 ? <p className="text-sm text-muted">No votes yet.</p> : (
                 <div className="space-y-2">
                   {live.review.votes.map((v, idx) => (
                     <div key={idx} className="flex items-start justify-between rounded-[2px] border border-hairline p-2.5">
-                      <div><div className="text-sm font-medium text-slate-700">{v.by}</div>{v.comment && <div className="text-xs text-slate-500 mt-0.5">{v.comment}</div>}</div>
+                      <div><div className="text-sm font-medium text-ink">{v.by}</div>{v.comment && <div className="text-xs text-secondary mt-0.5">{v.comment}</div>}</div>
                       <Badge tone={v.decision === "recommend" ? "green" : "red"}>{v.decision === "recommend" ? "Recommend" : "Not recommend"}</Badge>
                     </div>
                   ))}
@@ -110,7 +110,7 @@ export default function CommitteeConsole() {
                 <div className="flex items-center gap-2 text-navy font-semibold mb-2"><FileText size={16} /> Minutes (required)</div>
                 <textarea className="input" rows={3} value={minutes} onChange={(e) => setMinutes(e.target.value)} placeholder="Record the committee's deliberation and decision…" />
                 <div className="flex items-center justify-between mt-2">
-                  <span className="text-xs text-slate-400">{live.review?.minutes ? "Minutes attached ✓" : "Attach minutes (mock file: committee-minutes.pdf)"}</span>
+                  <span className="text-xs text-muted">{live.review?.minutes ? "Minutes attached ✓" : "Attach minutes (mock file: committee-minutes.pdf)"}</span>
                   <button className="btn-primary px-3 py-1.5 text-sm disabled:opacity-50" disabled={!minutes.trim()} onClick={saveMinutes}>Save Minutes</button>
                 </div>
               </div>
@@ -124,7 +124,7 @@ export default function CommitteeConsole() {
                   <p className="text-sm text-amber-600">Waiting for the secretary to attach minutes before you can consolidate.</p>
                 ) : (
                   <>
-                    <div className="text-xs text-slate-500 mb-2">Minutes attached by {live.review.minutesBy}. Recommend tally: {live.review.votes.filter((v) => v.decision === "recommend").length} for / {live.review.votes.filter((v) => v.decision === "not_recommend").length} against.</div>
+                    <div className="text-xs text-secondary mb-2">Minutes attached by {live.review.minutesBy}. Recommend tally: {live.review.votes.filter((v) => v.decision === "recommend").length} for / {live.review.votes.filter((v) => v.decision === "not_recommend").length} against.</div>
                     <label className="label">Chair comment (required)</label>
                     <textarea className="input" rows={2} value={chairComment} onChange={(e) => setChairComment(e.target.value)} />
                     <div className="flex gap-2 mt-2 justify-end">

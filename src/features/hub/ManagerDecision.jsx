@@ -40,18 +40,18 @@ export default function ManagerDecision() {
           {pending.map((inv) => (
             <div key={inv.id} className="p-4 flex items-center justify-between gap-4">
               <div>
-                <div className="font-medium text-slate-800">{inv.name}</div>
-                <div className="text-sm text-slate-500">{inv.application?.innovationTitle}</div>
-                <div className="text-xs text-slate-400 mt-1">Chair: {inv.review?.chairBy} · {inv.review?.votes?.filter((v) => v.decision === "recommend").length} recommend</div>
+                <div className="font-medium text-ink">{inv.name}</div>
+                <div className="text-sm text-secondary">{inv.application?.innovationTitle}</div>
+                <div className="text-xs text-muted mt-1">Chair: {inv.review?.chairBy} · {inv.review?.votes?.filter((v) => v.decision === "recommend").length} recommend</div>
               </div>
-              <button className="btn-primary px-3 py-1.5 text-xs" onClick={() => open(inv)}><Eye size={14} /> Review & decide</button>
+              <button className="btn-primary btn-sm text-xs" onClick={() => open(inv)}><Eye size={14} /> Review & decide</button>
             </div>
           ))}
         </div>
       )}
 
       <h2 className="font-bold text-navy mb-3">Decided</h2>
-      {decided.length === 0 ? <p className="text-sm text-slate-400">No decisions yet.</p> : (
+      {decided.length === 0 ? <p className="text-sm text-muted">No decisions yet.</p> : (
         <div className="card divide-y divide-slate-100">
           {decided.map((inv) => (
             <div key={inv.id} className="p-4 flex items-center justify-between gap-4">
@@ -71,21 +71,21 @@ export default function ManagerDecision() {
             <div>
               <div className="text-xs font-semibold text-accent mb-2">Committee outcome</div>
               <div className="rounded-[2px] border border-hairline p-3 space-y-2">
-                <div className="text-sm"><span className="text-slate-400">Tally:</span> {(live.review?.votes || []).filter((v) => v.decision === "recommend").length} recommend / {(live.review?.votes || []).filter((v) => v.decision === "not_recommend").length} not recommend</div>
+                <div className="text-sm"><span className="text-muted">Tally:</span> {(live.review?.votes || []).filter((v) => v.decision === "recommend").length} recommend / {(live.review?.votes || []).filter((v) => v.decision === "not_recommend").length} not recommend</div>
                 {(live.review?.votes || []).map((v, i) => (
                   <div key={i} className="text-xs flex justify-between border-t border-slate-100 pt-1.5">
-                    <span className="text-slate-600">{v.by}</span>
+                    <span className="text-secondary">{v.by}</span>
                     <span className={v.decision === "recommend" ? "text-green-600" : "text-red-600"}>{v.decision === "recommend" ? "Recommend" : "Not recommend"}</span>
                   </div>
                 ))}
                 {live.review?.minutes && (
                   <div className="border-t border-slate-100 pt-2">
-                    <div className="text-xs font-semibold text-slate-500 flex items-center gap-1"><FileText size={12} /> Minutes ({live.review.minutesFile})</div>
-                    <p className="text-xs text-slate-500 mt-1">{live.review.minutes}</p>
+                    <div className="text-xs font-semibold text-secondary flex items-center gap-1"><FileText size={12} /> Minutes ({live.review.minutesFile})</div>
+                    <p className="text-xs text-secondary mt-1">{live.review.minutes}</p>
                   </div>
                 )}
                 {live.review?.chairNote && (
-                  <div className="border-t border-slate-100 pt-2 text-xs"><span className="text-slate-400">Chair note:</span> {live.review.chairNote}</div>
+                  <div className="border-t border-slate-100 pt-2 text-xs"><span className="text-muted">Chair note:</span> {live.review.chairNote}</div>
                 )}
               </div>
             </div>

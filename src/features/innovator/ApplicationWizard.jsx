@@ -115,7 +115,7 @@ export default function ApplicationWizard() {
                 <div className={`h-10 w-10 rounded-full grid place-items-center border-2 ${i < step ? "bg-navy border-navy text-white" : i === step ? "border-navy text-navy bg-white" : "border-slate-300 text-slate-300 bg-white"}`}>
                   {i < step ? <Check size={18} /> : <s.icon size={18} />}
                 </div>
-                <span className={`text-[10px] mt-1 text-center w-20 ${i === step ? "text-navy font-semibold" : "text-slate-400"}`}>{s.label}</span>
+                <span className={`hidden tablet:block text-[10px] mt-1 text-center w-20 ${i === step ? "text-navy font-semibold" : "text-muted"}`}>{s.label}</span>
               </div>
               {i < STEPS.length - 1 && <div className={`h-0.5 flex-1 mx-1 ${i < step ? "bg-navy" : "bg-slate-200"}`} />}
             </div>
@@ -179,7 +179,7 @@ export default function ApplicationWizard() {
                 <div className="flex flex-wrap gap-2">
                   {SUPPORT_OPTIONS.map((s) => (
                     <button key={s} type="button" onClick={() => toggleSupport(s)}
-                      className={`rounded-[2px] border px-3 py-1.5 text-sm transition ${data.support.includes(s) ? "border-navy bg-navy text-white" : "border-slate-300 text-slate-600 hover:border-slate-400"}`}>
+                      className={`rounded-[2px] border px-3 py-1.5 text-sm transition ${data.support.includes(s) ? "border-navy bg-navy text-white" : "border-slate-300 text-secondary hover:border-slate-400"}`}>
                       {s}
                     </button>
                   ))}
@@ -196,7 +196,7 @@ export default function ApplicationWizard() {
               <div><label className="label">Team members (optional, comma-separated)</label><input className="input" value={data.team} onChange={(e) => set("team", e.target.value)} placeholder="e.g. Jane Doe, John Okello" /></div>
               <div><label className="label">Links (optional)</label><input className="input" value={data.links} onChange={(e) => set("links", e.target.value)} placeholder="Website, demo, repo…" /></div>
               <div><label className="label">Prior progress (optional)</label><textarea className="input" rows={3} value={data.progress} onChange={(e) => set("progress", e.target.value)} placeholder="What have you achieved so far?" /></div>
-              <p className="text-xs text-slate-400">File attachments are represented as links in this demo.</p>
+              <p className="text-xs text-muted">File attachments are represented as links in this demo.</p>
             </div>
           )}
 
@@ -238,8 +238,8 @@ export default function ApplicationWizard() {
 function Review({ label, value }) {
   return (
     <div className="flex gap-4 border-b border-slate-100 py-2">
-      <span className="text-xs font-semibold text-slate-400 w-40 shrink-0">{label}</span>
-      <span className="text-sm text-slate-700">{value || "-"}</span>
+      <span className="text-xs font-semibold text-muted w-40 shrink-0">{label}</span>
+      <span className="text-sm text-ink">{value || "-"}</span>
     </div>
   );
 }

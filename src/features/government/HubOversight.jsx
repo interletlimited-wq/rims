@@ -20,7 +20,7 @@ export default function HubOversight() {
 
   return (
     <div>
-      <Link to="/government/hubs" className="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-navy mb-3"><ArrowLeft size={15} /> Back to Hubs</Link>
+      <Link to="/government/hubs" className="inline-flex items-center gap-1 text-sm text-secondary hover:text-navy mb-3"><ArrowLeft size={15} /> Back to Hubs</Link>
       <PageHeader
         title={hub.name}
         subtitle={<span className="flex items-center gap-1"><MapPin size={13} /> {hub.region} region · Manager: {hub.managerName}</span>}
@@ -40,7 +40,7 @@ export default function HubOversight() {
         {/* members */}
         <div className="card p-5">
           <h2 className="font-bold text-navy mb-3 flex items-center gap-2"><Users size={16} /> Members</h2>
-          {members.length === 0 ? <p className="text-sm text-slate-400">No members.</p> : (
+          {members.length === 0 ? <p className="text-sm text-muted">No members.</p> : (
             <div className="space-y-2">
               {members.map((m) => (
                 <div key={m.id} className="flex items-center justify-between border-b border-slate-100 last:border-0 py-2">
@@ -55,7 +55,7 @@ export default function HubOversight() {
         {/* universities in region */}
         <div className="card p-5">
           <h2 className="font-bold text-navy mb-3 flex items-center gap-2"><Building2 size={16} /> Universities in region</h2>
-          {universities.length === 0 ? <p className="text-sm text-slate-400">No universities in this region.</p> : (
+          {universities.length === 0 ? <p className="text-sm text-muted">No universities in this region.</p> : (
             <div className="space-y-2">
               {universities.map((u) => (
                 <div key={u.id} className="flex items-center justify-between border-b border-slate-100 last:border-0 py-2">
@@ -70,11 +70,11 @@ export default function HubOversight() {
         {/* mentorship */}
         <div className="card p-5">
           <h2 className="font-bold text-navy mb-3 flex items-center gap-2"><Award size={16} /> Mentorship programmes</h2>
-          {mentorships.length === 0 ? <p className="text-sm text-slate-400">None.</p> : (
+          {mentorships.length === 0 ? <p className="text-sm text-muted">None.</p> : (
             <div className="space-y-2">
               {mentorships.map((m) => (
                 <div key={m.id} className="flex items-center justify-between border-b border-slate-100 last:border-0 py-2">
-                  <span className="text-sm text-slate-800">{m.title}</span>
+                  <span className="text-sm text-ink">{m.title}</span>
                   <Badge tone="info">{m.applicants.length}/{m.slots}</Badge>
                 </div>
               ))}
@@ -85,11 +85,11 @@ export default function HubOversight() {
         {/* activities */}
         <div className="card p-5">
           <h2 className="font-bold text-navy mb-3 flex items-center gap-2"><Trophy size={16} /> Activities & competitions</h2>
-          {activities.length === 0 ? <p className="text-sm text-slate-400">None.</p> : (
+          {activities.length === 0 ? <p className="text-sm text-muted">None.</p> : (
             <div className="space-y-2">
               {activities.map((a) => (
                 <div key={a.id} className="flex items-center justify-between border-b border-slate-100 last:border-0 py-2">
-                  <div><div className="text-sm text-slate-800">{a.title}</div><div className="text-xs text-slate-400">Deadline {fmtDate(a.deadline)}</div></div>
+                  <div><div className="text-sm text-ink">{a.title}</div><div className="text-xs text-muted">Deadline {fmtDate(a.deadline)}</div></div>
                   <Badge tone="navy">{titleCase(a.type)}</Badge>
                 </div>
               ))}
@@ -100,7 +100,7 @@ export default function HubOversight() {
         {/* resources */}
         <div className="card p-5">
           <h2 className="font-bold text-navy mb-3 flex items-center gap-2"><Box size={16} /> Resources & facilities</h2>
-          {resources.length === 0 ? <p className="text-sm text-slate-400">None.</p> : (
+          {resources.length === 0 ? <p className="text-sm text-muted">None.</p> : (
             <div className="space-y-2">
               {resources.map((r) => (
                 <div key={r.id} className="flex items-center justify-between border-b border-slate-100 last:border-0 py-2">
@@ -115,11 +115,11 @@ export default function HubOversight() {
         {/* programmes */}
         <div className="card p-5">
           <h2 className="font-bold text-navy mb-3 flex items-center gap-2"><Gift size={16} /> Programmes & opportunities</h2>
-          {programmes.length === 0 ? <p className="text-sm text-slate-400">None.</p> : (
+          {programmes.length === 0 ? <p className="text-sm text-muted">None.</p> : (
             <div className="space-y-2">
               {programmes.map((p) => (
                 <div key={p.id} className="flex items-center justify-between border-b border-slate-100 last:border-0 py-2">
-                  <div><div className="text-sm text-slate-800">{p.title}</div><div className="text-xs text-slate-400">{p.source}</div></div>
+                  <div><div className="text-sm text-ink">{p.title}</div><div className="text-xs text-muted">{p.source}</div></div>
                   <Badge tone="info">{p.type}</Badge>
                 </div>
               ))}
@@ -134,8 +134,8 @@ export default function HubOversight() {
         <div className="grid md:grid-cols-2 gap-x-8 gap-y-2 text-sm">
           {Object.entries(hub.standards || {}).map(([k, v]) => (
             <div key={k} className="flex justify-between border-b border-slate-100 py-1.5">
-              <span className="text-slate-400">{titleCase(k)}</span>
-              <span className="text-slate-700 text-right max-w-[60%]">{v || "-"}</span>
+              <span className="text-muted">{titleCase(k)}</span>
+              <span className="text-ink text-right max-w-[60%]">{v || "-"}</span>
             </div>
           ))}
         </div>

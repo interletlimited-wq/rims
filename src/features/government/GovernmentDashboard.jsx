@@ -46,7 +46,7 @@ export default function GovernmentDashboard() {
             </tbody>
           </table>
         </div>
-        <p className="text-xs text-slate-400 mt-4">
+        <p className="text-xs text-muted mt-4">
           Coordinating four regional hubs across Uganda. Figures read live from the platform data — register hubs, onboard universities, and configure collaboration standards from the sections in the left navigation.
         </p>
       </div>

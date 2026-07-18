@@ -98,7 +98,7 @@ export default function UniversityOnboarding() {
             </div>
           </div>
           <div className="border-t border-slate-200 pt-4">
-            <div className="text-xs font-semibold text-slate-400 mb-3">University Admin account</div>
+            <div className="text-xs font-semibold text-muted mb-3">University Admin account</div>
             <div className="space-y-3">
               <div>
                 <label className="label">Admin name</label>
@@ -108,7 +108,7 @@ export default function UniversityOnboarding() {
                 <label className="label">Admin email</label>
                 <input className="input" value={form.adminEmail} onChange={(e) => set("adminEmail", e.target.value)} placeholder="admin@university.ac.ug" />
               </div>
-              <p className="text-xs text-slate-400">A set-password email will be sent to this address. For the demo, temporary credentials are generated and shown to you.</p>
+              <p className="text-xs text-muted">A set-password email will be sent to this address. For the demo, temporary credentials are generated and shown to you.</p>
             </div>
           </div>
         </div>

@@ -36,7 +36,7 @@ export default function ProfileShowcase({ innovator, editable }) {
   const removeTag = (field, t) => dispatch({ type: "SHOWCASE_SET_TAGS", innovatorId: innovator.id, field, tags: (sc[field] || []).filter((x) => x !== t) });
 
   const hasAny = ENTRY_FIELDS.some((f) => (sc[f.key] || []).length) || TAG_FIELDS.some((f) => (sc[f.key] || []).length);
-  if (!editable && !hasAny) return <p className="text-sm text-slate-400">No showcase information yet.</p>;
+  if (!editable && !hasAny) return <p className="text-sm text-muted">No showcase information yet.</p>;
 
   const EntrySection = ({ f }) => {
     const list = sc[f.key] || [];
@@ -45,14 +45,14 @@ export default function ProfileShowcase({ innovator, editable }) {
       <div>
         <div className="flex items-center justify-between mb-2">
           <h3 className="font-semibold text-navy flex items-center gap-2 text-sm"><f.icon size={15} /> {f.label}</h3>
-          {editable && <button className="btn-outline px-2 py-1 text-xs" onClick={() => { setModal({ field: f.key, label: f.label }); setEntry({ title: "", description: "" }); }}><Plus size={12} /> Add</button>}
+          {editable && <button className="btn-neutral btn-sm text-xs" onClick={() => { setModal({ field: f.key, label: f.label }); setEntry({ title: "", description: "" }); }}><Plus size={12} /> Add</button>}
         </div>
-        {list.length === 0 ? <p className="text-sm text-slate-400">None yet.</p> : (
+        {list.length === 0 ? <p className="text-sm text-muted">None yet.</p> : (
           <div className="space-y-2">
             {list.map((e) => (
-              <div key={e.id} className="rounded-lg border border-slate-200 p-3 flex items-start justify-between gap-2">
-                <div><div className="font-medium text-slate-800 text-sm">{e.title}</div>{e.description && <p className="text-sm text-slate-500 mt-0.5">{e.description}</p>}</div>
-                {editable && <button className="btn-ghost p-1 text-red-500 hover:bg-red-50 shrink-0" onClick={() => removeEntry(f.key, e.id)}><Trash2 size={13} /></button>}
+              <div key={e.id} className="rounded-[2px] border border-slate-200 p-3 flex items-start justify-between gap-2">
+                <div><div className="font-medium text-ink text-sm">{e.title}</div>{e.description && <p className="text-sm text-secondary mt-0.5">{e.description}</p>}</div>
+                {editable && <button className="btn-ghost btn-icon text-danger hover:bg-danger-bg shrink-0" onClick={() => removeEntry(f.key, e.id)}><Trash2 size={13} /></button>}
               </div>
             ))}
           </div>
@@ -69,15 +69,15 @@ export default function ProfileShowcase({ innovator, editable }) {
         <h3 className="font-semibold text-navy flex items-center gap-2 mb-2 text-sm"><f.icon size={15} /> {f.label}</h3>
         <div className="flex flex-wrap gap-1.5 items-center">
           {tags.map((t) => (
-            <span key={t} className="inline-flex items-center gap-1 text-xs bg-slate-100 text-slate-700 rounded-[2px] pl-2.5 pr-1.5 py-1">
-              {t}{editable && <button onClick={() => removeTag(f.key, t)} className="text-slate-400 hover:text-red-500">&times;</button>}
+            <span key={t} className="inline-flex items-center gap-1 text-xs bg-slate-100 text-ink rounded-[2px] pl-2.5 pr-1.5 py-1">
+              {t}{editable && <button onClick={() => removeTag(f.key, t)} className="text-muted hover:text-red-500">&times;</button>}
             </span>
           ))}
-          {tags.length === 0 && !editable && <span className="text-sm text-slate-400">None</span>}
+          {tags.length === 0 && !editable && <span className="text-sm text-muted">None</span>}
           {editable && (
             <span className="inline-flex gap-1">
               <input className="input py-1 text-sm w-36" placeholder={`Add…`} value={tagInput[f.key] || ""} onChange={(e) => setTagInput({ ...tagInput, [f.key]: e.target.value })} onKeyDown={(e) => e.key === "Enter" && addTag(f.key)} />
-              <button className="btn-outline px-2 py-1 text-xs" onClick={() => addTag(f.key)}><Plus size={12} /></button>
+              <button className="btn-outline btn-icon" onClick={() => addTag(f.key)}><Plus size={12} /></button>
             </span>
           )}
         </div>

@@ -26,7 +26,7 @@ export function InnovatorOverview() {
         <div className="card p-8 text-center">
           <div className="h-14 w-14 rounded-2xl bg-accent-50 text-accent grid place-items-center mx-auto mb-4"><ClipboardList size={26} /></div>
           <h2 className="font-bold text-navy text-lg">Complete your hub application</h2>
-          <p className="text-sm text-slate-500 mt-2 max-w-md mx-auto">Tell us about you, your innovation or research, which hub you're applying to, and what support you need. It takes a few minutes.</p>
+          <p className="text-sm text-secondary mt-2 max-w-md mx-auto">Tell us about you, your innovation or research, which hub you're applying to, and what support you need. It takes a few minutes.</p>
           <Link to="/innovator/apply" className="btn-primary mt-5 inline-flex"><Rocket size={16} /> Start Application</Link>
         </div>
       </div>
@@ -42,14 +42,14 @@ export function InnovatorOverview() {
         <div className="card p-8 text-center">
           <div className="h-14 w-14 rounded-2xl bg-amber-50 text-amber-600 grid place-items-center mx-auto mb-4"><Clock size={26} /></div>
           <h2 className="font-bold text-navy text-lg">Application under review</h2>
-          <p className="text-sm text-slate-500 mt-2 max-w-md mx-auto">
+          <p className="text-sm text-secondary mt-2 max-w-md mx-auto">
             Your application to <strong>{hub?.name}</strong> is awaiting the hub manager's decision. Once approved, your full workspace - projects, mentorship, activities and resources - will unlock here.
           </p>
-          <div className="mt-5"><Badge tone="amber">Pending approval</Badge></div>
-          <div className="mt-6 text-left rounded-lg border border-slate-200 p-4">
-            <div className="text-xs font-semibold text-slate-400 mb-2">Submitted application</div>
-            <div className="text-sm text-slate-700 font-medium">{innovator.application?.innovationTitle}</div>
-            <p className="text-sm text-slate-500 mt-1">{innovator.application?.summary}</p>
+          <div className="mt-5"><Status value="pending" label="Pending approval" /></div>
+          <div className="mt-6 text-left rounded-[2px] border border-slate-200 p-4">
+            <div className="text-xs font-semibold text-muted mb-2">Submitted application</div>
+            <div className="text-sm text-ink font-medium">{innovator.application?.innovationTitle}</div>
+            <p className="text-sm text-secondary mt-1">{innovator.application?.summary}</p>
           </div>
         </div>
       </div>
@@ -63,7 +63,7 @@ export function InnovatorOverview() {
         <PageHeader title={`Hello, ${innovator.name}`} />
         <div className="card p-8 text-center">
           <h2 className="font-bold text-navy text-lg">Application not approved</h2>
-          <p className="text-sm text-slate-500 mt-2">Your hub did not approve this application. You may revise and re-apply.</p>
+          <p className="text-sm text-secondary mt-2">Your hub did not approve this application. You may revise and re-apply.</p>
           <Link to="/innovator/apply" className="btn-outline mt-5 inline-flex">Revise application</Link>
         </div>
       </div>
@@ -86,7 +86,7 @@ export function InnovatorOverview() {
       </div>
       <div className="card p-5">
         <h2 className="font-bold text-navy mb-2">Welcome to your hub</h2>
-        <p className="text-sm text-slate-600">Use <strong>My Projects</strong> to manage your innovations and research, and <strong>Opportunities</strong> to apply for mentorship, activities and programmes your hub offers.</p>
+        <p className="text-sm text-secondary">Use <strong>My Projects</strong> to manage your innovations and research, and <strong>Opportunities</strong> to apply for mentorship, activities and programmes your hub offers.</p>
         <div className="mt-4 flex gap-2">
           <Link to="/innovator/projects" className="btn-primary">My Projects <ArrowRight size={15} /></Link>
           <Link to="/innovator/opportunities" className="btn-outline">Opportunities</Link>
@@ -127,16 +127,16 @@ export function InnovatorProjects() {
           {myProjects.map((p) => (
             <div key={p.id} className="card p-5">
               <div className="flex items-start justify-between gap-3">
-                <div><div className="font-semibold text-slate-800">{p.title}</div><p className="text-sm text-slate-500 mt-0.5">{p.summary}</p></div>
+                <div><div className="font-semibold text-ink">{p.title}</div><p className="text-sm text-secondary mt-0.5">{p.summary}</p></div>
                 <div className="flex flex-col items-end gap-1 shrink-0"><Badge tone="info">{titleCase(p.kind)}</Badge><Badge tone="slate">{p.discipline}</Badge></div>
               </div>
               <div className="mt-2">
                 <Link to={`/innovator/projects/${p.id}`} className="text-xs text-navy font-semibold hover:underline">Open project &amp; documents →</Link>
               </div>
               <div className="mt-3 flex items-center gap-2 text-xs">
-                <span className="text-slate-400">Progress:</span>
+                <span className="text-muted">Progress:</span>
                 {["idea", "prototype", "testing", "complete"].map((s) => (
-                  <button key={s} onClick={() => setProgress(p, s)} className={`rounded-[2px] px-2.5 py-0.5 ${p.progress === s ? "bg-navy text-white" : "bg-slate-100 text-slate-500 hover:bg-slate-200"}`}>{titleCase(s)}</button>
+                  <button key={s} onClick={() => setProgress(p, s)} className={`rounded-[2px] px-2.5 py-0.5 ${p.progress === s ? "bg-navy text-white" : "bg-slate-100 text-secondary hover:bg-slate-200"}`}>{titleCase(s)}</button>
                 ))}
               </div>
             </div>
@@ -180,16 +180,16 @@ export function InnovatorOpportunities() {
       <PageHeader title="Opportunities" subtitle="Mentorship, activities and programmes offered by your hub." />
 
       <h2 className="font-bold text-navy mb-3 flex items-center gap-2"><Award size={16} /> Mentorship programmes</h2>
-      {mentorships.length === 0 ? <p className="text-sm text-slate-400 mb-6">None open.</p> : (
+      {mentorships.length === 0 ? <p className="text-sm text-muted mb-6">None open.</p> : (
         <div className="grid md:grid-cols-2 gap-4 mb-8">
           {mentorships.map((m) => (
             <div key={m.id} className="card p-5">
-              <div className="font-semibold text-slate-800">{m.title}</div>
-              <p className="text-sm text-slate-500 mt-1">{m.description}</p>
+              <div className="font-semibold text-ink">{m.title}</div>
+              <p className="text-sm text-secondary mt-1">{m.description}</p>
               <div className="mt-3 flex items-center justify-between">
-                <span className="text-xs text-slate-400">{m.applicants.length}/{m.slots} applied · Mentor: {m.mentor}</span>
+                <span className="text-xs text-muted">{m.applicants.length}/{m.slots} applied · Mentor: {m.mentor}</span>
                 {appliedM(m) ? <Badge tone="green"><CheckCircle2 size={12} className="inline mr-1" />Applied</Badge>
-                  : <button className="btn-primary px-3 py-1.5 text-xs" onClick={() => applyMentor(m)}>Apply</button>}
+                  : <button className="btn-primary btn-sm text-xs" onClick={() => applyMentor(m)}>Apply</button>}
               </div>
             </div>
           ))}
@@ -197,15 +197,15 @@ export function InnovatorOpportunities() {
       )}
 
       <h2 className="font-bold text-navy mb-3 flex items-center gap-2"><Trophy size={16} /> Activities & competitions</h2>
-      {activities.length === 0 ? <p className="text-sm text-slate-400 mb-6">None open.</p> : (
+      {activities.length === 0 ? <p className="text-sm text-muted mb-6">None open.</p> : (
         <div className="grid md:grid-cols-2 gap-4 mb-8">
           {activities.map((a) => (
             <div key={a.id} className="card p-5">
-              <div className="flex justify-between items-start"><div className="font-semibold text-slate-800">{a.title}</div><Badge tone="navy">{titleCase(a.type)}</Badge></div>
-              <div className="text-xs text-slate-400 mt-2">Deadline {fmtDate(a.deadline)} · Prize: {a.prize || "-"}</div>
+              <div className="flex justify-between items-start"><div className="font-semibold text-ink">{a.title}</div><Badge tone="navy">{titleCase(a.type)}</Badge></div>
+              <div className="text-xs text-muted mt-2">Deadline {fmtDate(a.deadline)} · Prize: {a.prize || "-"}</div>
               <div className="mt-3 text-right">
                 {joinedA(a) ? <Badge tone="green"><CheckCircle2 size={12} className="inline mr-1" />Joined</Badge>
-                  : <button className="btn-primary px-3 py-1.5 text-xs" onClick={() => joinActivity(a)}>Join</button>}
+                  : <button className="btn-primary btn-sm text-xs" onClick={() => joinActivity(a)}>Join</button>}
               </div>
             </div>
           ))}
@@ -213,11 +213,11 @@ export function InnovatorOpportunities() {
       )}
 
       <h2 className="font-bold text-navy mb-3 flex items-center gap-2"><Gift size={16} /> Programmes & opportunities</h2>
-      {programmes.length === 0 ? <p className="text-sm text-slate-400">None.</p> : (
+      {programmes.length === 0 ? <p className="text-sm text-muted">None.</p> : (
         <div className="space-y-3">
           {programmes.map((p) => (
             <div key={p.id} className="card p-4 flex items-start justify-between gap-4">
-              <div><div className="font-semibold text-slate-800">{p.title}</div><p className="text-sm text-slate-500 mt-0.5">{p.description}</p><div className="text-xs text-slate-400 mt-2">Source: {p.source} · Deadline: {fmtDate(p.deadline)}</div></div>
+              <div><div className="font-semibold text-ink">{p.title}</div><p className="text-sm text-secondary mt-0.5">{p.description}</p><div className="text-xs text-muted mt-2">Source: {p.source} · Deadline: {fmtDate(p.deadline)}</div></div>
               <Badge tone="info">{p.type}</Badge>
             </div>
           ))}

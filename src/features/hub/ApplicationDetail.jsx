@@ -66,8 +66,8 @@ function Section({ title, children }) {
 function Row({ label, value }) {
   return (
     <div className="flex gap-4 px-4 py-2.5">
-      <span className="text-xs font-semibold text-slate-400 w-40 shrink-0 pt-0.5">{label}</span>
-      <span className="text-sm text-slate-700">{value || "-"}</span>
+      <span className="text-xs font-semibold text-muted w-40 shrink-0 pt-0.5">{label}</span>
+      <span className="text-sm text-ink">{value || "-"}</span>
     </div>
   );
 }

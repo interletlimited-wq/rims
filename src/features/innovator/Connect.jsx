@@ -31,8 +31,8 @@ export default function Connect() {
 
   const ConnAction = ({ other }) => {
     const c = connBetween(other.id);
-    if (!c) return <button className="btn-primary px-3 py-1.5 text-xs" onClick={() => request(other.id)}><UserPlus size={14} /> Connect</button>;
-    if (c.status === "accepted") return <button className="btn-outline px-3 py-1.5 text-xs" onClick={() => startChat(other)}><MessageCircle size={14} /> Message</button>;
+    if (!c) return <button className="btn-primary btn-sm text-xs" onClick={() => request(other.id)}><UserPlus size={14} /> Connect</button>;
+    if (c.status === "accepted") return <button className="btn-neutral btn-sm text-xs" onClick={() => startChat(other)}><MessageCircle size={14} /> Message</button>;
     if (c.status === "pending" && c.from === me.id) return <Badge tone="amber"><Clock size={12} className="inline mr-1" />Requested</Badge>;
     if (c.status === "pending" && c.to === me.id) return (
       <span className="inline-flex gap-2">
@@ -67,7 +67,7 @@ export default function Connect() {
     ].filter((r) => r && r[1]);
     return (
       <div>
-        <button onClick={() => setDetail(null)} className="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-navy mb-3"><ArrowLeft size={15} /> Back to Connect</button>
+        <button onClick={() => setDetail(null)} className="inline-flex items-center gap-1 text-sm text-secondary hover:text-navy mb-3"><ArrowLeft size={15} /> Back to Connect</button>
 
         {/* header band */}
         <div className="card overflow-hidden mb-6">
@@ -87,13 +87,13 @@ export default function Connect() {
               <div className="flex flex-wrap gap-x-12 gap-y-3">
                 {info.map(([label, value]) => (
                   <div key={label}>
-                    <div className="text-[11px] font-semibold text-slate-400">{label}</div>
-                    <div className="text-slate-700 mt-0.5">{value}</div>
+                    <div className="text-[11px] font-semibold text-muted">{label}</div>
+                    <div className="text-ink mt-0.5">{value}</div>
                   </div>
                 ))}
               </div>
-              {bio && <p className="text-slate-600 mt-4 max-w-3xl">{bio}</p>}
-              {app.innovationTitle && <div className="mt-3 text-sm"><span className="text-slate-400">Working on: </span><span className="text-slate-700 font-medium">{app.innovationTitle}</span></div>}
+              {bio && <p className="text-secondary mt-4 max-w-3xl">{bio}</p>}
+              {app.innovationTitle && <div className="mt-3 text-sm"><span className="text-muted">Working on: </span><span className="text-ink font-medium">{app.innovationTitle}</span></div>}
             </div>
           )}
         </div>
@@ -118,7 +118,7 @@ export default function Connect() {
             const from = state.innovators.find((i) => i.id === c.from);
             return (
               <div key={c.id} className="flex items-center justify-between py-1.5">
-                <span className="text-sm text-slate-700">{from?.name} wants to connect</span>
+                <span className="text-sm text-ink">{from?.name} wants to connect</span>
                 <span className="inline-flex gap-2">
                   <button className="btn-approve btn-sm text-xs" onClick={() => respond(c.id, true)}><Check size={14} /> Accept</button>
                   <button className="btn-danger-outline btn-sm text-xs" onClick={() => respond(c.id, false)}><X size={14} /> Decline</button>
@@ -130,7 +130,7 @@ export default function Connect() {
       )}
 
       <div className="relative mb-4">
-        <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+        <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
         <input className="input pl-9" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by name or field…" />
       </div>
 
@@ -140,10 +140,10 @@ export default function Connect() {
           {filtered.map((o) => (
             <div key={o.id} className="p-4 flex items-center justify-between gap-4">
               <button className="flex items-center gap-3 text-left" onClick={() => setDetail(o.id)}>
-                <span className="h-10 w-10 rounded-full bg-slate-200 grid place-items-center font-bold text-slate-600">{o.name.charAt(0)}</span>
+                <span className="h-10 w-10 rounded-full bg-slate-200 grid place-items-center font-bold text-secondary">{o.name.charAt(0)}</span>
                 <div>
-                  <div className="font-medium text-slate-800">{o.name}</div>
-                  <div className="text-xs text-slate-400">{o.type === "entity" ? (o.profile?.sector || "Entity") : (o.profile?.field || "Individual")} · {hubName(o.hubId)}</div>
+                  <div className="font-medium text-ink">{o.name}</div>
+                  <div className="text-xs text-muted">{o.type === "entity" ? (o.profile?.sector || "Entity") : (o.profile?.field || "Individual")} · {hubName(o.hubId)}</div>
                 </div>
               </button>
               <ConnAction other={o} />
@@ -158,8 +158,8 @@ export default function Connect() {
 function Row({ label, value, full }) {
   return (
     <div className={full ? "md:col-span-2" : ""}>
-      <span className="text-xs font-semibold text-slate-400">{label}</span>
-      <div className="text-slate-700 mt-0.5">{value || "-"}</div>
+      <span className="text-xs font-semibold text-muted">{label}</span>
+      <div className="text-ink mt-0.5">{value || "-"}</div>
     </div>
   );
 }

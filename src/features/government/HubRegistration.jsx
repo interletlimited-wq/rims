@@ -49,7 +49,7 @@ export default function HubRegistration() {
                 </div>
                 <Status value={h.status} />
               </div>
-              {h.description && <p className="text-sm text-slate-500 mt-3">{h.description}</p>}
+              {h.description && <p className="text-sm text-secondary mt-3">{h.description}</p>}
               <div className="mt-3 flex flex-wrap gap-1.5">
                 {h.focusAreas.map((f) => (
                   <span key={f} className="text-xs bg-slate-100 text-secondary rounded-[2px] px-2.5 py-0.5">{f}</span>

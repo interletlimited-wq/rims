@@ -38,7 +38,7 @@ export function HubOverview() {
         <StatCard label="Activities" value={state.activities.filter((a) => a.hubId === hub.id).length} icon={Trophy} />
         <StatCard label="Programmes" value={state.programmes.filter((p) => p.hubId === hub.id).length} icon={Gift} />
       </div>
-      {hub.description && <div className="card p-5"><h2 className="font-bold text-navy mb-2">About this hub</h2><p className="text-sm text-slate-600">{hub.description}</p><div className="mt-3 flex flex-wrap gap-1.5">{hub.focusAreas.map((f) => <span key={f} className="text-xs bg-slate-100 text-slate-600 rounded-full px-2.5 py-0.5">{f}</span>)}</div></div>}
+      {hub.description && <div className="card p-5"><h2 className="font-bold text-navy mb-2">About this hub</h2><p className="text-sm text-secondary">{hub.description}</p><div className="mt-3 flex flex-wrap gap-1.5">{hub.focusAreas.map((f) => <span key={f} className="text-xs bg-slate-100 text-secondary rounded-[2px] px-2.5 py-0.5">{f}</span>)}</div></div>}
     </div>
   );
 }
@@ -102,9 +102,9 @@ export function HubMentorship() {
         <div className="grid md:grid-cols-2 gap-4">
           {list.map((m) => (
             <div key={m.id} className="card p-5">
-              <div className="flex justify-between items-start"><div className="font-semibold text-slate-800">{m.title}</div><Badge tone="info">{m.applicants.length}/{m.slots} applied</Badge></div>
-              <p className="text-sm text-slate-500 mt-1">{m.description}</p>
-              <div className="text-xs text-slate-400 mt-3">Mentor: {m.mentor || "-"}</div>
+              <div className="flex justify-between items-start"><div className="font-semibold text-ink">{m.title}</div><Badge tone="info">{m.applicants.length}/{m.slots} applied</Badge></div>
+              <p className="text-sm text-secondary mt-1">{m.description}</p>
+              <div className="text-xs text-muted mt-3">Mentor: {m.mentor || "-"}</div>
             </div>
           ))}
         </div>
@@ -138,9 +138,9 @@ export function HubActivities() {
         <div className="grid md:grid-cols-2 gap-4">
           {list.map((a) => (
             <div key={a.id} className="card p-5">
-              <div className="flex justify-between items-start"><div className="font-semibold text-slate-800">{a.title}</div><Badge tone="navy">{titleCase(a.type)}</Badge></div>
-              <div className="text-sm text-slate-500 mt-2">Prize: {a.prize || "-"}</div>
-              <div className="text-xs text-slate-400 mt-2 flex justify-between"><span>Deadline: {fmtDate(a.deadline)}</span><span>{a.participants.length} participating</span></div>
+              <div className="flex justify-between items-start"><div className="font-semibold text-ink">{a.title}</div><Badge tone="navy">{titleCase(a.type)}</Badge></div>
+              <div className="text-sm text-secondary mt-2">Prize: {a.prize || "-"}</div>
+              <div className="text-xs text-muted mt-2 flex justify-between"><span>Deadline: {fmtDate(a.deadline)}</span><span>{a.participants.length} participating</span></div>
             </div>
           ))}
         </div>
@@ -175,8 +175,8 @@ export function HubResources() {
         <div className="grid md:grid-cols-2 gap-4">
           {list.map((r) => (
             <div key={r.id} className="card p-5">
-              <div className="flex justify-between items-start"><div><div className="font-semibold text-slate-800">{r.name}</div><div className="text-xs text-slate-400">{r.category}</div></div><button onClick={() => toggle(r)}><Badge tone={r.availability === "available" ? "green" : "amber"}>{titleCase(r.availability)}</Badge></button></div>
-              <p className="text-sm text-slate-500 mt-2">{r.notes}</p>
+              <div className="flex justify-between items-start"><div><div className="font-semibold text-ink">{r.name}</div><div className="text-xs text-muted">{r.category}</div></div><button onClick={() => toggle(r)} title="Toggle availability"><Status value={r.availability} /></button></div>
+              <p className="text-sm text-secondary mt-2">{r.notes}</p>
             </div>
           ))}
         </div>
@@ -209,7 +209,7 @@ export function HubProgrammes() {
         <div className="space-y-3">
           {list.map((p) => (
             <div key={p.id} className="card p-4 flex items-start justify-between gap-4">
-              <div><div className="font-semibold text-slate-800">{p.title}</div><p className="text-sm text-slate-500 mt-0.5">{p.description}</p><div className="text-xs text-slate-400 mt-2">Source: {p.source} · Deadline: {fmtDate(p.deadline)}</div></div>
+              <div><div className="font-semibold text-ink">{p.title}</div><p className="text-sm text-secondary mt-0.5">{p.description}</p><div className="text-xs text-muted mt-2">Source: {p.source} · Deadline: {fmtDate(p.deadline)}</div></div>
               <Badge tone="info">{p.type}</Badge>
             </div>
           ))}

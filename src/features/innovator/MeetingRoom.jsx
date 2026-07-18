@@ -99,7 +99,7 @@ export default function MeetingRoom() {
             </div>
             <div className="p-3 border-t border-white/10 flex gap-2">
               <input className="flex-1 rounded-lg bg-slate-800 border border-white/10 px-3 py-2 text-sm outline-none focus:border-navy" value={text} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => e.key === "Enter" && send()} placeholder="Message…" />
-              <button className="btn bg-navy text-white px-3" onClick={send}><Send size={15} /></button>
+              <button className="btn bg-navy text-white btn-icon" onClick={send}><Send size={15} /></button>
             </div>
           </div>
         )}
