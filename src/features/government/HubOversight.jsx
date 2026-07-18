@@ -1,7 +1,7 @@
 import { useParams, Link } from "react-router-dom";
 import { useStore } from "../../store/store";
-import { PageHeader, StatCard, Badge, EmptyState } from "../../components/ui";
-import { statusTone, titleCase, fmtDate } from "../../lib/helpers";
+import { PageHeader, StatCard, Badge, Status, EmptyState } from "../../components/ui";
+import { titleCase, fmtDate } from "../../lib/helpers";
 import { Users, Award, Trophy, Box, Gift, MapPin, ArrowLeft, Building2 } from "lucide-react";
 
 export default function HubOversight() {
@@ -24,7 +24,7 @@ export default function HubOversight() {
       <PageHeader
         title={hub.name}
         subtitle={<span className="flex items-center gap-1"><MapPin size={13} /> {hub.region} region · Manager: {hub.managerName}</span>}
-        actions={<Badge tone={statusTone(hub.status)}>{titleCase(hub.status)}</Badge>}
+        actions={<Status value={hub.status} />}
       />
 
       {/* performance snapshot */}
@@ -44,8 +44,8 @@ export default function HubOversight() {
             <div className="space-y-2">
               {members.map((m) => (
                 <div key={m.id} className="flex items-center justify-between border-b border-slate-100 last:border-0 py-2">
-                  <div><div className="text-sm font-medium text-slate-800">{m.name}</div><div className="text-xs text-slate-400">{titleCase(m.type)} · {m.profile?.field || "-"}</div></div>
-                  <Badge tone={statusTone(m.status)}>{titleCase(m.status)}</Badge>
+                  <div><div className="text-sm font-medium text-ink">{m.name}</div><div className="text-xs text-muted">{titleCase(m.type)} · {m.profile?.field || "-"}</div></div>
+                  <Status value={m.status} />
                 </div>
               ))}
             </div>
@@ -59,8 +59,8 @@ export default function HubOversight() {
             <div className="space-y-2">
               {universities.map((u) => (
                 <div key={u.id} className="flex items-center justify-between border-b border-slate-100 last:border-0 py-2">
-                  <span className="text-sm text-slate-800">{u.name}</span>
-                  <Badge tone={statusTone(u.status)}>{titleCase(u.status)}</Badge>
+                  <span className="text-sm text-ink">{u.name}</span>
+                  <Status value={u.status} />
                 </div>
               ))}
             </div>
@@ -75,7 +75,7 @@ export default function HubOversight() {
               {mentorships.map((m) => (
                 <div key={m.id} className="flex items-center justify-between border-b border-slate-100 last:border-0 py-2">
                   <span className="text-sm text-slate-800">{m.title}</span>
-                  <Badge tone="blue">{m.applicants.length}/{m.slots}</Badge>
+                  <Badge tone="info">{m.applicants.length}/{m.slots}</Badge>
                 </div>
               ))}
             </div>
@@ -104,8 +104,8 @@ export default function HubOversight() {
             <div className="space-y-2">
               {resources.map((r) => (
                 <div key={r.id} className="flex items-center justify-between border-b border-slate-100 last:border-0 py-2">
-                  <span className="text-sm text-slate-800">{r.name} <span className="text-xs text-slate-400">· {r.category}</span></span>
-                  <Badge tone={r.availability === "available" ? "green" : "amber"}>{titleCase(r.availability)}</Badge>
+                  <span className="text-sm text-ink">{r.name} <span className="text-xs text-muted">· {r.category}</span></span>
+                  <Status value={r.availability} />
                 </div>
               ))}
             </div>
@@ -120,7 +120,7 @@ export default function HubOversight() {
               {programmes.map((p) => (
                 <div key={p.id} className="flex items-center justify-between border-b border-slate-100 last:border-0 py-2">
                   <div><div className="text-sm text-slate-800">{p.title}</div><div className="text-xs text-slate-400">{p.source}</div></div>
-                  <Badge tone="blue">{p.type}</Badge>
+                  <Badge tone="info">{p.type}</Badge>
                 </div>
               ))}
             </div>

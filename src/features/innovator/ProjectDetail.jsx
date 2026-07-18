@@ -43,7 +43,7 @@ export default function ProjectDetail() {
     <div className="max-w-4xl">
       <Link to="/innovator/projects" className="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-navy mb-3"><ArrowLeft size={15} /> Back to projects</Link>
       <PageHeader title={project.title}
-        actions={<div className="flex gap-1.5"><Badge tone="blue">{titleCase(project.kind)}</Badge><Badge tone="slate">{project.discipline}</Badge></div>} />
+        actions={<div className="flex gap-1.5"><Badge tone="info">{titleCase(project.kind)}</Badge><Badge tone="slate">{project.discipline}</Badge></div>} />
 
       <div className="card p-5 mb-6">
         <p className="text-slate-600">{project.summary}</p>

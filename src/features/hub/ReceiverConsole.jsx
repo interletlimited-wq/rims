@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useStore, selectors } from "../../store/store";
-import { PageHeader, StatCard, Badge, Modal, EmptyState } from "../../components/ui";
+import { PageHeader, StatCard, Status, Modal, EmptyState } from "../../components/ui";
 import { titleCase } from "../../lib/helpers";
 import ApplicationDetail from "./ApplicationDetail";
 import { Inbox, Eye, Send } from "lucide-react";
@@ -31,17 +31,17 @@ export default function ReceiverConsole() {
       </div>
 
       <h2 className="font-bold text-navy mb-3">Incoming applications</h2>
-      {incoming.length === 0 ? <EmptyState title="No new applications" hint="New submissions will appear here for intake." /> : (
+      {incoming.length === 0 ? <EmptyState icon={Inbox} title="No new applications" hint="New submissions will appear here for intake." /> : (
         <div className="card divide-y divide-slate-100 mb-8">
           {incoming.map((inv) => (
             <div key={inv.id} className="p-4 flex items-center justify-between gap-4">
               <div>
-                <div className="font-medium text-slate-800">{inv.name} <span className="text-xs text-slate-400">· {titleCase(inv.type)}</span></div>
-                <div className="text-sm text-slate-500">{inv.application?.innovationTitle}</div>
+                <div className="font-medium text-ink">{inv.name} <span className="text-xs text-muted">· {titleCase(inv.type)}</span></div>
+                <div className="text-sm text-secondary">{inv.application?.innovationTitle}</div>
               </div>
               <div className="flex gap-2">
-                <button className="btn-outline px-3 py-1.5 text-xs" onClick={() => setView(inv)}><Eye size={14} /> View</button>
-                <button className="btn-primary px-3 py-1.5 text-xs" onClick={() => forward(inv)}><Send size={14} /> Forward to committee</button>
+                <button className="btn-neutral btn-sm text-xs" onClick={() => setView(inv)}><Eye size={14} /> View</button>
+                <button className="btn-primary btn-sm text-xs" onClick={() => forward(inv)}><Send size={14} /> Forward to Committee</button>
               </div>
             </div>
           ))}
@@ -49,19 +49,19 @@ export default function ReceiverConsole() {
       )}
 
       <h2 className="font-bold text-navy mb-3">Forwarded</h2>
-      {forwarded.length === 0 ? <p className="text-sm text-slate-400">Nothing forwarded yet.</p> : (
+      {forwarded.length === 0 ? <p className="text-sm text-muted">Nothing forwarded yet.</p> : (
         <div className="card divide-y divide-slate-100">
           {forwarded.map((inv) => (
             <div key={inv.id} className="p-4 flex items-center justify-between gap-4">
-              <div><div className="font-medium text-slate-800">{inv.name}</div><div className="text-sm text-slate-500">{inv.application?.innovationTitle}</div></div>
-              <Badge tone="slate">{titleCase(inv.workflowStage)}</Badge>
+              <div><div className="font-medium text-ink">{inv.name}</div><div className="text-sm text-secondary">{inv.application?.innovationTitle}</div></div>
+              <Status value={inv.workflowStage} />
             </div>
           ))}
         </div>
       )}
 
       <Modal open={!!view} onClose={() => setView(null)} title="Application detail"
-        footer={view ? <><button className="btn-outline" onClick={() => setView(null)}>Close</button><button className="btn-primary" onClick={() => forward(view)}><Send size={15} /> Forward to committee</button></> : null}>
+        footer={view ? <><button className="btn-ghost" onClick={() => setView(null)}>Close</button><button className="btn-primary" onClick={() => forward(view)}><Send size={15} /> Forward to Committee</button></> : null}>
         {view && <ApplicationDetail innovator={view} hub={hub} />}
       </Modal>
     </div>

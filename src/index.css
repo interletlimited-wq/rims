@@ -1,13 +1,31 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap');
+/* Self-hosted fonts (18.1) — Inter for the product, Roboto Slab for public headings. */
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/inter-400.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/inter-500.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/inter-600.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/inter-700.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 800; font-display: swap; src: url('/fonts/inter-800.woff2') format('woff2'); }
+@font-face { font-family: 'Roboto Slab'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/roboto-slab-600.woff2') format('woff2'); }
+@font-face { font-family: 'Roboto Slab'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/roboto-slab-700.woff2') format('woff2'); }
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   body {
-    @apply bg-slate-50 text-slate-800 antialiased;
+    @apply bg-page text-ink antialiased;
+    font-family: 'Inter', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   }
-  .font-display { font-family: 'Fraunces', Georgia, serif; }
+  /* Public / editorial headings (18.3) */
+  .font-display { font-family: 'Roboto Slab', Georgia, serif; }
+
+  /* Tabular figures so table columns align (18.2) */
+  th, td { font-variant-numeric: tabular-nums; }
+
+  /* Form controls: 18px box, navy checked fill (11.5) */
+  input[type="checkbox"], input[type="radio"] {
+    width: 18px; height: 18px; accent-color: #1F3864;
+  }
 }
 
 /* Landing page entrance animations */
@@ -20,28 +38,79 @@
 @keyframes reveal-up { to { opacity: 1; transform: translateY(0); } }
 
 @layer components {
+  /* Cards: white, hairline border, 2px radius, single subtle shadow (17.2) */
   .card {
-    @apply bg-white rounded-xl border border-slate-200 shadow-sm;
+    @apply bg-white border border-hairline;
+    border-radius: 2px;
+    box-shadow: 0 1px 2px rgba(16,24,40,0.05);
   }
+
+  /* Buttons (11.2 / 11.3): 2px radius, 40px height, 112px min-width, 20px padding,
+     14px/600, 8px icon gap. Colour follows role. */
   .btn {
-    @apply inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply inline-flex items-center justify-center gap-2 text-sm font-semibold tracking-[0.01em]
+           transition focus:outline-none focus:ring-2 focus:ring-offset-1
+           disabled:opacity-50 disabled:cursor-not-allowed;
+    height: 40px;
+    min-width: 112px;
+    padding: 0 20px;
+    border-radius: 2px;
+    line-height: 1;
+    white-space: nowrap;
   }
-  .btn-primary {
-    @apply btn bg-navy text-white hover:bg-navy-800 focus:ring-navy;
-  }
-  .btn-accent {
-    @apply btn bg-accent text-white hover:brightness-110 focus:ring-accent;
-  }
-  .btn-ghost {
-    @apply btn bg-transparent text-slate-600 hover:bg-slate-100;
-  }
-  .btn-outline {
-    @apply btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-50;
-  }
+  /* Square icon-only button (close, etc.) — never 112px wide */
+  .btn-icon { min-width: 0; width: 40px; height: 40px; padding: 0; }
+  /* Dense variant for table rows */
+  .btn-sm { height: 32px; min-width: 0; padding: 0 14px; }
+
+  .btn-primary { @apply btn bg-navy text-white hover:bg-navy-600 active:bg-navy-800 focus:ring-navy; }
+  .btn-approve { @apply btn bg-success text-white hover:bg-success-hover focus:ring-success; }
+  .btn-danger  { @apply btn bg-danger text-white hover:bg-danger-hover focus:ring-danger; }
+  /* Destructive (light): red outline */
+  .btn-danger-outline { @apply btn bg-white text-danger-text border border-danger-border hover:bg-danger-bg focus:ring-danger; }
+  /* Secondary emphasis: navy outline */
+  .btn-outline { @apply btn bg-white text-navy border border-[#C7D0E0] hover:bg-navy-50 focus:ring-navy; }
+  /* Neutral / tertiary: slate outline */
+  .btn-neutral { @apply btn bg-white text-[#334155] border border-control hover:bg-slate-50 focus:ring-navy; }
+  /* Attention / caution: orange outline */
+  .btn-accent  { @apply btn bg-white text-attention-text border border-attention-border hover:bg-attention-bg focus:ring-attention; }
+  /* Cancel / dismiss: ghost */
+  .btn-ghost   { @apply btn bg-transparent text-secondary hover:bg-slate-100 focus:ring-navy; }
+
+  /* Editorial CTA for the public/landing pages (18.3) — larger, self-sized, not the 40px app button */
+  .btn-cta { @apply inline-flex items-center justify-center gap-2 font-semibold transition; border-radius: 2px; }
+
+  /* Text inputs, selects, textareas (11.5) */
   .input {
-    @apply w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-navy focus:ring-1 focus:ring-navy outline-none;
+    @apply w-full text-sm text-ink bg-white placeholder:text-muted;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid #CBD5E1;
+    border-radius: 2px;
   }
-  .label {
-    @apply block text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1;
+  .input:focus {
+    outline: none;
+    border-color: #1F3864;
+    box-shadow: 0 0 0 2px rgba(31,56,100,0.22);
   }
+  textarea.input { height: auto; min-height: 96px; padding: 10px 12px; line-height: 1.5; }
+
+  /* Labels: 13px/600, ink, 6px above the control (11.5) */
+  .label { @apply block text-ink; font-size: 13px; font-weight: 600; line-height: 1.4; margin-bottom: 6px; }
+
+  /* Data tables (section 24): 44px navy sticky header, 48px rows, hairline separators,
+     no zebra, #F1F5F9 hover. */
+  .table-rims { @apply w-full text-sm; }
+  .table-rims thead th {
+    @apply bg-navy text-white text-left;
+    height: 44px; padding: 0 16px; font-size: 13px; font-weight: 600;
+    position: sticky; top: 0; z-index: 1; white-space: nowrap;
+  }
+  .table-rims thead th:last-child { text-align: right; }
+  .table-rims tbody td { height: 48px; padding: 12px 16px; border-bottom: 1px solid #E2E8F0; color: #13233F; }
+  .table-rims tbody tr:last-child td { border-bottom: 0; }
+  .table-rims tbody tr:hover { background: #F1F5F9; }
+
+  /* Info / system message panel (11.6): navy tint, no second blue. */
+  .panel-info { @apply bg-navy-50 border border-[#C7D0E0] text-navy; border-radius: 2px; }
 }

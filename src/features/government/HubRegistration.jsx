@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useStore } from "../../store/store";
-import { PageHeader, Badge, Modal, EmptyState } from "../../components/ui";
-import { statusTone, titleCase, uid } from "../../lib/helpers";
+import { PageHeader, Status, Modal, EmptyState } from "../../components/ui";
+import { uid } from "../../lib/helpers";
 import { Plus, Landmark, MapPin, ArrowRight } from "lucide-react";
 
 const REGIONS = ["Central", "Western", "Eastern", "Northern"];
@@ -41,23 +41,23 @@ export default function HubRegistration() {
             <div key={h.id} className="card p-5 flex flex-col">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 rounded-lg bg-navy-50 text-navy grid place-items-center"><Landmark size={20} /></div>
+                  <div className="h-10 w-10 rounded-[2px] bg-navy-50 text-navy grid place-items-center"><Landmark size={20} /></div>
                   <div>
-                    <div className="font-semibold text-slate-800">{h.name}</div>
-                    <div className="text-xs text-slate-500 flex items-center gap-1 mt-0.5"><MapPin size={12} /> {h.region} region</div>
+                    <div className="font-semibold text-ink">{h.name}</div>
+                    <div className="text-xs text-secondary flex items-center gap-1 mt-0.5"><MapPin size={12} /> {h.region} region</div>
                   </div>
                 </div>
-                <Badge tone={statusTone(h.status)}>{titleCase(h.status)}</Badge>
+                <Status value={h.status} />
               </div>
               {h.description && <p className="text-sm text-slate-500 mt-3">{h.description}</p>}
               <div className="mt-3 flex flex-wrap gap-1.5">
                 {h.focusAreas.map((f) => (
-                  <span key={f} className="text-xs bg-slate-100 text-slate-600 rounded-full px-2.5 py-0.5">{f}</span>
+                  <span key={f} className="text-xs bg-slate-100 text-secondary rounded-[2px] px-2.5 py-0.5">{f}</span>
                 ))}
               </div>
               <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
-                <span className="text-xs text-slate-400">Manager: {h.managerName || "-"}</span>
-                <Link to={`/government/hubs/${h.id}`} className="btn-outline px-3 py-1.5 text-xs">View hub <ArrowRight size={14} /></Link>
+                <span className="text-xs text-muted">Manager: {h.managerName || "-"}</span>
+                <Link to={`/government/hubs/${h.id}`} className="btn-neutral btn-sm text-xs">View hub <ArrowRight size={14} /></Link>
               </div>
             </div>
           ))}
@@ -65,7 +65,7 @@ export default function HubRegistration() {
       )}
 
       <Modal open={open} onClose={() => setOpen(false)} title="Register a regional hub"
-        footer={<><button className="btn-outline" onClick={() => setOpen(false)}>Cancel</button><button className="btn-primary" onClick={register}><Landmark size={16} /> Register hub</button></>}>
+        footer={<><button className="btn-ghost" onClick={() => setOpen(false)}>Cancel</button><button className="btn-primary" onClick={register}><Landmark size={16} /> Register Hub</button></>}>
         <div className="space-y-4">
           <div><label className="label">Hub name</label><input className="input" value={form.name} onChange={(e) => set("name", e.target.value)} placeholder="e.g. Central Regional Innovation Hub" /></div>
           <div><label className="label">Region</label><select className="input" value={form.region} onChange={(e) => set("region", e.target.value)}>{REGIONS.map((r) => <option key={r}>{r}</option>)}</select></div>

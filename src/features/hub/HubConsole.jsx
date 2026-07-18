@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useStore, selectors } from "../../store/store";
-import { PageHeader, StatCard, Badge, Modal, EmptyState } from "../../components/ui";
-import { statusTone, titleCase, fmtDate, uid } from "../../lib/helpers";
+import { PageHeader, StatCard, Badge, Status, Modal, EmptyState } from "../../components/ui";
+import { titleCase, fmtDate, uid } from "../../lib/helpers";
 import { Users, Award, Trophy, Box, Gift, Plus, Check, X, MapPin } from "lucide-react";
 
 function useHub() {
@@ -30,7 +30,7 @@ export function HubOverview() {
   const pending = members.filter((m) => m.status === "pending");
   return (
     <div>
-      <HubHeader hub={hub}><Badge tone={statusTone(hub.status)}>{titleCase(hub.status)}</Badge></HubHeader>
+      <HubHeader hub={hub}><Status value={hub.status} /></HubHeader>
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 mb-6">
         <StatCard label="Members" value={members.length} icon={Users} />
         <StatCard label="Pending" value={pending.length} icon={Users} tone="accent" />
@@ -55,25 +55,25 @@ export function HubMembers() {
       <HubHeader hub={hub} />
       <h2 className="font-bold text-navy mb-4">Members & Approvals</h2>
       {members.length === 0 ? <EmptyState title="No members yet" hint="Innovators who register into this hub will appear here." /> : (
-        <div className="card p-5">
-          <table className="w-full text-sm">
-            <thead><tr className="text-left text-slate-500 border-b border-slate-200">
-              <th className="py-2 pr-4 font-semibold">Member</th><th className="py-2 pr-4 font-semibold">Type</th><th className="py-2 pr-4 font-semibold">Field</th><th className="py-2 pr-4 font-semibold">Status</th><th className="py-2 pr-4 font-semibold text-right">Action</th>
+        <div className="card overflow-x-auto">
+          <table className="table-rims">
+            <thead><tr>
+              <th style={{ textAlign: "left" }}>Member</th><th style={{ textAlign: "left" }}>Type</th><th style={{ textAlign: "left" }}>Field</th><th style={{ textAlign: "left" }}>Status</th><th>Action</th>
             </tr></thead>
             <tbody>
               {members.map((m) => (
-                <tr key={m.id} className="border-b border-slate-100 last:border-0">
-                  <td className="py-3 pr-4 font-medium text-slate-800">{m.name}</td>
-                  <td className="py-3 pr-4 text-slate-600">{titleCase(m.type)}</td>
-                  <td className="py-3 pr-4 text-slate-600">{m.profile?.field || "-"}</td>
-                  <td className="py-3 pr-4"><Badge tone={statusTone(m.status)}>{titleCase(m.status)}</Badge></td>
-                  <td className="py-3 pr-4 text-right">
+                <tr key={m.id}>
+                  <td className="font-semibold text-ink">{m.name}</td>
+                  <td className="text-secondary">{titleCase(m.type)}</td>
+                  <td className="text-secondary">{m.profile?.field || "-"}</td>
+                  <td><Status value={m.status} /></td>
+                  <td className="text-right">
                     {m.status === "pending" ? (
                       <div className="inline-flex gap-2">
-                        <button className="btn bg-green-600 text-white hover:bg-green-700 px-2.5 py-1.5 text-xs" onClick={() => setStatus(m, "approved")}><Check size={13} /> Approve</button>
-                        <button className="btn-outline px-2.5 py-1.5 text-xs text-red-600 border-red-200 hover:bg-red-50" onClick={() => setStatus(m, "rejected")}><X size={13} /> Reject</button>
+                        <button className="btn-approve btn-sm text-xs" onClick={() => setStatus(m, "approved")}><Check size={14} /> Approve</button>
+                        <button className="btn-danger-outline btn-sm text-xs" onClick={() => setStatus(m, "rejected")}><X size={14} /> Reject</button>
                       </div>
-                    ) : <span className="text-xs text-slate-400">-</span>}
+                    ) : <span className="text-xs text-muted">-</span>}
                   </td>
                 </tr>
               ))}
@@ -102,7 +102,7 @@ export function HubMentorship() {
         <div className="grid md:grid-cols-2 gap-4">
           {list.map((m) => (
             <div key={m.id} className="card p-5">
-              <div className="flex justify-between items-start"><div className="font-semibold text-slate-800">{m.title}</div><Badge tone="blue">{m.applicants.length}/{m.slots} applied</Badge></div>
+              <div className="flex justify-between items-start"><div className="font-semibold text-slate-800">{m.title}</div><Badge tone="info">{m.applicants.length}/{m.slots} applied</Badge></div>
               <p className="text-sm text-slate-500 mt-1">{m.description}</p>
               <div className="text-xs text-slate-400 mt-3">Mentor: {m.mentor || "-"}</div>
             </div>
@@ -210,7 +210,7 @@ export function HubProgrammes() {
           {list.map((p) => (
             <div key={p.id} className="card p-4 flex items-start justify-between gap-4">
               <div><div className="font-semibold text-slate-800">{p.title}</div><p className="text-sm text-slate-500 mt-0.5">{p.description}</p><div className="text-xs text-slate-400 mt-2">Source: {p.source} · Deadline: {fmtDate(p.deadline)}</div></div>
-              <Badge tone="blue">{p.type}</Badge>
+              <Badge tone="info">{p.type}</Badge>
             </div>
           ))}
         </div>

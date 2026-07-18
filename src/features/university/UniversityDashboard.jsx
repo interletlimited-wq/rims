@@ -1,6 +1,5 @@
 import { useStore } from "../../store/store";
-import { PageHeader, StatCard, Badge } from "../../components/ui";
-import { statusTone, titleCase } from "../../lib/helpers";
+import { PageHeader, StatCard, Status } from "../../components/ui";
 import { Building2, Users, GraduationCap, FlaskConical } from "lucide-react";
 
 export default function UniversityDashboard() {
@@ -35,7 +34,7 @@ export default function UniversityDashboard() {
                   <div className="font-medium text-slate-800">{u.name}</div>
                   <div className="text-xs text-slate-500">{u.region} region</div>
                 </div>
-                <Badge tone={statusTone(u.status)}>{titleCase(u.status)}</Badge>
+                <Status value={u.status} />
               </div>
             ))}
           </div>
@@ -49,7 +48,7 @@ export default function UniversityDashboard() {
             ))}
           </ul>
           <p className="text-xs text-slate-400 mt-4">
-            Phase 2 makes this structure fully editable (add colleges, schools/faculties, departments, programmes; assign HoDs and deans).
+            The institution's academic hierarchy — colleges, schools and faculties, departments and programmes, with deans and heads assigned at each level.
           </p>
         </div>
       </div>

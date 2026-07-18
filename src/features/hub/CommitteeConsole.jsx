@@ -98,8 +98,8 @@ export default function CommitteeConsole() {
                 <label className="label">Your comment (required)</label>
                 <textarea className="input" rows={2} value={comment} onChange={(e) => setComment(e.target.value)} placeholder="Reason for your recommendation…" />
                 <div className="flex gap-2 mt-2 justify-end">
-                  <button className="btn px-3 py-2 text-sm bg-red-600 text-white hover:bg-red-700 disabled:opacity-50" disabled={!comment.trim()} onClick={() => castVote("not_recommend")}><ThumbsDown size={15} /> Not recommend</button>
-                  <button className="btn px-3 py-2 text-sm bg-green-600 text-white hover:bg-green-700 disabled:opacity-50" disabled={!comment.trim()} onClick={() => castVote("recommend")}><ThumbsUp size={15} /> Recommend</button>
+                  <button className="btn-danger-outline text-sm" disabled={!comment.trim()} onClick={() => castVote("not_recommend")}><ThumbsDown size={15} /> Not Recommend</button>
+                  <button className="btn-approve text-sm" disabled={!comment.trim()} onClick={() => castVote("recommend")}><ThumbsUp size={15} /> Recommend</button>
                 </div>
               </div>
             ) : <div className="text-sm text-green-700 flex items-center gap-1"><CheckCircle2 size={15} /> You have voted.</div>}
@@ -128,8 +128,8 @@ export default function CommitteeConsole() {
                     <label className="label">Chair comment (required)</label>
                     <textarea className="input" rows={2} value={chairComment} onChange={(e) => setChairComment(e.target.value)} />
                     <div className="flex gap-2 mt-2 justify-end">
-                      <button className="btn-outline px-3 py-2 text-sm text-red-600 border-red-200 hover:bg-red-50 disabled:opacity-50" disabled={!chairComment.trim()} onClick={() => chairDecide("reject_to_applicant")}>Reject to applicant</button>
-                      <button className="btn-primary px-3 py-2 text-sm disabled:opacity-50" disabled={!chairComment.trim()} onClick={() => chairDecide("forward")}>Forward to manager</button>
+                      <button className="btn-danger-outline text-sm" disabled={!chairComment.trim()} onClick={() => chairDecide("reject_to_applicant")}>Reject to Applicant</button>
+                      <button className="btn-primary text-sm" disabled={!chairComment.trim()} onClick={() => chairDecide("forward")}>Forward to Manager</button>
                     </div>
                   </>
                 )}

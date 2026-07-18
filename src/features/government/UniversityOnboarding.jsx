@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useStore } from "../../store/store";
-import { PageHeader, Badge, Modal, EmptyState } from "../../components/ui";
-import { statusTone, titleCase, fmtDate, uid } from "../../lib/helpers";
+import { PageHeader, Status, Modal, EmptyState } from "../../components/ui";
+import { fmtDate, uid } from "../../lib/helpers";
 import { Plus, Building2, Mail, CheckCircle2, Copy } from "lucide-react";
 
 const REGIONS = ["Central", "Western", "Eastern", "Northern"];
@@ -43,27 +43,27 @@ export default function UniversityOnboarding() {
       {state.universities.length === 0 ? (
         <EmptyState title="No universities yet" hint="Onboard the first institution to get started." />
       ) : (
-        <div className="card p-5">
-          <table className="w-full text-sm">
+        <div className="card overflow-x-auto">
+          <table className="table-rims">
             <thead>
-              <tr className="text-left text-slate-500 border-b border-slate-200">
-                <th className="py-2 pr-4 font-semibold">University</th>
-                <th className="py-2 pr-4 font-semibold">Region</th>
-                <th className="py-2 pr-4 font-semibold">Admin account</th>
-                <th className="py-2 pr-4 font-semibold">Onboarded</th>
-                <th className="py-2 pr-4 font-semibold">Status</th>
+              <tr>
+                <th style={{ textAlign: "left" }}>University</th>
+                <th style={{ textAlign: "left" }}>Region</th>
+                <th style={{ textAlign: "left" }}>Admin account</th>
+                <th style={{ textAlign: "left" }}>Onboarded</th>
+                <th style={{ textAlign: "left" }}>Status</th>
               </tr>
             </thead>
             <tbody>
               {state.universities.map((u) => {
                 const admin = state.accounts.find((a) => a.role === "university" && a.universityId === u.id);
                 return (
-                  <tr key={u.id} className="border-b border-slate-100 last:border-0">
-                    <td className="py-3 pr-4 font-medium text-slate-800">{u.name}</td>
-                    <td className="py-3 pr-4 text-slate-600">{u.region}</td>
-                    <td className="py-3 pr-4 text-slate-600">{admin ? admin.email : <span className="text-slate-400">-</span>}</td>
-                    <td className="py-3 pr-4 text-slate-600">{fmtDate(u.onboardedAt)}</td>
-                    <td className="py-3 pr-4"><Badge tone={statusTone(u.status)}>{titleCase(u.status)}</Badge></td>
+                  <tr key={u.id}>
+                    <td className="font-semibold text-ink">{u.name}</td>
+                    <td className="text-secondary">{u.region}</td>
+                    <td className="text-secondary">{admin ? admin.email : <span className="text-muted">-</span>}</td>
+                    <td className="text-secondary">{fmtDate(u.onboardedAt)}</td>
+                    <td><Status value={u.status} /></td>
                   </tr>
                 );
               })}
@@ -75,8 +75,8 @@ export default function UniversityOnboarding() {
       {/* Onboard modal */}
       <Modal open={open} onClose={() => setOpen(false)} title="Onboard a university"
         footer={<>
-          <button className="btn-outline" onClick={() => setOpen(false)}>Cancel</button>
-          <button className="btn-primary" onClick={onboard}><Building2 size={16} /> Onboard & provision admin</button>
+          <button className="btn-ghost" onClick={() => setOpen(false)}>Cancel</button>
+          <button className="btn-primary" onClick={onboard}><Building2 size={16} /> Onboard & Provision Admin</button>
         </>}>
         <div className="space-y-4">
           <div>
@@ -119,17 +119,17 @@ export default function UniversityOnboarding() {
         footer={<button className="btn-primary" onClick={() => setCreated(null)}>Done</button>}>
         {created && (
           <div className="space-y-4">
-            <div className="flex items-center gap-2 text-green-700">
+            <div className="flex items-center gap-2 text-success-text">
               <CheckCircle2 size={20} /> <span className="font-semibold">{created.uni} is now onboarding.</span>
             </div>
-            <div className="flex items-start gap-2 rounded-lg bg-blue-50 border border-blue-100 p-3 text-sm text-blue-800">
+            <div className="flex items-start gap-2 panel-info p-3 text-sm">
               <Mail size={18} className="shrink-0 mt-0.5" />
               A set-password email has been sent to <strong>{created.email}</strong>.
             </div>
-            <div className="rounded-lg border border-slate-200 p-4">
-              <div className="text-xs font-semibold uppercase tracking-wide text-slate-400 mb-2">Demo credentials (also on the login page)</div>
-              <div className="font-mono text-sm text-slate-700">{created.email}</div>
-              <div className="font-mono text-sm text-slate-700">{created.password}</div>
+            <div className="rounded-[2px] border border-hairline p-4">
+              <div className="text-xs font-semibold text-secondary mb-2">Demo credentials (also on the login page)</div>
+              <div className="font-mono text-sm text-ink">{created.email}</div>
+              <div className="font-mono text-sm text-ink">{created.password}</div>
             </div>
           </div>
         )}

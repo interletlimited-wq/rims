@@ -38,7 +38,7 @@ export default function LandingPage() {
         </nav>
         <div className="flex items-center gap-2">
           <Link to="/login" className="text-sm font-semibold text-white/80 hover:text-white px-4 py-2">Log in</Link>
-          <Link to="/register" className="btn bg-accent text-white hover:brightness-110 text-sm">Get started <ArrowRight size={15} /></Link>
+          <Link to="/register" className="btn-cta bg-accent text-white hover:brightness-110 text-sm">Get started <ArrowRight size={15} /></Link>
         </div>
       </div>
       </header>
@@ -47,7 +47,7 @@ export default function LandingPage() {
       <section className="relative">
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           <div className="absolute -top-32 -right-24 h-[460px] w-[460px] rounded-full bg-accent/20 blur-[120px]" />
-          <div className="absolute top-40 -left-24 h-[380px] w-[380px] rounded-full bg-blue-500/20 blur-[120px]" />
+          <div className="absolute top-40 -left-24 h-[380px] w-[380px] rounded-full bg-[#2E5496]/25 blur-[120px]" />
           <div className="absolute inset-0 opacity-[0.06]" style={{ backgroundImage: "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)", backgroundSize: "56px 56px" }} />
         </div>
 
@@ -66,13 +66,13 @@ export default function LandingPage() {
               so talent, ideas and capital finally find one another.
             </p>
             <div className="reveal reveal-4 mt-7 flex flex-wrap items-center gap-3">
-              <Link to="/register" className="btn bg-accent text-white hover:brightness-110 px-5 py-3 text-base">
+              <Link to="/register" className="btn-cta bg-accent text-white hover:brightness-110 px-5 py-3 text-base">
                 Create an account <ArrowRight size={18} />
               </Link>
-              <Link to="/login" className="btn border border-white/20 text-white hover:bg-white/10 px-5 py-3 text-base">
+              <Link to="/login" className="btn-cta border border-white/20 text-white hover:bg-white/10 px-5 py-3 text-base">
                 Log in
               </Link>
-              <Link to="/career-guidance" className="btn text-white/70 hover:text-white px-3 py-3 text-base">
+              <Link to="/career-guidance" className="btn-cta text-white/70 hover:text-white px-3 py-3 text-base">
                 Explore career guidance
               </Link>
             </div>
@@ -145,8 +145,8 @@ export default function LandingPage() {
             effort into a coordinated national programme.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link to="/register" className="btn bg-accent text-white hover:brightness-110 px-6 py-3 text-base">Get started <ArrowRight size={18} /></Link>
-            <Link to="/login" className="btn border border-white/20 text-white hover:bg-white/10 px-6 py-3 text-base">Log in</Link>
+            <Link to="/register" className="btn-cta bg-accent text-white hover:brightness-110 px-6 py-3 text-base">Get started <ArrowRight size={18} /></Link>
+            <Link to="/login" className="btn-cta border border-white/20 text-white hover:bg-white/10 px-6 py-3 text-base">Log in</Link>
           </div>
         </div>
       </section>

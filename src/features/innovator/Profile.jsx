@@ -45,7 +45,7 @@ export default function Profile() {
           <div>
             <div className="font-display text-2xl font-semibold text-navy">{me.name}</div>
             <div className="flex items-center gap-2 mt-1">
-              <Badge tone="blue">{isEntity ? "Entity / Organisation" : "Individual"}</Badge>
+              <Badge tone="info">{isEntity ? "Entity / Organisation" : "Individual"}</Badge>
               <Badge tone={me.status === "approved" ? "green" : me.status === "pending" ? "amber" : "slate"}>{titleCase(me.status)}</Badge>
               {hub && <span className="text-xs text-slate-400">{hub.name}</span>}
             </div>

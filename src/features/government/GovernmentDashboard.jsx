@@ -1,6 +1,5 @@
 import { useStore } from "../../store/store";
-import { PageHeader, StatCard, Badge } from "../../components/ui";
-import { statusTone, titleCase } from "../../lib/helpers";
+import { PageHeader, StatCard, Status } from "../../components/ui";
 import { Landmark, Building2, Lightbulb, ClipboardCheck } from "lucide-react";
 
 export default function GovernmentDashboard() {
@@ -24,31 +23,31 @@ export default function GovernmentDashboard() {
       <div className="card p-5">
         <h2 className="font-bold text-navy mb-3">Regional hubs at a glance</h2>
         <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+          <table className="table-rims">
             <thead>
-              <tr className="text-left text-slate-500 border-b border-slate-200">
-                <th className="py-2 pr-4 font-semibold">Hub</th>
-                <th className="py-2 pr-4 font-semibold">Region</th>
-                <th className="py-2 pr-4 font-semibold">Manager</th>
-                <th className="py-2 pr-4 font-semibold">Focus areas</th>
-                <th className="py-2 pr-4 font-semibold">Status</th>
+              <tr>
+                <th style={{ textAlign: "left" }}>Hub</th>
+                <th style={{ textAlign: "left" }}>Region</th>
+                <th style={{ textAlign: "left" }}>Manager</th>
+                <th style={{ textAlign: "left" }}>Focus areas</th>
+                <th style={{ textAlign: "left" }}>Status</th>
               </tr>
             </thead>
             <tbody>
               {state.hubs.map((h) => (
-                <tr key={h.id} className="border-b border-slate-100 last:border-0">
-                  <td className="py-2.5 pr-4 font-medium text-slate-800">{h.name}</td>
-                  <td className="py-2.5 pr-4 text-slate-600">{h.region}</td>
-                  <td className="py-2.5 pr-4 text-slate-600">{h.managerName}</td>
-                  <td className="py-2.5 pr-4 text-slate-600">{h.focusAreas.join(", ")}</td>
-                  <td className="py-2.5 pr-4"><Badge tone={statusTone(h.status)}>{titleCase(h.status)}</Badge></td>
+                <tr key={h.id}>
+                  <td className="font-semibold text-ink">{h.name}</td>
+                  <td className="text-secondary">{h.region}</td>
+                  <td className="text-secondary">{h.managerName}</td>
+                  <td className="text-secondary">{h.focusAreas.join(", ")}</td>
+                  <td><Status value={h.status} /></td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
         <p className="text-xs text-slate-400 mt-4">
-          Phase 1 will make hubs fully manageable (create, edit, configure standards, approvals queue). This dashboard reads live from the seeded demo data.
+          Coordinating four regional hubs across Uganda. Figures read live from the platform data — register hubs, onboard universities, and configure collaboration standards from the sections in the left navigation.
         </p>
       </div>
     </div>

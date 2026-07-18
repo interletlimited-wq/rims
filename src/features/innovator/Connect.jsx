@@ -35,9 +35,9 @@ export default function Connect() {
     if (c.status === "accepted") return <button className="btn-outline px-3 py-1.5 text-xs" onClick={() => startChat(other)}><MessageCircle size={14} /> Message</button>;
     if (c.status === "pending" && c.from === me.id) return <Badge tone="amber"><Clock size={12} className="inline mr-1" />Requested</Badge>;
     if (c.status === "pending" && c.to === me.id) return (
-      <span className="inline-flex gap-1">
-        <button className="btn bg-green-600 text-white hover:bg-green-700 px-2.5 py-1.5 text-xs" onClick={() => respond(c.id, true)}><Check size={13} /></button>
-        <button className="btn-outline px-2.5 py-1.5 text-xs text-red-600 border-red-200" onClick={() => respond(c.id, false)}><X size={13} /></button>
+      <span className="inline-flex gap-2">
+        <button className="btn-approve btn-sm text-xs" onClick={() => respond(c.id, true)}><Check size={14} /> Accept</button>
+        <button className="btn-danger-outline btn-sm text-xs" onClick={() => respond(c.id, false)}><X size={14} /> Decline</button>
       </span>
     );
     return <Badge tone="slate">{titleCase(c.status)}</Badge>;
@@ -120,8 +120,8 @@ export default function Connect() {
               <div key={c.id} className="flex items-center justify-between py-1.5">
                 <span className="text-sm text-slate-700">{from?.name} wants to connect</span>
                 <span className="inline-flex gap-2">
-                  <button className="btn bg-green-600 text-white hover:bg-green-700 px-2.5 py-1.5 text-xs" onClick={() => respond(c.id, true)}><Check size={13} /> Accept</button>
-                  <button className="btn-outline px-2.5 py-1.5 text-xs text-red-600 border-red-200" onClick={() => respond(c.id, false)}><X size={13} /> Decline</button>
+                  <button className="btn-approve btn-sm text-xs" onClick={() => respond(c.id, true)}><Check size={14} /> Accept</button>
+                  <button className="btn-danger-outline btn-sm text-xs" onClick={() => respond(c.id, false)}><X size={14} /> Decline</button>
                 </span>
               </div>
             );

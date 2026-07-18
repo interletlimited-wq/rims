@@ -16,21 +16,21 @@ export const fmtDate = (d) => {
 export const titleCase = (s = "") =>
   s.replace(/[_-]/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 
-// Status badge colour mapping
+// Legacy chip-tone helper (no bright blue). Prefer <Status value=…/> for real statuses.
 export const statusTone = (status) => {
   const map = {
-    approved: "green",
-    active: "green",
-    endorsed: "green",
-    pending: "amber",
-    under_review: "amber",
-    draft: "slate",
-    rejected: "red",
-    returned: "red",
-    onboarding: "blue",
-    suspended: "slate",
+    approved: "success",
+    active: "success",
+    endorsed: "success",
+    pending: "attention",
+    under_review: "attention",
+    onboarding: "attention",
+    draft: "neutral",
+    rejected: "negative",
+    returned: "negative",
+    suspended: "negative",
   };
-  return map[status] || "slate";
+  return map[status] || "neutral";
 };
 
 export const ROLES = [

@@ -1,6 +1,6 @@
 import { NavLink, useNavigate, Link } from "react-router-dom";
 import { useStore, selectors } from "../store/store";
-import { Landmark, Building2, Lightbulb, Network, RotateCcw, LogOut, ChevronDown } from "lucide-react";
+import { Landmark, Building2, Lightbulb, Network, RotateCcw, LogOut, ChevronDown, Menu, X } from "lucide-react";
 import { useState } from "react";
 
 const roleIcon = { government: Landmark, university: Building2, innovator: Lightbulb, hub: Network };
@@ -72,6 +72,7 @@ function UserMenu() {
 
 export default function AppShell({ children }) {
   const { state, dispatch } = useStore();
+  const [navOpen, setNavOpen] = useState(false);
   const role = state.session?.role || state.role;
   let nav = NAV[role] || [];
   if (role === "innovator") {
@@ -91,37 +92,48 @@ export default function AppShell({ children }) {
   }
   const Icon = roleIcon[role] || Landmark;
   return (
-    <div className="min-h-screen flex">
-      <aside className="w-64 shrink-0 bg-navy text-white flex flex-col">
-        <Link to="/" className="px-5 py-5 border-b border-white/10 block">
-          <div className="text-xl font-extrabold tracking-tight font-display">RIMS</div>
-          <div className="text-[11px] text-white/60 leading-tight mt-0.5">Enhancing Research &amp; Innovation</div>
-        </Link>
-        <div className="px-4 py-3 flex items-center gap-2 text-white/80 text-sm border-b border-white/10">
-          <Icon size={16} /><span>{roleLabel[role] || role}</span>
+    <div className="min-h-screen desktop:flex">
+      {/* Scrim on mobile when the drawer is open */}
+      {navOpen && <div className="fixed inset-0 bg-slate-900/40 z-30 desktop:hidden" onClick={() => setNavOpen(false)} aria-hidden="true" />}
+
+      <aside className={`fixed inset-y-0 left-0 z-40 w-64 shrink-0 bg-navy text-white flex flex-col transform transition-transform duration-200
+        ${navOpen ? "translate-x-0" : "-translate-x-full"} desktop:translate-x-0 desktop:static desktop:z-auto`}>
+        <div className="px-5 py-5 border-b border-white/10 flex items-center justify-between">
+          <Link to="/" className="block" onClick={() => setNavOpen(false)}>
+            <div className="text-xl font-extrabold tracking-tight font-display">RIMS</div>
+            <div className="text-[11px] text-white/60 leading-tight mt-0.5">Enhancing Research &amp; Innovation</div>
+          </Link>
+          <button className="desktop:hidden text-white/70 hover:text-white" onClick={() => setNavOpen(false)} aria-label="Close menu"><X size={20} /></button>
         </div>
-        <nav className="flex-1 px-3 py-4 space-y-1">
+        <div className="px-4 py-3 flex items-center gap-2 text-white/80 text-sm border-b border-white/10">
+          <Icon size={20} strokeWidth={1.75} /><span>{roleLabel[role] || role}</span>
+        </div>
+        <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
           {nav.map((item) => (
-            <NavLink key={item.to} to={item.to} end={item.end}
-              className={({ isActive }) => `block px-3 py-2 rounded-lg text-sm transition ${isActive ? "bg-white/15 font-semibold" : "text-white/75 hover:bg-white/10"}`}>
+            <NavLink key={item.to} to={item.to} end={item.end} onClick={() => setNavOpen(false)}
+              className={({ isActive }) => `block px-3 py-2 rounded-[2px] text-sm transition ${isActive ? "bg-white/15 font-semibold" : "text-white/75 hover:bg-white/10"}`}>
               {item.label}
             </NavLink>
           ))}
         </nav>
         <div className="px-3 py-4 border-t border-white/10">
-          <button className="w-full btn text-white/70 hover:bg-white/10 justify-center"
+          <button className="w-full btn-ghost text-white/70 hover:bg-white/10"
             onClick={() => { if (confirm("Reset all demo data to the seeded state? You will be logged out.")) { dispatch({ type: "RESET" }); } }}>
-            <RotateCcw size={15} /> Reset demo data
+            <RotateCcw size={16} /> Reset Demo Data
           </button>
           <div className="text-[10px] text-white/40 text-center mt-3">RIMS by Interlet Limited</div>
         </div>
       </aside>
+
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-6">
-          <div className="text-sm text-slate-400">Research &amp; Innovation Management System</div>
+        <header className="h-16 bg-white border-b border-hairline flex items-center justify-between px-4 desktop:px-6">
+          <div className="flex items-center gap-3">
+            <button className="desktop:hidden text-secondary hover:text-navy" onClick={() => setNavOpen(true)} aria-label="Open menu"><Menu size={22} /></button>
+            <div className="text-sm text-muted hidden sm:block">Research &amp; Innovation Management System</div>
+          </div>
           <UserMenu />
         </header>
-        <main className="flex-1 p-6 overflow-y-auto bg-slate-50">{children}</main>
+        <main className="flex-1 px-4 tablet:px-5 desktop:px-6 py-6 overflow-y-auto bg-page">{children}</main>
       </div>
     </div>
   );

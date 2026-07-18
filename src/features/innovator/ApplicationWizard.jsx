@@ -214,7 +214,7 @@ export default function ApplicationWizard() {
               <Review label="Why this hub" value={data.why} />
               <Review label="Support sought" value={data.support.join(", ")} />
               {data.team && <Review label="Team" value={data.team} />}
-              <div className="rounded-lg bg-blue-50 border border-blue-100 p-3 text-sm text-blue-800 mt-2">
+              <div className="panel-info p-3 text-sm mt-2">
                 On submit, your application goes to the hub manager for review. You'll see "pending" until they approve it.
               </div>
             </div>

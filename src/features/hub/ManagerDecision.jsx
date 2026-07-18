@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useStore, selectors } from "../../store/store";
-import { PageHeader, StatCard, Badge, Modal, EmptyState } from "../../components/ui";
-import { titleCase, fmtDate } from "../../lib/helpers";
+import { PageHeader, StatCard, Status, Modal, EmptyState } from "../../components/ui";
+import { titleCase } from "../../lib/helpers";
 import ApplicationDetail from "./ApplicationDetail";
 import { Gavel, Eye, Check, X, FileText, CheckCircle2 } from "lucide-react";
 
@@ -55,8 +55,8 @@ export default function ManagerDecision() {
         <div className="card divide-y divide-slate-100">
           {decided.map((inv) => (
             <div key={inv.id} className="p-4 flex items-center justify-between gap-4">
-              <div><div className="font-medium text-slate-800">{inv.name}</div><div className="text-sm text-slate-500">{inv.application?.innovationTitle}</div></div>
-              <Badge tone={inv.status === "approved" ? "green" : "red"}>{titleCase(inv.status)}</Badge>
+              <div><div className="font-medium text-ink">{inv.name}</div><div className="text-sm text-secondary">{inv.application?.innovationTitle}</div></div>
+              <Status value={inv.status} />
             </div>
           ))}
         </div>
@@ -95,8 +95,8 @@ export default function ManagerDecision() {
               <label className="label">Decision comment (required)</label>
               <textarea className="input" rows={2} value={comment} onChange={(e) => setComment(e.target.value)} placeholder="Record your reasoning…" />
               <div className="flex gap-2 mt-2 justify-end">
-                <button className="btn px-3 py-2 text-sm bg-red-600 text-white hover:bg-red-700 disabled:opacity-50" disabled={!comment.trim()} onClick={() => decide("reject")}><X size={15} /> Reject (back to committee)</button>
-                <button className="btn px-3 py-2 text-sm bg-green-600 text-white hover:bg-green-700 disabled:opacity-50" disabled={!comment.trim()} onClick={() => decide("approve")}><Check size={15} /> Approve & admit</button>
+                <button className="btn-danger-outline text-sm" disabled={!comment.trim()} onClick={() => decide("reject")}><X size={15} /> Reject to Committee</button>
+                <button className="btn-approve text-sm" disabled={!comment.trim()} onClick={() => decide("approve")}><Check size={15} /> Approve & Admit</button>
               </div>
             </div>
           </div>

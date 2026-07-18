@@ -128,7 +128,7 @@ export function InnovatorProjects() {
             <div key={p.id} className="card p-5">
               <div className="flex items-start justify-between gap-3">
                 <div><div className="font-semibold text-slate-800">{p.title}</div><p className="text-sm text-slate-500 mt-0.5">{p.summary}</p></div>
-                <div className="flex flex-col items-end gap-1 shrink-0"><Badge tone="blue">{titleCase(p.kind)}</Badge><Badge tone="slate">{p.discipline}</Badge></div>
+                <div className="flex flex-col items-end gap-1 shrink-0"><Badge tone="info">{titleCase(p.kind)}</Badge><Badge tone="slate">{p.discipline}</Badge></div>
               </div>
               <div className="mt-2">
                 <Link to={`/innovator/projects/${p.id}`} className="text-xs text-navy font-semibold hover:underline">Open project &amp; documents →</Link>
@@ -218,7 +218,7 @@ export function InnovatorOpportunities() {
           {programmes.map((p) => (
             <div key={p.id} className="card p-4 flex items-start justify-between gap-4">
               <div><div className="font-semibold text-slate-800">{p.title}</div><p className="text-sm text-slate-500 mt-0.5">{p.description}</p><div className="text-xs text-slate-400 mt-2">Source: {p.source} · Deadline: {fmtDate(p.deadline)}</div></div>
-              <Badge tone="blue">{p.type}</Badge>
+              <Badge tone="info">{p.type}</Badge>
             </div>
           ))}
         </div>
