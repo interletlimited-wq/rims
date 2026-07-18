@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useStore, selectors } from "../../store/store";
-import { PageHeader, StatCard, Badge, Modal, EmptyState } from "../../components/ui";
-import { statusTone, titleCase, fmtDate, uid } from "../../lib/helpers";
+import { PageHeader, StatCard, Badge, Status, Modal, EmptyState } from "../../components/ui";
+import { titleCase, fmtDate, uid } from "../../lib/helpers";
 import { rules, validateFields } from "../../lib/validate";
 import { Rocket, Users2, Award, Trophy, Gift, Box, Plus, ClipboardList, Clock, CheckCircle2, ArrowRight } from "lucide-react";
 
