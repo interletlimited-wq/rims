@@ -70,7 +70,7 @@ export default function ProfileShowcase({ innovator, editable }) {
         <div className="flex flex-wrap gap-1.5 items-center">
           {tags.map((t) => (
             <span key={t} className="inline-flex items-center gap-1 text-xs bg-slate-100 text-ink rounded-[2px] pl-2.5 pr-1.5 py-1">
-              {t}{editable && <button onClick={() => removeTag(f.key, t)} className="text-muted hover:text-red-500">&times;</button>}
+              {t}{editable && <button onClick={() => removeTag(f.key, t)} className="text-muted hover:text-danger">&times;</button>}
             </span>
           ))}
           {tags.length === 0 && !editable && <span className="text-sm text-muted">None</span>}

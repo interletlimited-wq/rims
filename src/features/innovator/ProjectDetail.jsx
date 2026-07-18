@@ -63,7 +63,7 @@ export default function ProjectDetail() {
           {docs.map((d) => (
             <div key={d.id} className="p-4 flex items-center justify-between gap-4">
               <div className="flex items-center gap-3 min-w-0">
-                <div className={`h-10 w-10 rounded-[2px] grid place-items-center shrink-0 ${d.encrypted ? "bg-amber-50 text-amber-600" : "bg-navy-50 text-navy"}`}>
+                <div className={`h-10 w-10 rounded-[2px] grid place-items-center shrink-0 ${d.encrypted ? "bg-attention-bg text-attention-text" : "bg-navy-50 text-navy"}`}>
                   {d.encrypted ? <Lock size={18} /> : <FileText size={18} />}
                 </div>
                 <div className="min-w-0">
@@ -105,7 +105,7 @@ export default function ProjectDetail() {
         <p className="text-sm text-secondary mb-3">Set a passphrase to lock <strong>{encrypting?.name}</strong>. You'll need it to unlock later.</p>
         <label className="label">Passphrase</label>
         <input type="password" className="input" value={pass} onChange={(e) => setPass(e.target.value)} placeholder="Choose a passphrase" />
-        {err && <p className="text-xs text-red-600 mt-1">{err}</p>}
+        {err && <p className="text-xs text-danger-text mt-1">{err}</p>}
       </Modal>
 
       {/* Unlock */}
@@ -114,7 +114,7 @@ export default function ProjectDetail() {
         <p className="text-sm text-secondary mb-3">Enter the passphrase to unlock this document.</p>
         <label className="label">Passphrase</label>
         <input type="password" className="input" value={pass} onChange={(e) => setPass(e.target.value)} />
-        {err && <p className="text-xs text-red-600 mt-1">{err}</p>}
+        {err && <p className="text-xs text-danger-text mt-1">{err}</p>}
         <p className="text-xs text-muted mt-2">Demo hint: the seeded locked file uses <span className="font-mono">demo123</span>.</p>
       </Modal>
     </div>

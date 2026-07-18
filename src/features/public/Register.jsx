@@ -61,7 +61,7 @@ export default function Register() {
   };
 
   const inputClass = (k) => `input ${errors[k] && touched[k] ? "border-red-400 focus:border-red-400 focus:ring-red-400" : ""}`;
-  const Err = ({ k }) => (errors[k] && touched[k] ? <p className="text-xs text-red-600 mt-1">{errors[k]}</p> : null);
+  const Err = ({ k }) => (errors[k] && touched[k] ? <p className="text-xs text-danger-text mt-1">{errors[k]}</p> : null);
 
   return (
     <AuthLayout title="Create your account" subtitle="Join the national research & innovation ecosystem.">
@@ -109,7 +109,7 @@ export default function Register() {
             <input type="password" className={inputClass("confirmPassword")} value={form.confirmPassword} onChange={(e) => set("confirmPassword", e.target.value)} onBlur={() => blur("confirmPassword")} placeholder="Re-enter your password" />
             <Err k="confirmPassword" />
           </div>
-          {formError && <p className="text-sm text-red-600">{formError}</p>}
+          {formError && <p className="text-sm text-danger-text">{formError}</p>}
           <button className="btn-primary w-full justify-center py-2.5">Create Account <ArrowRight size={16} /></button>
           <p className="text-xs text-slate-400 text-center">After signing up, you'll complete a guided application to a regional hub.</p>
         </form>

@@ -102,7 +102,7 @@ export default function CommitteeConsole() {
                   <button className="btn-approve text-sm" disabled={!comment.trim()} onClick={() => castVote("recommend")}><ThumbsUp size={15} /> Recommend</button>
                 </div>
               </div>
-            ) : <div className="text-sm text-green-700 flex items-center gap-1"><CheckCircle2 size={15} /> You have voted.</div>}
+            ) : <div className="text-sm text-success-text flex items-center gap-1"><CheckCircle2 size={15} /> You have voted.</div>}
 
             {/* SECRETARY: attach minutes once all voted */}
             {myRole === "secretary" && (live.review?.votes || []).length >= VOTERS && (
@@ -121,7 +121,7 @@ export default function CommitteeConsole() {
               <div className="rounded-[2px] border border-hairline p-3">
                 <div className="flex items-center gap-2 text-navy font-semibold mb-2"><Gavel size={16} /> Chair consolidation</div>
                 {!live.review?.minutes ? (
-                  <p className="text-sm text-amber-600">Waiting for the secretary to attach minutes before you can consolidate.</p>
+                  <p className="text-sm text-attention-text">Waiting for the secretary to attach minutes before you can consolidate.</p>
                 ) : (
                   <>
                     <div className="text-xs text-secondary mb-2">Minutes attached by {live.review.minutesBy}. Recommend tally: {live.review.votes.filter((v) => v.decision === "recommend").length} for / {live.review.votes.filter((v) => v.decision === "not_recommend").length} against.</div>

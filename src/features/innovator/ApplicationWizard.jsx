@@ -70,7 +70,7 @@ export default function ApplicationWizard() {
   };
 
   const stepErrors = validateFields(data, schemaFor(STEPS[step].id));
-  const Err = ({ k }) => (stepErrors[k] && touched[k] ? <p className="text-xs text-red-600 mt-1">{stepErrors[k]}</p> : null);
+  const Err = ({ k }) => (stepErrors[k] && touched[k] ? <p className="text-xs text-danger-text mt-1">{stepErrors[k]}</p> : null);
   const cls = (k) => `input ${stepErrors[k] && touched[k] ? "border-red-400 focus:border-red-400 focus:ring-red-400" : ""}`;
   const blur = (k) => setTouched((t) => ({ ...t, [k]: true }));
 

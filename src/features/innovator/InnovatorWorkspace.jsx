@@ -40,7 +40,7 @@ export function InnovatorOverview() {
       <div className="max-w-2xl">
         <PageHeader title={`Hello, ${innovator.name}`} subtitle="Your application has been submitted." />
         <div className="card p-8 text-center">
-          <div className="h-14 w-14 rounded-2xl bg-amber-50 text-amber-600 grid place-items-center mx-auto mb-4"><Clock size={26} /></div>
+          <div className="h-14 w-14 rounded-2xl bg-attention-bg text-attention-text grid place-items-center mx-auto mb-4"><Clock size={26} /></div>
           <h2 className="font-bold text-navy text-lg">Application under review</h2>
           <p className="text-sm text-secondary mt-2 max-w-md mx-auto">
             Your application to <strong>{hub?.name}</strong> is awaiting the hub manager's decision. Once approved, your full workspace - projects, mentorship, activities and resources - will unlock here.
@@ -146,12 +146,12 @@ export function InnovatorProjects() {
       <Modal open={open} onClose={() => setOpen(false)} title="New project"
         footer={<><button className="btn-ghost" onClick={() => setOpen(false)}>Cancel</button><button className="btn-primary" onClick={create}>Create</button></>}>
         <div className="space-y-3">
-          <div><label className="label">Title</label><input className={`input ${errs.title && touched.title ? "border-red-400" : ""}`} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} onBlur={() => setTouched({ ...touched, title: true })} />{errs.title && touched.title && <p className="text-xs text-red-600 mt-1">{errs.title}</p>}</div>
+          <div><label className="label">Title</label><input className={`input ${errs.title && touched.title ? "border-red-400" : ""}`} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} onBlur={() => setTouched({ ...touched, title: true })} />{errs.title && touched.title && <p className="text-xs text-danger-text mt-1">{errs.title}</p>}</div>
           <div className="grid grid-cols-2 gap-3">
             <div><label className="label">Kind</label><select className="input" value={form.kind} onChange={(e) => setForm({ ...form, kind: e.target.value })}><option value="innovation">Innovation</option><option value="research">Research</option></select></div>
             <div><label className="label">Discipline</label><select className="input" value={form.discipline} onChange={(e) => setForm({ ...form, discipline: e.target.value })}><option>STEM</option><option>Humanities</option><option>Cross-disciplinary</option></select></div>
           </div>
-          <div><label className="label">Summary</label><textarea className={`input ${errs.summary && touched.summary ? "border-red-400" : ""}`} rows={3} value={form.summary} onChange={(e) => setForm({ ...form, summary: e.target.value })} onBlur={() => setTouched({ ...touched, summary: true })} />{errs.summary && touched.summary && <p className="text-xs text-red-600 mt-1">{errs.summary}</p>}</div>
+          <div><label className="label">Summary</label><textarea className={`input ${errs.summary && touched.summary ? "border-red-400" : ""}`} rows={3} value={form.summary} onChange={(e) => setForm({ ...form, summary: e.target.value })} onBlur={() => setTouched({ ...touched, summary: true })} />{errs.summary && touched.summary && <p className="text-xs text-danger-text mt-1">{errs.summary}</p>}</div>
         </div>
       </Modal>
     </div>

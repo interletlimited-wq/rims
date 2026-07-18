@@ -75,7 +75,7 @@ export default function ManagerDecision() {
                 {(live.review?.votes || []).map((v, i) => (
                   <div key={i} className="text-xs flex justify-between border-t border-slate-100 pt-1.5">
                     <span className="text-secondary">{v.by}</span>
-                    <span className={v.decision === "recommend" ? "text-green-600" : "text-red-600"}>{v.decision === "recommend" ? "Recommend" : "Not recommend"}</span>
+                    <span className={v.decision === "recommend" ? "text-success-text" : "text-danger-text"}>{v.decision === "recommend" ? "Recommend" : "Not recommend"}</span>
                   </div>
                 ))}
                 {live.review?.minutes && (

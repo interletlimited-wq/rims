@@ -90,7 +90,7 @@ export default function Meetings() {
               {found.slice(0, 20).map((o) => (
                 <button key={o.id} type="button" onClick={() => toggleAttendee(o.id)} className="w-full flex items-center justify-between px-3 py-2 text-sm hover:bg-slate-50">
                   <span>{o.name} <span className="text-xs text-muted">· {state.hubs.find((h) => h.id === o.hubId)?.name}</span></span>
-                  {form.attendees.includes(o.id) ? <Check size={15} className="text-green-600" /> : <Plus size={14} className="text-muted" />}
+                  {form.attendees.includes(o.id) ? <Check size={15} className="text-success-text" /> : <Plus size={14} className="text-muted" />}
                 </button>
               ))}
             </div>
