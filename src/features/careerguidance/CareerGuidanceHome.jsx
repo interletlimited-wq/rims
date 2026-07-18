@@ -18,9 +18,9 @@ export default function CareerGuidanceHome() {
           <h2 className="text-lg font-bold">Find your path</h2>
         </div>
         <p className="text-white/80 text-sm">
-          Phase 4 will turn this into an interactive AI-driven flow: tell us your interests, strengths and level
-          (prospective, undergraduate or graduate), and get tailored programme recommendations, the reasons they fit,
-          and the jobs they open up.
+          An AI-guided flow that starts from your interests, strengths and level
+          (prospective, undergraduate or graduate) and points you to programmes that fit, the reasons they fit,
+          and the careers they open up. Explore the career paths and guides below to get started.
         </p>
       </div>
 

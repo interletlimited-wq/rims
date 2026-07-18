@@ -37,6 +37,76 @@ export const seed = {
     { id: "inv_7", type: "individual", name: "Joel Ofwono", hubId: "hub_northern", status: "pending", workspaceId: null, applicationStatus: "submitted", profile: { bio: "Climate resilience researcher", field: "Climate" } },
     { id: "inv_8", type: "entity", name: "MakeIT Research Org", hubId: "hub_central", status: "approved", workspaceId: "ws_5", applicationStatus: "submitted", profile: { bio: "Applied manufacturing research", field: "Manufacturing" }, showcase: { projectsDone: [ { id: "sc_c1", title: "Local CNC Tooling", description: "Affordable CNC tooling for small workshops." } ], impact: [ { id: "sc_ci1", title: "Cost reduction", description: "Lowered tooling costs by 60% for 12 SMEs." } ], industries: ["Manufacturing"], technologies: ["CNC", "CAD", "3D printing"], researchAreas: ["Advanced manufacturing"], clients: ["Katwe Metal Workers Assoc."] } },
     { id: "inv_9", type: "individual", name: "Rebecca Atim", hubId: "hub_central", status: "pending", workspaceId: null, applicationStatus: "submitted", profile: { bio: "AgriTech drone mapping", field: "AgriTech" } },
+
+    // ---- Live hub-admission workflow: three applications seeded at three stages so the four-console workflow is visible without registering ----
+    // Stage 1: awaiting intake in the Application Receiver console
+    {
+      id: "inv_app1", type: "individual", name: "Grace Nakato", hubId: "hub_central",
+      status: "pending", workspaceId: null, applicationStatus: "submitted", workflowStage: "receiver",
+      profile: { kind: "individual", field: "Health Tech", contact: "grace.nakato@example.ug", location: "Kampala", bio: "Nurse and health-informatics innovator." },
+      application: {
+        innovationTitle: "TeleClinic Uganda", discipline: "STEM", stage: "Prototype",
+        summary: "A teleconsultation platform connecting rural patients to doctors over low-bandwidth video and USSD.",
+        problem: "Rural health centres are understaffed and patients travel hours to see a doctor, delaying urgent care.",
+        why: "Central Hub's health-tech focus and prototyping lab are the right fit to pilot and refine the platform.",
+        support: ["Mentorship", "Funding", "Workspace / Facilities"],
+        team: "Grace Nakato, Isaac Mwesigwa", links: "teleclinic.ug", progress: "Working prototype tested with two clinics.",
+        submittedAt: "2026-07-15T09:20:00Z",
+      },
+    },
+    // Stage 2: forwarded and with the Review Committee, with recorded assessments
+    {
+      id: "inv_app2", type: "entity", name: "PayFarm Ltd", hubId: "hub_central",
+      status: "pending", workspaceId: null, applicationStatus: "submitted", workflowStage: "committee_review",
+      profile: { kind: "entity", representative: "Ronald Kaggwa", sector: "Fintech / AgriTech", regNo: "URSB-2024-118342", yearFounded: "2023", contact: "hello@payfarm.ug", location: "Kampala", bio: "Digital wallet and input-credit platform for smallholder farmers." },
+      application: {
+        innovationTitle: "PayFarm Wallet", discipline: "STEM", stage: "Testing / Pilot",
+        summary: "A mobile wallet that lets farmers save, receive payments and access input credit scored on their sales history.",
+        problem: "Smallholder farmers are unbanked and cannot access affordable credit for seeds and fertiliser.",
+        why: "Central Hub's fintech mentorship and regulatory-readiness programme match our BoU compliance needs.",
+        support: ["Funding", "Mentorship", "Networking"],
+        team: "Ronald Kaggwa, Diana Aceng, Paul Mugume", links: "payfarm.ug", progress: "Piloted with 300 farmers in Mukono and Wakiso.",
+        submittedAt: "2026-07-08T11:00:00Z",
+      },
+      review: {
+        receivedBy: "James Okware (Receiver)", receivedAt: "2026-07-09T08:30:00Z",
+        votes: [
+          { by: "Dr. Alice Namu (Chair)", decision: "recommend", comment: "Strong traction and a clear regulatory path. Recommend.", at: "2026-07-11T10:15:00Z" },
+          { by: "Mr. Henry Wasswa (Secretary)", decision: "recommend", comment: "Well-scoped pilot with real farmer adoption.", at: "2026-07-11T10:40:00Z" },
+        ],
+      },
+    },
+    // Stage 3: passed committee, awaiting Hub Manager final approval
+    {
+      id: "inv_app3", type: "individual", name: "Daniel Ssemwanga", hubId: "hub_central",
+      status: "pending", workspaceId: null, applicationStatus: "submitted", workflowStage: "manager_decision",
+      profile: { kind: "individual", field: "AgriTech", contact: "daniel.ssemwanga@example.ug", location: "Kampala", bio: "Agricultural engineer building low-cost crop sensors." },
+      application: {
+        innovationTitle: "CropSense Soil Monitor", discipline: "STEM", stage: "Prototype",
+        summary: "Solar-powered soil-moisture and nutrient sensors that send irrigation advice to farmers by SMS.",
+        problem: "Farmers over- or under-irrigate because they lack affordable soil data, cutting yields.",
+        why: "Central Hub's agritech network and demo-day access will help validate and distribute the sensors.",
+        support: ["Equipment", "Funding", "Training"],
+        team: "Daniel Ssemwanga, Rachel Nabirye", links: "cropsense.ug", progress: "Field-tested on five farms over one season.",
+        submittedAt: "2026-06-28T07:45:00Z",
+      },
+      review: {
+        receivedBy: "James Okware (Receiver)", receivedAt: "2026-06-29T09:00:00Z",
+        votes: [
+          { by: "Dr. Alice Namu (Chair)", decision: "recommend", comment: "Practical, affordable and field-validated.", at: "2026-07-02T09:30:00Z" },
+          { by: "Mr. Henry Wasswa (Secretary)", decision: "recommend", comment: "Clear impact on yields.", at: "2026-07-02T09:45:00Z" },
+          { by: "Mr. Peter Oloya (Member)", decision: "recommend", comment: "Supports smallholder productivity directly.", at: "2026-07-02T10:00:00Z" },
+          { by: "Ms. Faith Among (Member)", decision: "not_recommend", comment: "Would like a clearer go-to-market plan.", at: "2026-07-02T10:10:00Z" },
+          { by: "Mr. Sam Kato (Member)", decision: "recommend", comment: "Strong technical prototype.", at: "2026-07-02T10:20:00Z" },
+        ],
+        minutes: "Committee reviewed the CropSense application on 2 Jul 2026. Four of five members recommended admission, with one reservation pending a clearer go-to-market plan. The chair consolidated in favour of forwarding to the Hub Manager.",
+        minutesFile: "committee-minutes.pdf",
+        minutesBy: "Mr. Henry Wasswa (Secretary)", minutesAt: "2026-07-02T11:00:00Z",
+        chairDecision: "forward",
+        chairNote: "Committee recommends admission by a 4-1 majority. Forwarding for final approval.",
+        chairBy: "Dr. Alice Namu (Chair)", chairAt: "2026-07-02T11:30:00Z",
+      },
+    },
   ],
 
   projects: [
@@ -89,19 +159,35 @@ export const seed = {
 
   // academic data kept minimal here (used by University console)
   academicNodes: [
-    { id: "col_cocis", universityId: "uni_makerere", parentId: null, type: "College", name: "College of Computing & Information Sciences", headStaffId: null },
+    { id: "col_cocis", universityId: "uni_makerere", parentId: null, type: "College", name: "College of Computing & Information Sciences", headStaffId: "st_mukasa" },
     { id: "sch_cs", universityId: "uni_makerere", parentId: "col_cocis", type: "School", name: "School of Computing & IT", headStaffId: null },
-    { id: "dep_cs", universityId: "uni_makerere", parentId: "sch_cs", type: "Department", name: "Department of Computer Science", headStaffId: null },
-    { id: "prog_bsc_cs", universityId: "uni_makerere", parentId: "dep_cs", type: "Programme", name: "BSc Computer Science", headStaffId: null },
-    { id: "col_chuss", universityId: "uni_makerere", parentId: null, type: "College", name: "College of Humanities & Social Sciences", headStaffId: null },
-    { id: "dep_lit", universityId: "uni_makerere", parentId: "col_chuss", type: "Department", name: "Department of Literature", headStaffId: null },
+    { id: "dep_cs", universityId: "uni_makerere", parentId: "sch_cs", type: "Department", name: "Department of Computer Science", headStaffId: "st_nabbanja" },
+    { id: "prog_bsc_cs", universityId: "uni_makerere", parentId: "dep_cs", type: "Programme", name: "BSc Computer Science", headStaffId: "st_okello" },
+    { id: "col_chuss", universityId: "uni_makerere", parentId: null, type: "College", name: "College of Humanities & Social Sciences", headStaffId: "st_nakimuli" },
+    { id: "dep_lit", universityId: "uni_makerere", parentId: "col_chuss", type: "Department", name: "Department of Literature", headStaffId: "st_wanyama" },
     { id: "prog_ba_lit", universityId: "uni_makerere", parentId: "dep_lit", type: "Programme", name: "BA Literature", headStaffId: null },
   ],
-  staff: [],
-  committees: [],
+  // Staff carry stacking roles (a person can be a dean, a professor and a committee chair at once).
+  staff: [
+    { id: "st_mukasa", universityId: "uni_makerere", name: "Prof. Robert Mukasa", title: "Dean", nodeId: "col_cocis", email: "r.mukasa@mak.ac.ug", roles: ["Dean, College of Computing & Information Sciences", "Professor of Computer Science", "Research & Innovation Committee Chair"] },
+    { id: "st_nabbanja", universityId: "uni_makerere", name: "Dr. Agnes Nabbanja", title: "Head of Department", nodeId: "dep_cs", email: "a.nabbanja@mak.ac.ug", roles: ["Head, Department of Computer Science", "Senior Lecturer", "Postgraduate Supervisor"] },
+    { id: "st_okello", universityId: "uni_makerere", name: "Mr. David Okello", title: "Lecturer", nodeId: "prog_bsc_cs", email: "d.okello@mak.ac.ug", roles: ["Lecturer", "Coordinator, BSc Computer Science", "Undergraduate Supervisor"] },
+    { id: "st_atuhaire", universityId: "uni_makerere", name: "Dr. Milly Atuhaire", title: "Senior Lecturer", nodeId: "dep_cs", email: "m.atuhaire@mak.ac.ug", roles: ["Senior Lecturer", "Research & Innovation Committee Secretary", "Postgraduate Supervisor"] },
+    { id: "st_nakimuli", universityId: "uni_makerere", name: "Prof. Sarah Nakimuli", title: "Dean", nodeId: "col_chuss", email: "s.nakimuli@mak.ac.ug", roles: ["Dean, College of Humanities & Social Sciences", "Professor of Literature"] },
+    { id: "st_wanyama", universityId: "uni_makerere", name: "Dr. Peter Wanyama", title: "Head of Department", nodeId: "dep_lit", email: "p.wanyama@mak.ac.ug", roles: ["Head, Department of Literature", "Lecturer", "Postgraduate Supervisor"] },
+  ],
+  // Research & Innovation committees at three tiers: university, college and department.
+  committees: [
+    { id: "com_uni_ric", universityId: "uni_makerere", tier: "University", name: "University Research & Innovation Committee", nodeId: null, chairStaffId: "st_mukasa", members: ["st_mukasa", "st_nakimuli", "st_atuhaire"] },
+    { id: "com_cocis_rc", universityId: "uni_makerere", tier: "College", name: "CoCIS Research & Innovation Committee", nodeId: "col_cocis", chairStaffId: "st_mukasa", members: ["st_mukasa", "st_nabbanja", "st_okello"] },
+    { id: "com_cs_rc", universityId: "uni_makerere", tier: "Department", name: "Computer Science R&I Committee", nodeId: "dep_cs", chairStaffId: "st_nabbanja", members: ["st_nabbanja", "st_okello", "st_atuhaire"] },
+  ],
   students: [
     { id: "stu_1", universityId: "uni_makerere", name: "Trevor Mugisha", programmeNodeId: "prog_bsc_cs", level: "undergraduate", year: "2025/2026", status: "active" },
     { id: "stu_3", universityId: "uni_makerere", name: "Samuel Otim", programmeNodeId: "prog_bsc_cs", level: "graduate", year: "2025/2026", status: "active" },
+    { id: "stu_4", universityId: "uni_makerere", name: "Patience Nakalema", programmeNodeId: "prog_bsc_cs", level: "undergraduate", year: "2025/2026", status: "active" },
+    { id: "stu_5", universityId: "uni_makerere", name: "Ivan Kirabo", programmeNodeId: "prog_bsc_cs", level: "graduate", year: "2025/2026", status: "active" },
+    { id: "stu_6", universityId: "uni_makerere", name: "Brenda Akullo", programmeNodeId: "prog_ba_lit", level: "undergraduate", year: "2025/2026", status: "active" },
   ],
   independentGroups: [],
   threads: [

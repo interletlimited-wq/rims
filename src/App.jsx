@@ -50,14 +50,14 @@ export default function App() {
       <Route path="/government/hubs" element={<Shell><HubRegistration /></Shell>} />
       <Route path="/government/hubs/:hubId" element={<Shell><HubOversight /></Shell>} />
       <Route path="/government/onboarding" element={<Shell><UniversityOnboarding /></Shell>} />
-      <Route path="/government/approvals" element={<Shell><Placeholder title="Innovator Approvals" phase="a later phase" note="Review and approve innovators per hub." /></Shell>} />
-      <Route path="/government/standards" element={<Shell><Placeholder title="Collaboration Standards" phase="a later phase" note="Configure data sharing, IP policy, reporting and benchmarks per hub." /></Shell>} />
+      <Route path="/government/approvals" element={<Shell><Placeholder title="Innovator Approvals" note="Review and approve innovators per hub." /></Shell>} />
+      <Route path="/government/standards" element={<Shell><Placeholder title="Collaboration Standards" note="Configure data sharing, IP policy, reporting and benchmarks per hub." /></Shell>} />
 
       <Route path="/university" element={<Shell><UniversityDashboard /></Shell>} />
-      <Route path="/university/structure" element={<Shell><Placeholder title="Academic Structure" phase="a later phase" note="Build colleges, schools/faculties, departments, programmes." /></Shell>} />
-      <Route path="/university/staff" element={<Shell><Placeholder title="Staff & Committees" phase="a later phase" note="Onboard lecturers/supervisors; form R&I committees." /></Shell>} />
-      <Route path="/university/students" element={<Shell><Placeholder title="Students" phase="a later phase" note="Onboard undergraduate and graduate students." /></Shell>} />
-      <Route path="/university/research" element={<Shell><Placeholder title="Research & Innovations" phase="a later phase" note="Proposal submission and committee assessment." /></Shell>} />
+      <Route path="/university/structure" element={<Shell><Placeholder title="Academic Structure" note="Build colleges, schools/faculties, departments, programmes." /></Shell>} />
+      <Route path="/university/staff" element={<Shell><Placeholder title="Staff & Committees" note="Onboard lecturers/supervisors; form R&I committees." /></Shell>} />
+      <Route path="/university/students" element={<Shell><Placeholder title="Students" note="Onboard undergraduate and graduate students." /></Shell>} />
+      <Route path="/university/research" element={<Shell><Placeholder title="Research & Innovations" note="Proposal submission and committee assessment." /></Shell>} />
 
       <Route path="/innovator" element={<Shell><InnovatorOverview /></Shell>} />
       <Route path="/innovator/apply" element={<Shell><ApplicationWizard /></Shell>} />
