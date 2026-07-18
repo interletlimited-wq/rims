@@ -69,7 +69,7 @@ export default function ProfileShowcase({ innovator, editable }) {
         <h3 className="font-semibold text-navy flex items-center gap-2 mb-2 text-sm"><f.icon size={15} /> {f.label}</h3>
         <div className="flex flex-wrap gap-1.5 items-center">
           {tags.map((t) => (
-            <span key={t} className="inline-flex items-center gap-1 text-xs bg-slate-100 text-slate-700 rounded-full pl-2.5 pr-1.5 py-1">
+            <span key={t} className="inline-flex items-center gap-1 text-xs bg-slate-100 text-slate-700 rounded-[2px] pl-2.5 pr-1.5 py-1">
               {t}{editable && <button onClick={() => removeTag(f.key, t)} className="text-slate-400 hover:text-red-500">&times;</button>}
             </span>
           ))}

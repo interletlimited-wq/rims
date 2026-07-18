@@ -94,12 +94,12 @@ export default function Meetings() {
                 </button>
               ))}
             </div>
-            {form.attendees.length > 0 && <div className="flex flex-wrap gap-1.5 mt-2">{form.attendees.map((id) => <span key={id} className="text-xs bg-navy-50 text-navy rounded-full pl-2.5 pr-1.5 py-1 inline-flex items-center gap-1">{nameOf(id)}<button onClick={() => toggleAttendee(id)}>&times;</button></span>)}</div>}
+            {form.attendees.length > 0 && <div className="flex flex-wrap gap-1.5 mt-2">{form.attendees.map((id) => <span key={id} className="text-xs bg-navy-50 text-navy rounded-[2px] pl-2.5 pr-1.5 py-1 inline-flex items-center gap-1">{nameOf(id)}<button onClick={() => toggleAttendee(id)}>&times;</button></span>)}</div>}
           </div>
           <div>
             <label className="label">External attendees (email)</label>
             <div className="flex gap-2"><input className="input" value={form.externalInput} onChange={(e) => setForm({ ...form, externalInput: e.target.value })} onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), addExternal())} placeholder="email@example.com" /><button className="btn-outline" onClick={addExternal}>Add</button></div>
-            {form.externals.length > 0 && <div className="flex flex-wrap gap-1.5 mt-2">{form.externals.map((x) => <span key={x} className="text-xs bg-slate-100 text-slate-700 rounded-full pl-2.5 pr-1.5 py-1 inline-flex items-center gap-1">{x}<button onClick={() => setForm((f) => ({ ...f, externals: f.externals.filter((e) => e !== x) }))}>&times;</button></span>)}</div>}
+            {form.externals.length > 0 && <div className="flex flex-wrap gap-1.5 mt-2">{form.externals.map((x) => <span key={x} className="text-xs bg-slate-100 text-slate-700 rounded-[2px] pl-2.5 pr-1.5 py-1 inline-flex items-center gap-1">{x}<button onClick={() => setForm((f) => ({ ...f, externals: f.externals.filter((e) => e !== x) }))}>&times;</button></span>)}</div>}
           </div>
         </div>
       </Modal>

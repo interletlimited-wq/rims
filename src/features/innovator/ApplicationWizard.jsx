@@ -179,7 +179,7 @@ export default function ApplicationWizard() {
                 <div className="flex flex-wrap gap-2">
                   {SUPPORT_OPTIONS.map((s) => (
                     <button key={s} type="button" onClick={() => toggleSupport(s)}
-                      className={`rounded-full border px-3 py-1.5 text-sm transition ${data.support.includes(s) ? "border-navy bg-navy text-white" : "border-slate-300 text-slate-600 hover:border-slate-400"}`}>
+                      className={`rounded-[2px] border px-3 py-1.5 text-sm transition ${data.support.includes(s) ? "border-navy bg-navy text-white" : "border-slate-300 text-slate-600 hover:border-slate-400"}`}>
                       {s}
                     </button>
                   ))}

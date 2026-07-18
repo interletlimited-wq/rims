@@ -76,7 +76,7 @@ export default function Connect() {
             <div className="min-w-0">
               <div className="font-display text-3xl font-semibold text-white truncate">{o.name}</div>
               <div className="flex items-center gap-2 mt-1.5">
-                <span className="text-xs bg-white/15 text-white rounded-full px-2.5 py-0.5">{o.type === "entity" ? "Entity / Organisation" : "Individual"}</span>
+                <span className="text-xs bg-white/15 text-white rounded-[2px] px-2.5 py-0.5">{o.type === "entity" ? "Entity / Organisation" : "Individual"}</span>
                 <span className="text-xs text-white/60">{hubName(o.hubId)}</span>
               </div>
             </div>

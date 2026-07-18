@@ -136,7 +136,7 @@ export function InnovatorProjects() {
               <div className="mt-3 flex items-center gap-2 text-xs">
                 <span className="text-slate-400">Progress:</span>
                 {["idea", "prototype", "testing", "complete"].map((s) => (
-                  <button key={s} onClick={() => setProgress(p, s)} className={`rounded-full px-2.5 py-0.5 ${p.progress === s ? "bg-navy text-white" : "bg-slate-100 text-slate-500 hover:bg-slate-200"}`}>{titleCase(s)}</button>
+                  <button key={s} onClick={() => setProgress(p, s)} className={`rounded-[2px] px-2.5 py-0.5 ${p.progress === s ? "bg-navy text-white" : "bg-slate-100 text-slate-500 hover:bg-slate-200"}`}>{titleCase(s)}</button>
                 ))}
               </div>
             </div>
