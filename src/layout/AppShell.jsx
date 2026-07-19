@@ -13,7 +13,12 @@ const NAV = {
     { to: "/government/onboarding", label: "University Onboarding" },
     { to: "/government/approvals", label: "Innovator Approvals" },
     { to: "/government/standards", label: "Collaboration Standards" },
-    { to: "/government/research", label: "Research & Innovation" },
+    { label: "Research & Innovation", children: [
+      { to: "/government/research/projects", label: "Projects" },
+      { to: "/government/research/groups", label: "Research Groups" },
+      { to: "/government/research/competitions", label: "Competitions" },
+      { to: "/government/research/awards", label: "Best Projects" },
+    ] },
     { to: "/government/users", label: "User Management" },
     { to: "/government/settings", label: "System Settings" },
   ],
@@ -34,7 +39,12 @@ const NAV = {
     { to: "/tvet", label: "Dashboard", end: true },
     { to: "/tvet/programmes", label: "Trade Departments" },
     { to: "/tvet/trainees", label: "Trainees" },
-    { to: "/tvet/research", label: "Research & Innovation" },
+    { label: "Research & Innovation", children: [
+      { to: "/tvet/research/projects", label: "Projects" },
+      { to: "/tvet/research/groups", label: "Research Groups" },
+      { to: "/tvet/research/competitions", label: "Competitions" },
+      { to: "/tvet/research/awards", label: "Best Projects" },
+    ] },
   ],
   innovator: [
     { to: "/innovator", label: "Workspace", end: true },

@@ -68,7 +68,11 @@ export default function App() {
       <Route path="/government/onboarding" element={<Shell><UniversityOnboarding /></Shell>} />
       <Route path="/government/approvals" element={<Shell><InnovatorApprovals /></Shell>} />
       <Route path="/government/standards" element={<Shell><CollaborationStandards /></Shell>} />
-      <Route path="/government/research" element={<Shell><ResearchInnovations /></Shell>} />
+      <Route path="/government/research" element={<Navigate to="/government/research/projects" replace />} />
+      <Route path="/government/research/projects" element={<Shell><ResearchInnovations view="projects" /></Shell>} />
+      <Route path="/government/research/groups" element={<Shell><ResearchInnovations view="groups" /></Shell>} />
+      <Route path="/government/research/competitions" element={<Shell><ResearchInnovations view="competitions" /></Shell>} />
+      <Route path="/government/research/awards" element={<Shell><ResearchInnovations view="awards" /></Shell>} />
       <Route path="/government/users" element={<Shell><UserManagement /></Shell>} />
       <Route path="/government/settings" element={<Shell><SystemSettings /></Shell>} />
 
@@ -86,7 +90,11 @@ export default function App() {
       <Route path="/tvet" element={<Shell><TvetDashboard /></Shell>} />
       <Route path="/tvet/programmes" element={<Shell><TvetPrograms /></Shell>} />
       <Route path="/tvet/trainees" element={<Shell><Trainees /></Shell>} />
-      <Route path="/tvet/research" element={<Shell><ResearchInnovations /></Shell>} />
+      <Route path="/tvet/research" element={<Navigate to="/tvet/research/projects" replace />} />
+      <Route path="/tvet/research/projects" element={<Shell><ResearchInnovations view="projects" /></Shell>} />
+      <Route path="/tvet/research/groups" element={<Shell><ResearchInnovations view="groups" /></Shell>} />
+      <Route path="/tvet/research/competitions" element={<Shell><ResearchInnovations view="competitions" /></Shell>} />
+      <Route path="/tvet/research/awards" element={<Shell><ResearchInnovations view="awards" /></Shell>} />
 
       <Route path="/innovator" element={<Shell><InnovatorOverview /></Shell>} />
       <Route path="/innovator/apply" element={<Shell><ApplicationWizard /></Shell>} />
