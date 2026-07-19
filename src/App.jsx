@@ -2,6 +2,7 @@ import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import AppShell from "./layout/AppShell";
 
 import LandingPage from "./features/public/LandingPage";
+import PublicLayout from "./features/public/PublicLayout";
 import Login from "./features/public/Login";
 import Register from "./features/public/Register";
 
@@ -25,6 +26,7 @@ import Meetings from "./features/innovator/Meetings";
 import MeetingRoom from "./features/innovator/MeetingRoom";
 import ProjectDetail from "./features/innovator/ProjectDetail";
 import CareerGuidanceHome from "./features/careerguidance/CareerGuidanceHome";
+import GuideArticle from "./features/careerguidance/GuideArticle";
 import { HubOverview, HubMembers, HubMentorship, HubActivities, HubResources, HubProgrammes } from "./features/hub/HubConsole";
 import ReceiverConsole from "./features/hub/ReceiverConsole";
 import CommitteeConsole from "./features/hub/CommitteeConsole";
@@ -47,10 +49,11 @@ function Shell({ children }) {
 export default function App() {
   return (
     <Routes>
-      <Route path="/" element={<LandingPage />} />
+      <Route path="/" element={<PublicLayout heroTransparent><LandingPage /></PublicLayout>} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
-      <Route path="/career-guidance" element={<CareerGuidanceHome />} />
+      <Route path="/career-guidance" element={<PublicLayout heroTransparent><CareerGuidanceHome /></PublicLayout>} />
+      <Route path="/career-guidance/guides/:slug" element={<PublicLayout heroTransparent><GuideArticle /></PublicLayout>} />
 
       <Route path="/government" element={<Shell><GovernmentDashboard /></Shell>} />
       <Route path="/government/hubs" element={<Shell><HubRegistration /></Shell>} />

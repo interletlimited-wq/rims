@@ -20,6 +20,10 @@ export default {
         attention: { DEFAULT: "#FF9F43", hover: "#F08B2A", bg: "#FFF4E6", text: "#B45309", border: "#FFD9AE" },
         // Brand accent = attention orange (retires ember #C55A11); landing keeps orange
         accent: { DEFAULT: "#FF9F43", 50: "#FFF4E6", 600: "#F08B2A" },
+        // Public / marketing pages only (ported production shell + landing + career guidance).
+        // Kept separate from the app's `accent`; the authenticated product never uses these.
+        ember: { DEFAULT: "#C55A11", 50: "#FDF1E8" },
+        parchment: "#F7F4EE",
         // Structure & text (11.1)
         ink: "#13233F",
         secondary: "#5B6472",

@@ -18,6 +18,8 @@
   }
   /* Public / editorial headings (18.3) */
   .font-display { font-family: 'Roboto Slab', Georgia, serif; }
+  /* Marketing display headings on the ported public pages — same self-hosted slab. */
+  .font-hero { font-family: 'Roboto Slab', Georgia, serif; }
 
   /* Tabular figures so table columns align (18.2) */
   th, td { font-variant-numeric: tabular-nums; }
