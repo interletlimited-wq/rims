@@ -33,7 +33,7 @@ export default function Profile() {
   };
 
   return (
-    <div className="max-w-4xl">
+    <div>
       <PageHeader title="Profile & Team" subtitle="Manage your profile and your collaborators."
         actions={!edit ? <button className="btn-outline" onClick={() => setEdit(true)}><UserCog size={16} /> Edit Profile</button>
           : <button className="btn-primary" onClick={save}><Save size={16} /> Save</button>} />

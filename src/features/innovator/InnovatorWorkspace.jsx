@@ -21,7 +21,7 @@ export function InnovatorOverview() {
   // STATE A: no application submitted yet
   if (innovator.applicationStatus === "not_submitted") {
     return (
-      <div className="max-w-2xl">
+      <div className="max-w-2xl mx-auto">
         <PageHeader title={`Welcome, ${innovator.name}`} subtitle="One step left: complete your guided application to a regional hub." />
         <div className="card p-8 text-center">
           <div className="h-14 w-14 rounded-2xl bg-accent-50 text-accent grid place-items-center mx-auto mb-4"><ClipboardList size={26} /></div>
@@ -37,7 +37,7 @@ export function InnovatorOverview() {
   if (innovator.status === "pending") {
     const hub = state.hubs.find((h) => h.id === innovator.hubId);
     return (
-      <div className="max-w-2xl">
+      <div className="max-w-2xl mx-auto">
         <PageHeader title={`Hello, ${innovator.name}`} subtitle="Your application has been submitted." />
         <div className="card p-8 text-center">
           <div className="h-14 w-14 rounded-2xl bg-attention-bg text-attention-text grid place-items-center mx-auto mb-4"><Clock size={26} /></div>
@@ -59,7 +59,7 @@ export function InnovatorOverview() {
   // STATE C: rejected
   if (innovator.status === "rejected") {
     return (
-      <div className="max-w-2xl">
+      <div className="max-w-2xl mx-auto">
         <PageHeader title={`Hello, ${innovator.name}`} />
         <div className="card p-8 text-center">
           <h2 className="font-bold text-navy text-lg">Application not approved</h2>

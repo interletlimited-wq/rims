@@ -103,7 +103,7 @@ export default function ApplicationWizard() {
 
   return (
     <div>
-      <div className="max-w-[720px]">
+      <div className="max-w-[720px] mx-auto">
         <h1 className="text-2xl font-bold text-navy">Hub Application</h1>
         <p className="text-secondary mt-1 mb-8">Complete your guided application to a regional innovation hub.</p>
 

@@ -36,7 +36,7 @@ export default function Forum() {
   // thread detail
   if (active) {
     return (
-      <div className="max-w-3xl">
+      <div>
         <button onClick={() => setActiveId(null)} className="inline-flex items-center gap-1 text-sm text-secondary hover:text-navy mb-3"><ArrowLeft size={15} /> Back to Forum</button>
         <div className="card p-5">
           <h1 className="font-display text-2xl font-semibold text-navy">{active.title}</h1>
