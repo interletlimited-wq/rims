@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useReducer } from "react";
 import { seed } from "../data/seed";
 import { uid } from "../lib/helpers";
 
-const STORAGE_KEY = "rims_demo_state_v3";
+const STORAGE_KEY = "rims_demo_state_v4";
 
 const loadInitial = () => {
   try {

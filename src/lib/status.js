@@ -18,7 +18,7 @@ const REGISTRY = {
   active: "success", operational: "success", verified: "success", approved: "success",
   available: "success", accredited: "success", certified: "success", completed: "success",
   published: "success", open: "success", ongoing: "success", connected: "success", consented: "success",
-  funded: "success",
+  funded: "success", live: "success", registered: "success",
   // Attention (waiting on someone / in progress)
   pending: "attention", under_review: "attention", "under review": "attention",
   onboarding: "attention", invited: "attention", unverified: "attention",

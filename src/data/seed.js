@@ -292,6 +292,92 @@ export const seed = {
     { id: "bap_6", year: 2024, category: "Agriculture", projectTitle: "Precision Irrigation Sensors (Pilot)", awardee: "Ruth Chebet", institution: "Elgon Technical Institute", award: "Best Agricultural Innovation", citation: "Improved water-use efficiency by 30% in trials." },
   ],
 
+  // ---- Academic research (university): undergraduate & postgraduate work by college/faculty ----
+  academicResearch: [
+    { id: "ar_1", universityId: "uni_makerere", title: "Offline-First Clinic Records App", level: "Undergraduate", degree: "BSc", college: "College of Computing & Information Sciences", department: "Computer Science", student: "Trevor Mugisha", supervisor: "Dr. Agnes Nabbanja", year: 2026, status: "ongoing", category: "Technology", abstract: "A progressive web app that keeps clinic records available without a network connection." },
+    { id: "ar_2", universityId: "uni_makerere", title: "Federated Learning for Health Data Privacy", level: "Postgraduate", degree: "MSc", college: "College of Computing & Information Sciences", department: "Computer Science", student: "Samuel Otim", supervisor: "Dr. Milly Atuhaire", year: 2026, status: "ongoing", category: "Technology", abstract: "Training shared models across hospitals without moving patient data." },
+    { id: "ar_3", universityId: "uni_makerere", title: "Low-Resource NLP for Ugandan Languages", level: "Postgraduate", degree: "PhD", college: "College of Computing & Information Sciences", department: "Computer Science", student: "Ivan Kirabo", supervisor: "Prof. Robert Mukasa", year: 2025, status: "published", category: "Technology", abstract: "Speech and text models for Luganda, Runyankole and Acholi." },
+    { id: "ar_4", universityId: "uni_makerere", title: "Mobile Money Fraud Detection", level: "Postgraduate", degree: "MSc", college: "College of Computing & Information Sciences", department: "Information Systems", student: "Patience Nakalema", supervisor: "Dr. Agnes Nabbanja", year: 2026, status: "ongoing", category: "Technology", abstract: "Graph-based detection of fraudulent mobile-money transaction patterns." },
+    { id: "ar_5", universityId: "uni_makerere", title: "Oral Narratives and National Identity", level: "Undergraduate", degree: "BA", college: "College of Humanities & Social Sciences", department: "Literature", student: "Brenda Akullo", supervisor: "Dr. Peter Wanyama", year: 2026, status: "ongoing", category: "Humanities", abstract: "How oral storytelling shapes ideas of nationhood in northern Uganda." },
+    { id: "ar_6", universityId: "uni_makerere", title: "Media Framing of Innovation Policy", level: "Postgraduate", degree: "MA", college: "College of Humanities & Social Sciences", department: "Journalism & Communication", student: "Joan Nabukenya", supervisor: "Prof. Sarah Nakimuli", year: 2026, status: "under_review", category: "Humanities", abstract: "A discourse analysis of how national media cover science and innovation." },
+    { id: "ar_7", universityId: "uni_makerere", title: "Community Radio and Civic Participation", level: "Undergraduate", degree: "BA", college: "College of Humanities & Social Sciences", department: "Journalism & Communication", student: "Alex Mwesigwa", supervisor: "Prof. Sarah Nakimuli", year: 2025, status: "completed", category: "Humanities", abstract: "The role of community radio in local governance and turnout." },
+    { id: "ar_8", universityId: "uni_makerere", title: "Low-Cost Micro-Hydro Water Turbine", level: "Undergraduate", degree: "BSc", college: "College of Engineering, Design, Art & Technology", department: "Mechanical Engineering", student: "Daniel Wamala", supervisor: "Eng. Peter Ssentongo", year: 2026, status: "ongoing", category: "Engineering", abstract: "A cheap micro-hydro turbine for off-grid rural streams." },
+    { id: "ar_9", universityId: "uni_makerere", title: "Seismic-Resilient Low-Cost Housing", level: "Postgraduate", degree: "MSc", college: "College of Engineering, Design, Art & Technology", department: "Civil Engineering", student: "Grace Nabatanzi", supervisor: "Dr. John Ssekitoleko", year: 2025, status: "completed", category: "Engineering", abstract: "Affordable building methods that withstand seismic loads." },
+    { id: "ar_10", universityId: "uni_makerere", title: "Solar Dryer for Post-Harvest Loss", level: "Undergraduate", degree: "BSc", college: "College of Engineering, Design, Art & Technology", department: "Agricultural Engineering", student: "Moses Kirya", supervisor: "Dr. John Ssekitoleko", year: 2026, status: "ongoing", category: "Engineering", abstract: "A low-cost solar crop dryer to cut post-harvest losses." },
+    { id: "ar_11", universityId: "uni_makerere", title: "Drought-Tolerant Bean Varieties", level: "Undergraduate", degree: "BSc", college: "College of Agricultural & Environmental Sciences", department: "Crop Science", student: "Esther Nakintu", supervisor: "Prof. Julius Byaruhanga", year: 2026, status: "ongoing", category: "Agriculture", abstract: "Screening and selecting bean lines for drought tolerance." },
+    { id: "ar_12", universityId: "uni_makerere", title: "Soil Microbiome and Crop Yield", level: "Postgraduate", degree: "PhD", college: "College of Agricultural & Environmental Sciences", department: "Soil Science", student: "Robert Kaggwa", supervisor: "Prof. Julius Byaruhanga", year: 2026, status: "ongoing", category: "Science", abstract: "How soil microbial communities affect smallholder crop yields." },
+  ],
+
+  // ---- Events (hosted by hubs; innovators register) ----
+  events: [
+    { id: "ev_1", hubId: "hub_central", title: "Health Tech Design Sprint", type: "Workshop", date: "2026-08-05", time: "09:00", mode: "In-person", venue: "Central Hub Prototyping Lab, Kampala", capacity: 30, registrations: ["inv_1"], status: "upcoming", host: "Dr. Sarah Nankya", description: "A hands-on one-day sprint taking a health idea from problem to paper prototype, with mentor feedback." },
+    { id: "ev_2", hubId: "hub_central", title: "Investor Pitch Night", type: "Networking", date: "2026-08-15", time: "17:30", mode: "Hybrid", venue: "Central Hub Auditorium + Online", capacity: 60, registrations: [], status: "upcoming", host: "Central Hub Partnerships", description: "Selected innovators pitch to a panel of investors and funders, followed by structured networking." },
+    { id: "ev_3", hubId: "hub_central", title: "Intro to IP & Patents", type: "Seminar", date: "2026-07-10", time: "14:00", mode: "Virtual", venue: "Online (Zoom)", capacity: 100, registrations: ["inv_1", "inv_8"], status: "completed", host: "URSB Guest Speaker", description: "The basics of protecting your innovation: patents, trademarks, copyright and trade secrets." },
+    { id: "ev_4", hubId: "hub_central", title: "Grant Writing Bootcamp", type: "Bootcamp", date: "2026-08-22", time: "09:30", mode: "In-person", venue: "Central Hub Training Room", capacity: 25, registrations: [], status: "upcoming", host: "Ms. Aidah Kavuma", description: "A practical bootcamp on structuring competitive grant applications, with a live worked example." },
+    { id: "ev_5", hubId: "hub_western", title: "Clean Energy Demo Day", type: "Demo Day", date: "2026-09-12", time: "10:00", mode: "In-person", venue: "Mbarara Innovation Grounds", capacity: 40, registrations: [], status: "upcoming", host: "Mr. Julius Akampa", description: "Renewable energy innovators demo working prototypes to partners, utilities and county officials." },
+    { id: "ev_6", hubId: "hub_eastern", title: "Manufacturing 4.0 Training", type: "Training", date: "2026-07-01", time: "09:00", mode: "In-person", venue: "Eastern Hub CNC Workshop", capacity: 20, registrations: ["inv_5"], status: "completed", host: "Ms. Grace Adongo", description: "Introduction to digital manufacturing: CAD, CNC and rapid prototyping for small workshops." },
+  ],
+
+  // ---- Exhibitions & showcase (virtual expos, physical exhibitions, innovation showrooms) ----
+  exhibitions: [
+    {
+      id: "exh_1", title: "National Innovation Expo 2026", theme: "Innovation for National Development",
+      type: "Physical Exhibition", status: "upcoming", startDate: "2026-10-10", endDate: "2026-10-14",
+      mode: "In-person", venue: "UMA Showgrounds, Lugogo, Kampala", host: "MoICT / STI", hubId: null,
+      categories: ["Health", "Engineering", "Agriculture", "ICT", "Manufacturing"],
+      visitors: 0, interestedInnovators: ["inv_1"],
+      description: "The flagship annual exhibition bringing together universities, TVETs, hubs, industry and funders to showcase Uganda's best research and innovation across every sector.",
+      exhibitors: [
+        { name: "Brian Kato", project: "ClinicQueue", booth: "A-12", category: "Health" },
+        { name: "GreenPower Labs", project: "SolarShare Microgrid", booth: "B-03", category: "Engineering" },
+        { name: "PayFarm Ltd", project: "PayFarm Wallet", booth: "C-21", category: "Agriculture" },
+        { name: "MakeIT Research Org", project: "Local CNC Tooling", booth: "B-08", category: "Manufacturing" },
+      ],
+      highlights: ["Ministerial keynote and national innovation awards", "Investor matchmaking lounge", "University & TVET research pavilion", "Live product demonstrations"],
+    },
+    {
+      id: "exh_2", title: "Virtual HealthTech Showroom", theme: "Digital Health for All",
+      type: "Innovation Showroom", status: "live", startDate: "2026-07-01", endDate: "2026-07-31",
+      mode: "Virtual", venue: "Online (RIMS Showroom)", host: "Central Regional Innovation Hub", hubId: "hub_central",
+      categories: ["Health"],
+      visitors: 1240, interestedInnovators: ["inv_1"],
+      description: "An always-on virtual showroom featuring vetted digital-health innovations from the central region, with recorded demos and direct contact with founders.",
+      exhibitors: [
+        { name: "Brian Kato", project: "ClinicQueue", booth: "V-01", category: "Health" },
+        { name: "Grace Nakato", project: "TeleClinic Uganda", booth: "V-02", category: "Health" },
+        { name: "Diana Auma", project: "AfyaData", booth: "V-03", category: "Health" },
+      ],
+      highlights: ["24/7 virtual booths with recorded demos", "Direct-to-founder messaging", "Weekly live Q&A sessions"],
+    },
+    {
+      id: "exh_3", title: "Western Region AgriExpo 2026", theme: "Feeding the Future",
+      type: "Virtual Expo", status: "upcoming", startDate: "2026-09-05", endDate: "2026-09-08",
+      mode: "Hybrid", venue: "Mbarara Grounds + Online", host: "Western Regional Innovation Hub", hubId: "hub_western",
+      categories: ["Agriculture", "Engineering"],
+      visitors: 0, interestedInnovators: [],
+      description: "A regional expo spotlighting agricultural technology, value addition and clean-energy innovations from the western region.",
+      exhibitors: [
+        { name: "GreenPower Labs", project: "SolarShare Microgrid", booth: "AE-05", category: "Engineering" },
+        { name: "Sandra Nalwoga", project: "Agro-Processing Kit", booth: "AE-11", category: "Agriculture" },
+      ],
+      highlights: ["Cooperative buyer sessions", "Clean-energy demonstration field", "Value-addition masterclasses"],
+    },
+    {
+      id: "exh_4", title: "Youth Innovation Showcase 2025", theme: "Young Minds, Big Solutions",
+      type: "Physical Exhibition", status: "closed", startDate: "2025-11-20", endDate: "2025-11-22",
+      mode: "In-person", venue: "Kololo Independence Grounds, Kampala", host: "MoICT / STI", hubId: null,
+      categories: ["ICT", "Health", "Vocational"],
+      visitors: 3200, interestedInnovators: [],
+      description: "A national showcase of student and youth innovations from universities and TVETs, closing with the Youth Innovator of the Year award.",
+      exhibitors: [
+        { name: "MakeIT Research Org", project: "Local CNC Tooling", booth: "Y-14", category: "Vocational" },
+        { name: "Trevor Mugisha", project: "Offline Clinic Records", booth: "Y-02", category: "ICT" },
+        { name: "Denis Kato", project: "Repair Café Toolkit", booth: "Y-19", category: "Vocational" },
+      ],
+      highlights: ["Youth Innovator of the Year awarded to MakeIT Research Org", "3,200 visitors over three days", "18 industry partners scouting talent"],
+    },
+  ],
+
   // ---- Platform settings (MoICT System Settings module) ----
   settings: {
     platform: { name: "RIMS", tagline: "Research & Innovation Management System", supportEmail: "support@moict.go.ug", defaultRegion: "Central", maintenanceMode: false, publicRegistration: true },

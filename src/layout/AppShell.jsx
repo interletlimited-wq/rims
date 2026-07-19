@@ -22,7 +22,13 @@ const NAV = {
     { to: "/university/structure", label: "Academic Structure" },
     { to: "/university/staff", label: "Staff & Committees" },
     { to: "/university/students", label: "Students" },
-    { to: "/university/research", label: "Research & Innovation" },
+    { label: "Research & Innovation", children: [
+      { to: "/university/research/projects", label: "Projects" },
+      { to: "/university/research/groups", label: "Research Groups" },
+      { to: "/university/research/academic", label: "Academic Research" },
+      { to: "/university/research/competitions", label: "Competitions" },
+      { to: "/university/research/awards", label: "Best Projects" },
+    ] },
   ],
   tvet: [
     { to: "/tvet", label: "Dashboard", end: true },
@@ -45,6 +51,8 @@ const NAV = {
     { to: "/hub/members", label: "Members & Approvals" },
     { to: "/hub/mentorship", label: "Mentorship" },
     { to: "/hub/activities", label: "Activities" },
+    { to: "/hub/events", label: "Events" },
+    { to: "/hub/exhibitions", label: "Exhibitions" },
     { to: "/hub/resources", label: "Resources" },
     { to: "/hub/programmes", label: "Programmes" },
   ],
@@ -91,6 +99,8 @@ export default function AppShell({ children }) {
         { to: "/innovator", label: "Workspace", end: true },
         { to: "/innovator/projects", label: "My Projects" },
         { to: "/innovator/opportunities", label: "Opportunities" },
+        { to: "/innovator/events", label: "Events" },
+        { to: "/innovator/exhibitions", label: "Exhibitions" },
         { to: "/innovator/messages", label: "Messages" },
         { to: "/innovator/forum", label: "Forum" },
         { to: "/innovator/profile", label: "Profile & Team" },
@@ -118,7 +128,19 @@ export default function AppShell({ children }) {
           <Icon size={20} strokeWidth={1.75} /><span>{roleLabel[role] || role}</span>
         </div>
         <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
-          {nav.map((item) => (
+          {nav.map((item) => item.children ? (
+            <div key={item.label} className="pt-2">
+              <div className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wide text-white/40">{item.label}</div>
+              <div className="space-y-1">
+                {item.children.map((c) => (
+                  <NavLink key={c.to} to={c.to} end={c.end} onClick={() => setNavOpen(false)}
+                    className={({ isActive }) => `block pl-6 pr-3 py-2 rounded-[2px] text-sm transition ${isActive ? "bg-white/15 font-semibold" : "text-white/75 hover:bg-white/10"}`}>
+                    {c.label}
+                  </NavLink>
+                ))}
+              </div>
+            </div>
+          ) : (
             <NavLink key={item.to} to={item.to} end={item.end} onClick={() => setNavOpen(false)}
               className={({ isActive }) => `block px-3 py-2 rounded-[2px] text-sm transition ${isActive ? "bg-white/15 font-semibold" : "text-white/75 hover:bg-white/10"}`}>
               {item.label}

@@ -22,6 +22,9 @@ import TvetDashboard from "./features/tvet/TvetDashboard";
 import TvetPrograms from "./features/tvet/TvetPrograms";
 import Trainees from "./features/tvet/Trainees";
 import ResearchInnovations from "./features/research/ResearchInnovations";
+import AcademicResearch from "./features/university/AcademicResearch";
+import Events from "./features/events/Events";
+import Exhibitions from "./features/exhibitions/Exhibitions";
 import { InnovatorOverview, InnovatorProjects, InnovatorOpportunities } from "./features/innovator/InnovatorWorkspace";
 import ApplicationWizard from "./features/innovator/ApplicationWizard";
 import Chat from "./features/innovator/Chat";
@@ -73,7 +76,12 @@ export default function App() {
       <Route path="/university/structure" element={<Shell><AcademicStructure /></Shell>} />
       <Route path="/university/staff" element={<Shell><StaffCommittees /></Shell>} />
       <Route path="/university/students" element={<Shell><Students /></Shell>} />
-      <Route path="/university/research" element={<Shell><ResearchInnovations /></Shell>} />
+      <Route path="/university/research" element={<Navigate to="/university/research/projects" replace />} />
+      <Route path="/university/research/projects" element={<Shell><ResearchInnovations view="projects" /></Shell>} />
+      <Route path="/university/research/groups" element={<Shell><ResearchInnovations view="groups" /></Shell>} />
+      <Route path="/university/research/academic" element={<Shell><AcademicResearch /></Shell>} />
+      <Route path="/university/research/competitions" element={<Shell><ResearchInnovations view="competitions" /></Shell>} />
+      <Route path="/university/research/awards" element={<Shell><ResearchInnovations view="awards" /></Shell>} />
 
       <Route path="/tvet" element={<Shell><TvetDashboard /></Shell>} />
       <Route path="/tvet/programmes" element={<Shell><TvetPrograms /></Shell>} />
@@ -85,6 +93,8 @@ export default function App() {
       <Route path="/innovator/projects" element={<Shell><InnovatorProjects /></Shell>} />
       <Route path="/innovator/projects/:projectId" element={<Shell><ProjectDetail /></Shell>} />
       <Route path="/innovator/opportunities" element={<Shell><InnovatorOpportunities /></Shell>} />
+      <Route path="/innovator/events" element={<Shell><Events /></Shell>} />
+      <Route path="/innovator/exhibitions" element={<Shell><Exhibitions /></Shell>} />
       <Route path="/innovator/messages" element={<Shell><Chat /></Shell>} />
       <Route path="/innovator/forum" element={<Shell><Forum /></Shell>} />
       <Route path="/innovator/profile" element={<Shell><Profile /></Shell>} />
@@ -97,6 +107,8 @@ export default function App() {
       <Route path="/hub/members" element={<Shell><HubMembers /></Shell>} />
       <Route path="/hub/mentorship" element={<Shell><HubMentorship /></Shell>} />
       <Route path="/hub/activities" element={<Shell><HubActivities /></Shell>} />
+      <Route path="/hub/events" element={<Shell><Events /></Shell>} />
+      <Route path="/hub/exhibitions" element={<Shell><Exhibitions /></Shell>} />
       <Route path="/hub/resources" element={<Shell><HubResources /></Shell>} />
       <Route path="/hub/programmes" element={<Shell><HubProgrammes /></Shell>} />
       <Route path="/hub/approvals" element={<Shell><ManagerDecision /></Shell>} />
