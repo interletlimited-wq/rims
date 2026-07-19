@@ -1,7 +1,35 @@
-import { NavLink, useNavigate, Link } from "react-router-dom";
+import { NavLink, useNavigate, useLocation, Link } from "react-router-dom";
 import { useStore, selectors } from "../store/store";
 import { Landmark, Building2, Lightbulb, Network, Wrench, RotateCcw, LogOut, ChevronDown, Menu, X } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+
+// Collapsible nav group with a chevron toggle (e.g. Research & Innovation submenu).
+function NavGroup({ item, onNavigate }) {
+  const { pathname } = useLocation();
+  const childActive = item.children.some((c) => pathname === c.to || pathname.startsWith(c.to + "/"));
+  const [open, setOpen] = useState(childActive);
+  // Auto-open when navigating to one of its pages; stays as toggled otherwise.
+  useEffect(() => { if (childActive) setOpen(true); }, [childActive]);
+  return (
+    <div>
+      <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open}
+        className={`w-full flex items-center justify-between px-3 py-2 rounded-[2px] text-sm transition ${childActive ? "text-white font-semibold" : "text-white/75 hover:bg-white/10"}`}>
+        <span>{item.label}</span>
+        <ChevronDown size={16} className={`transition-transform ${open ? "" : "-rotate-90"}`} />
+      </button>
+      {open && (
+        <div className="space-y-1 mt-1">
+          {item.children.map((c) => (
+            <NavLink key={c.to} to={c.to} end={c.end} onClick={onNavigate}
+              className={({ isActive }) => `block pl-6 pr-3 py-2 rounded-[2px] text-sm transition ${isActive ? "bg-white/15 font-semibold" : "text-white/75 hover:bg-white/10"}`}>
+              {c.label}
+            </NavLink>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
 
 const roleIcon = { government: Landmark, university: Building2, tvet: Wrench, innovator: Lightbulb, hub: Network };
 const roleLabel = { government: "Government / STI", university: "University", tvet: "TVET Institute", innovator: "Innovator", hub: "Hub Manager", receiver: "Application Receiver", committee: "Review Committee" };
@@ -139,17 +167,7 @@ export default function AppShell({ children }) {
         </div>
         <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
           {nav.map((item) => item.children ? (
-            <div key={item.label} className="pt-2">
-              <div className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wide text-white/40">{item.label}</div>
-              <div className="space-y-1">
-                {item.children.map((c) => (
-                  <NavLink key={c.to} to={c.to} end={c.end} onClick={() => setNavOpen(false)}
-                    className={({ isActive }) => `block pl-6 pr-3 py-2 rounded-[2px] text-sm transition ${isActive ? "bg-white/15 font-semibold" : "text-white/75 hover:bg-white/10"}`}>
-                    {c.label}
-                  </NavLink>
-                ))}
-              </div>
-            </div>
+            <NavGroup key={item.label} item={item} onNavigate={() => setNavOpen(false)} />
           ) : (
             <NavLink key={item.to} to={item.to} end={item.end} onClick={() => setNavOpen(false)}
               className={({ isActive }) => `block px-3 py-2 rounded-[2px] text-sm transition ${isActive ? "bg-white/15 font-semibold" : "text-white/75 hover:bg-white/10"}`}>
