@@ -2,16 +2,21 @@
 
 export const seed = {
   accounts: [
-    { id: "acct_gov", role: "government", name: "MoICT / STI Administrator", email: "admin@moict.go.ug", password: "gov123", org: "Ministry of ICT & National Guidance" },
-    { id: "acct_uni_mak", role: "university", name: "Makerere University Admin", email: "admin@mak.ac.ug", password: "uni123", universityId: "uni_makerere" },
-    { id: "acct_inv", role: "innovator", name: "Brian Kato", email: "brian@innovate.ug", password: "inv123", innovatorId: "inv_1" },
-    { id: "acct_hub", role: "hub", name: "Dr. Sarah Nankya", email: "manager@centralhub.go.ug", password: "hub123", hubId: "hub_central" },
-    { id: "acct_receiver", role: "receiver", name: "James Okware (Receiver)", email: "receiver@centralhub.go.ug", password: "rec123", hubId: "hub_central" },
-    { id: "acct_com_chair", role: "committee", committeeRole: "chair", name: "Dr. Alice Namu (Chair)", email: "chair@centralhub.go.ug", password: "com123", hubId: "hub_central" },
-    { id: "acct_com_sec", role: "committee", committeeRole: "secretary", name: "Mr. Henry Wasswa (Secretary)", email: "secretary@centralhub.go.ug", password: "com123", hubId: "hub_central" },
-    { id: "acct_com_m1", role: "committee", committeeRole: "member", name: "Mr. Peter Oloya (Member)", email: "peter@centralhub.go.ug", password: "com123", hubId: "hub_central" },
-    { id: "acct_com_m2", role: "committee", committeeRole: "member", name: "Ms. Faith Among (Member)", email: "faith@centralhub.go.ug", password: "com123", hubId: "hub_central" },
-    { id: "acct_com_m3", role: "committee", committeeRole: "member", name: "Mr. Sam Kato (Member)", email: "samk@centralhub.go.ug", password: "com123", hubId: "hub_central" },
+    { id: "acct_gov", role: "government", name: "MoICT / STI Administrator", email: "admin@moict.go.ug", password: "gov123", org: "Ministry of ICT & National Guidance", status: "active", createdAt: "2025-08-01", lastActive: "2026-07-19" },
+    { id: "acct_uni_mak", role: "university", name: "Makerere University Admin", email: "admin@mak.ac.ug", password: "uni123", universityId: "uni_makerere", status: "active", createdAt: "2025-09-01", lastActive: "2026-07-18" },
+    { id: "acct_uni_mbarara", role: "university", name: "Mbarara UST Admin", email: "admin@must.ac.ug", password: "uni123", universityId: "uni_mbarara", status: "active", createdAt: "2026-02-15", lastActive: "2026-07-10" },
+    { id: "acct_uni_gulu", role: "university", name: "Gulu University Admin", email: "admin@gu.ac.ug", password: "uni123", universityId: "uni_gulu", status: "onboarding", createdAt: "2026-04-10", lastActive: "2026-07-02" },
+    { id: "acct_tvet", role: "tvet", name: "Nakawa VTI Admin", email: "admin@nvti.ac.ug", password: "tvet123", tvetId: "tvet_nakawa", status: "active", createdAt: "2025-10-05", lastActive: "2026-07-17" },
+    { id: "acct_tvet2", role: "tvet", name: "Elgon Technical Admin", email: "admin@eti.ac.ug", password: "tvet123", tvetId: "tvet_elgon", status: "active", createdAt: "2026-03-20", lastActive: "2026-07-12" },
+    { id: "acct_inv", role: "innovator", name: "Brian Kato", email: "brian@innovate.ug", password: "inv123", innovatorId: "inv_1", status: "active", createdAt: "2026-01-12", lastActive: "2026-07-19" },
+    { id: "acct_inv_susp", role: "innovator", name: "Kenneth Ssali", email: "kenneth@innovate.ug", password: "inv123", innovatorId: null, status: "suspended", createdAt: "2026-02-02", lastActive: "2026-05-30" },
+    { id: "acct_hub", role: "hub", name: "Dr. Sarah Nankya", email: "manager@centralhub.go.ug", password: "hub123", hubId: "hub_central", status: "active", createdAt: "2025-09-10", lastActive: "2026-07-18" },
+    { id: "acct_receiver", role: "receiver", name: "James Okware (Receiver)", email: "receiver@centralhub.go.ug", password: "rec123", hubId: "hub_central", status: "active", createdAt: "2025-09-15", lastActive: "2026-07-16" },
+    { id: "acct_com_chair", role: "committee", committeeRole: "chair", name: "Dr. Alice Namu (Chair)", email: "chair@centralhub.go.ug", password: "com123", hubId: "hub_central", status: "active", createdAt: "2025-09-15", lastActive: "2026-07-15" },
+    { id: "acct_com_sec", role: "committee", committeeRole: "secretary", name: "Mr. Henry Wasswa (Secretary)", email: "secretary@centralhub.go.ug", password: "com123", hubId: "hub_central", status: "active", createdAt: "2025-09-15", lastActive: "2026-07-14" },
+    { id: "acct_com_m1", role: "committee", committeeRole: "member", name: "Mr. Peter Oloya (Member)", email: "peter@centralhub.go.ug", password: "com123", hubId: "hub_central", status: "active", createdAt: "2025-09-16", lastActive: "2026-07-11" },
+    { id: "acct_com_m2", role: "committee", committeeRole: "member", name: "Ms. Faith Among (Member)", email: "faith@centralhub.go.ug", password: "com123", hubId: "hub_central", status: "active", createdAt: "2025-09-16", lastActive: "2026-07-09" },
+    { id: "acct_com_m3", role: "committee", committeeRole: "member", name: "Mr. Sam Kato (Member)", email: "samk@centralhub.go.ug", password: "com123", hubId: "hub_central", status: "active", createdAt: "2025-09-16", lastActive: "2026-07-08" },
   ],
 
   hubs: [
@@ -216,4 +221,84 @@ export const seed = {
   ],
   researchProcesses: [],
   academicCalendar: {},
+
+  // ---- TVET institutions (simpler than universities: flat trade departments + trainees, no committee tiers) ----
+  tvets: [
+    { id: "tvet_nakawa", name: "Nakawa Vocational Training Institute", region: "Central", status: "active", principal: "Eng. Robert Ssekandi", onboardedAt: "2025-10-05" },
+    { id: "tvet_elgon", name: "Elgon Technical Institute", region: "Eastern", status: "active", principal: "Ms. Betty Chelangat", onboardedAt: "2026-03-20" },
+    { id: "tvet_lugogo", name: "Lugogo Vocational Training Centre", region: "Central", status: "onboarding", principal: "Mr. Ivan Kirya", onboardedAt: "2026-05-18" },
+  ],
+  // Flat list of trade departments (each maps to a broad category used across the R&I module).
+  tvetDepartments: [
+    { id: "td_auto", tvetId: "tvet_nakawa", name: "Automotive Mechanics", category: "Engineering", instructor: "Mr. Julius Waiswa", trades: ["Motor vehicle repair", "Diesel systems"] },
+    { id: "td_elec", tvetId: "tvet_nakawa", name: "Electrical Installation", category: "Engineering", instructor: "Ms. Sarah Nabukeera", trades: ["Domestic wiring", "Solar installation"] },
+    { id: "td_build", tvetId: "tvet_nakawa", name: "Building & Construction", category: "Vocational", instructor: "Mr. Charles Opio", trades: ["Bricklaying", "Concrete practice"] },
+    { id: "td_ict", tvetId: "tvet_nakawa", name: "ICT & Computing", category: "Technology", instructor: "Ms. Diana Ampeire", trades: ["Computer repair", "Web basics", "Networking"] },
+    { id: "td_weld", tvetId: "tvet_nakawa", name: "Welding & Metal Fabrication", category: "Engineering", instructor: "Mr. Tom Ochieng", trades: ["Arc welding", "Sheet metal"] },
+    { id: "td_fashion", tvetId: "tvet_nakawa", name: "Fashion & Design", category: "Business", instructor: "Ms. Grace Nalubega", trades: ["Tailoring", "Garment design"] },
+    { id: "td_carp", tvetId: "tvet_elgon", name: "Carpentry & Joinery", category: "Vocational", instructor: "Mr. Simon Masaba", trades: ["Furniture making", "Roofing"] },
+    { id: "td_agri", tvetId: "tvet_elgon", name: "Agriculture Mechanisation", category: "Agriculture", instructor: "Ms. Ruth Chebet", trades: ["Farm machinery", "Irrigation"] },
+    { id: "td_plumb", tvetId: "tvet_elgon", name: "Plumbing & Water Technology", category: "Vocational", instructor: "Mr. Alex Wandera", trades: ["Pipe fitting", "Water systems"] },
+  ],
+  trainees: [
+    { id: "tr_1", tvetId: "tvet_nakawa", name: "Isaac Mugisha", departmentId: "td_auto", programme: "Motor Vehicle Mechanics", level: "Certificate", year: "2025/2026", status: "active" },
+    { id: "tr_2", tvetId: "tvet_nakawa", name: "Patricia Auma", departmentId: "td_elec", programme: "Electrical Installation", level: "Diploma", year: "2025/2026", status: "active" },
+    { id: "tr_3", tvetId: "tvet_nakawa", name: "Denis Kato", departmentId: "td_ict", programme: "Computer Maintenance", level: "Certificate", year: "2025/2026", status: "active" },
+    { id: "tr_4", tvetId: "tvet_nakawa", name: "Miriam Nakato", departmentId: "td_fashion", programme: "Fashion & Garment Design", level: "Diploma", year: "2025/2026", status: "active" },
+    { id: "tr_5", tvetId: "tvet_nakawa", name: "Joseph Ecuru", departmentId: "td_weld", programme: "Welding & Fabrication", level: "Certificate", year: "2025/2026", status: "active" },
+    { id: "tr_6", tvetId: "tvet_elgon", name: "Rachel Chepkemoi", departmentId: "td_agri", programme: "Agriculture Mechanisation", level: "Diploma", year: "2025/2026", status: "active" },
+    { id: "tr_7", tvetId: "tvet_elgon", name: "Emmanuel Wafula", departmentId: "td_carp", programme: "Carpentry & Joinery", level: "Certificate", year: "2025/2026", status: "active" },
+    { id: "tr_8", tvetId: "tvet_nakawa", name: "Brenda Achieng", departmentId: "td_build", programme: "Building & Construction", level: "Certificate", year: "2025/2026", status: "active" },
+  ],
+
+  // ---- Research & Innovation module (national): ongoing projects by category, groups, competitions, awards ----
+  researchProjects: [
+    { id: "rp_1", title: "Low-Cost Prosthetic Limb (3D-Printed)", category: "Engineering", institution: "Makerere University", lead: "Dr. Agnes Nabbanja", status: "ongoing", stage: "Prototype", year: 2026, fundingUGX: 45000000, teamSize: 6, summary: "Affordable 3D-printed prosthetics tailored for rural amputees." },
+    { id: "rp_2", title: "Drought-Resistant Cassava Trials", category: "Science", institution: "Mbarara UST", lead: "Prof. Julius Byaruhanga", status: "ongoing", stage: "Field trial", year: 2026, fundingUGX: 62000000, teamSize: 9, summary: "Breeding and field-testing drought-tolerant cassava varieties." },
+    { id: "rp_3", title: "Swahili-English Speech Translation Engine", category: "Technology", institution: "Makerere University", lead: "Mr. David Okello", status: "ongoing", stage: "Model training", year: 2026, fundingUGX: 38000000, teamSize: 5, summary: "On-device speech translation for low-bandwidth clinics and schools." },
+    { id: "rp_4", title: "Smallholder Agri-Credit Scoring Model", category: "Business", institution: "Central Regional Innovation Hub", lead: "Ronald Kaggwa (PayFarm)", status: "funded", stage: "Pilot", year: 2026, fundingUGX: 50000000, teamSize: 4, summary: "Credit scoring from farm sales history to unlock input loans." },
+    { id: "rp_5", title: "Solar Refrigeration for Rural Clinics", category: "Engineering", institution: "GreenPower Labs", lead: "Sandra Nalwoga", status: "ongoing", stage: "Pilot", year: 2026, fundingUGX: 71000000, teamSize: 7, summary: "Off-grid solar cold-chain for vaccines and produce." },
+    { id: "rp_6", title: "Affordable CNC Tooling for Small Workshops", category: "Vocational", institution: "Nakawa Vocational Training Institute", lead: "Mr. Tom Ochieng", status: "ongoing", stage: "Prototype", year: 2026, fundingUGX: 18000000, teamSize: 5, summary: "Locally fabricated CNC tooling to upskill metal workshops." },
+    { id: "rp_7", title: "USSD Maternal Health Reminders", category: "Health", institution: "Makerere University", lead: "Grace Nakato", status: "published", stage: "Completed", year: 2025, fundingUGX: 22000000, teamSize: 4, summary: "USSD reminders shown to cut missed antenatal visits." },
+    { id: "rp_8", title: "Precision Irrigation Soil Sensors", category: "Agriculture", institution: "Elgon Technical Institute", lead: "Ms. Ruth Chebet", status: "ongoing", stage: "Field trial", year: 2026, fundingUGX: 29000000, teamSize: 6, summary: "Solar soil-moisture sensors advising irrigation by SMS." },
+    { id: "rp_9", title: "Community Microgrid Load Controller", category: "Engineering", institution: "GreenPower Labs", lead: "Eng. Peter Ssentongo", status: "ongoing", stage: "Pilot", year: 2026, fundingUGX: 54000000, teamSize: 8, summary: "Smart controller balancing pay-as-you-go microgrid demand." },
+    { id: "rp_10", title: "Local Language Learning App for TVET", category: "Technology", institution: "Lugogo Vocational Training Centre", lead: "Ms. Diana Ampeire", status: "ongoing", stage: "Beta", year: 2026, fundingUGX: 15000000, teamSize: 4, summary: "Mobile app teaching trade theory in local languages." },
+    { id: "rp_11", title: "Recycled-Plastic Building Blocks", category: "Vocational", institution: "Nakawa Vocational Training Institute", lead: "Mr. Charles Opio", status: "ongoing", stage: "Prototype", year: 2026, fundingUGX: 20000000, teamSize: 6, summary: "Interlocking blocks from recycled plastic waste." },
+    { id: "rp_12", title: "Antimicrobial Resistance Surveillance Dashboard", category: "Science", institution: "Makerere University", lead: "Dr. Milly Atuhaire", status: "funded", stage: "Development", year: 2026, fundingUGX: 66000000, teamSize: 7, summary: "National dashboard aggregating lab AMR data." },
+    { id: "rp_13", title: "Cold-Press Oil Extraction for Cooperatives", category: "Business", institution: "Mbarara UST", lead: "Ms. Josephine Kembabazi", status: "completed", stage: "Completed", year: 2025, fundingUGX: 24000000, teamSize: 5, summary: "Value-addition kit boosting farmer-cooperative margins." },
+    { id: "rp_14", title: "Flood Early-Warning Sensor Network", category: "Technology", institution: "Gulu University", lead: "Dr. Okello Bosco", status: "ongoing", stage: "Field trial", year: 2026, fundingUGX: 41000000, teamSize: 6, summary: "Low-cost river sensors sending flood alerts to communities." },
+  ],
+  researchGroups: [
+    { id: "rg_1", name: "Digital Health Innovation Lab", category: "Health", lead: "Dr. Milly Atuhaire", institution: "Makerere University", members: 14, projects: 5, status: "active" },
+    { id: "rg_2", name: "Renewable Energy Research Group", category: "Engineering", lead: "Eng. Peter Ssentongo", institution: "GreenPower Labs", members: 11, projects: 4, status: "active" },
+    { id: "rg_3", name: "Applied AI & Language Technologies", category: "Technology", lead: "Mr. David Okello", institution: "Makerere University", members: 9, projects: 3, status: "active" },
+    { id: "rg_4", name: "Agricultural Mechanisation Cluster", category: "Agriculture", lead: "Ms. Ruth Chebet", institution: "Elgon Technical Institute", members: 8, projects: 3, status: "active" },
+    { id: "rg_5", name: "Advanced Manufacturing & Tooling Guild", category: "Vocational", lead: "Mr. Tom Ochieng", institution: "Nakawa Vocational Training Institute", members: 7, projects: 2, status: "active" },
+    { id: "rg_6", name: "Enterprise & Value-Addition Group", category: "Business", lead: "Ms. Josephine Kembabazi", institution: "Mbarara UST", members: 6, projects: 2, status: "active" },
+  ],
+  competitions: [
+    { id: "comp_1", title: "National Research & Innovation League 2026", category: "Technology", host: "MoICT / STI", deadline: "2026-09-30", status: "open", prize: "UGX 100M pool + incubation", entrants: 42 },
+    { id: "comp_2", title: "Young Engineers Challenge", category: "Engineering", host: "Central Regional Innovation Hub", deadline: "2026-08-20", status: "open", prize: "UGX 25M + mentorship", entrants: 28 },
+    { id: "comp_3", title: "AgriTech Innovation Prize", category: "Agriculture", host: "FAO & MoICT", deadline: "2026-07-25", status: "judging", prize: "UGX 30M + market linkage", entrants: 35 },
+    { id: "comp_4", title: "TVET Skills & Innovation Expo", category: "Vocational", host: "MoES & MoICT", deadline: "2026-10-15", status: "upcoming", prize: "Equipment grants", entrants: 0 },
+    { id: "comp_5", title: "HealthTech Founders Cup 2025", category: "Health", host: "Central Regional Innovation Hub", deadline: "2025-11-30", status: "closed", prize: "UGX 20M + incubation", entrants: 31 },
+  ],
+  bestAnnualProjects: [
+    { id: "bap_1", year: 2025, category: "Health", projectTitle: "USSD Maternal Health Reminders", awardee: "Grace Nakato", institution: "Makerere University", award: "National Innovation of the Year", citation: "Cut missed antenatal visits by 38% across pilot districts." },
+    { id: "bap_2", year: 2025, category: "Engineering", projectTitle: "Community Solar Microgrid", awardee: "GreenPower Labs", institution: "Western Regional Innovation Hub", award: "Best Engineering Project", citation: "Powered 200+ off-grid households sustainably." },
+    { id: "bap_3", year: 2025, category: "Business", projectTitle: "Cold-Press Oil Extraction for Cooperatives", awardee: "Josephine Kembabazi", institution: "Mbarara UST", award: "Best Enterprise Innovation", citation: "Raised cooperative margins by 45% through value addition." },
+    { id: "bap_4", year: 2024, category: "Vocational", projectTitle: "Local CNC Tooling", awardee: "MakeIT Research Org", institution: "Nakawa Vocational Training Institute", award: "Best Vocational Innovation", citation: "Lowered tooling costs by 60% for 12 SMEs." },
+    { id: "bap_5", year: 2024, category: "Technology", projectTitle: "Swahili-English Translation Engine (v1)", awardee: "David Okello", institution: "Makerere University", award: "Best Technology Project", citation: "Enabled offline translation for rural clinics." },
+    { id: "bap_6", year: 2024, category: "Agriculture", projectTitle: "Precision Irrigation Sensors (Pilot)", awardee: "Ruth Chebet", institution: "Elgon Technical Institute", award: "Best Agricultural Innovation", citation: "Improved water-use efficiency by 30% in trials." },
+  ],
+
+  // ---- Platform settings (MoICT System Settings module) ----
+  settings: {
+    platform: { name: "RIMS", tagline: "Research & Innovation Management System", supportEmail: "support@moict.go.ug", defaultRegion: "Central", maintenanceMode: false, publicRegistration: true },
+    workflow: { committeeSize: 5, committeeQuorum: 3, reportingFrequency: "Quarterly", autoApproveInnovators: false, requireMinutes: true },
+    categories: { research: ["Engineering", "Science", "Technology", "Business", "Vocational", "ICT", "Health", "Agriculture"], disciplines: ["STEM", "Humanities", "Cross-disciplinary"] },
+    security: { passwordMinLength: 8, requireSymbols: true, twoFactor: false, sessionTimeoutMins: 60 },
+    integrations: { emailNotifications: true, smsNotifications: false, dataSharingApi: false, calendarSync: true },
+    branding: { primary: "#1F3864", accent: "#FF9F43" },
+  },
 };

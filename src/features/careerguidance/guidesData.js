@@ -13,7 +13,7 @@ export const GUIDES = [
     read: "6 min read",
     gradient: "from-navy-800 via-navy to-navy-600",
     excerpt:
-      "They are ladders, not opposites. Here is how to decide which route fits you now — and how to move between them later.",
+      "They are ladders, not opposites. Here is how to decide which route fits you now - and how to move between them later.",
     tags: ["Study routes", "TVET", "University"],
     body: [
       { type: "p", text: "One of the most common questions prospective students ask is whether to go to university or take a technical and vocational (TVET) path. The honest answer: it depends on where you are, what you want, and how fast you need to be earning." },
@@ -40,10 +40,10 @@ export const GUIDES = [
     read: "7 min read",
     gradient: "from-ink via-navy-800 to-navy",
     excerpt:
-      "Where the jobs and the national priorities actually are — computing, engineering, energy, agri-tech and health sciences.",
+      "Where the jobs and the national priorities actually are - computing, engineering, energy, agri-tech and health sciences.",
     tags: ["Careers", "STEM", "Demand"],
     body: [
-      { type: "p", text: "Choosing a field is easier when you know where demand is heading. These are the STEM areas with strong, durable demand in Uganda — and the kinds of roles each opens up." },
+      { type: "p", text: "Choosing a field is easier when you know where demand is heading. These are the STEM areas with strong, durable demand in Uganda - and the kinds of roles each opens up." },
       { type: "h", text: "Computing & ICT" },
       { type: "p", text: "One of the fastest-growing demand areas: software engineering, data, cybersecurity and ICT support. Accessible through both university and TVET, and friendly to self-taught skills backed by real projects." },
       { type: "h", text: "Engineering & technical trades" },
@@ -66,10 +66,10 @@ export const GUIDES = [
     read: "5 min read",
     gradient: "from-navy via-navy-800 to-ink",
     excerpt:
-      "Three questions that cut through the noise — your level, your interests, and what the market actually needs.",
+      "Three questions that cut through the noise - your level, your interests, and what the market actually needs.",
     tags: ["Study routes", "Framework"],
     body: [
-      { type: "p", text: "If you feel lost about what to study, you are not behind — you just need a way to narrow things down. Start broad, then filter with three questions." },
+      { type: "p", text: "If you feel lost about what to study, you are not behind - you just need a way to narrow things down. Start broad, then filter with three questions." },
       { type: "h", text: "1. What is your current level?" },
       { type: "p", text: "Finished O-Level, A-Level, or hold a certificate? Your level decides which programmes you can apply to directly, and which foundations to strengthen first." },
       { type: "h", text: "2. Where does your interest sit?" },
@@ -80,7 +80,7 @@ export const GUIDES = [
         "Energy, environment and agriculture",
       ]},
       { type: "h", text: "3. What does the market need?" },
-      { type: "p", text: "Match your interest to fields in real demand (see the STEM careers guide). The sweet spot is where your interest and market demand overlap — that is where motivation and opportunity meet." },
+      { type: "p", text: "Match your interest to fields in real demand (see the STEM careers guide). The sweet spot is where your interest and market demand overlap - that is where motivation and opportunity meet." },
     ],
   },
   {
@@ -94,17 +94,17 @@ export const GUIDES = [
       "Validate first, build second. A practical sprint from a rough idea to something real people can react to.",
     tags: ["Prototyping", "Validation", "Lifecycle"],
     body: [
-      { type: "p", text: "The instinct to start building is good — but validate first. Speed of learning beats polish. Here is a simple 90-day arc from idea to a testable prototype." },
-      { type: "h", text: "Weeks 1–3: Validate the problem" },
+      { type: "p", text: "The instinct to start building is good - but validate first. Speed of learning beats polish. Here is a simple 90-day arc from idea to a testable prototype." },
+      { type: "h", text: "Weeks 1-3: Validate the problem" },
       { type: "p", text: "Confirm the problem is real. Talk to the people who actually have it. If they do not care about the problem, no amount of building will help." },
-      { type: "h", text: "Weeks 4–8: Design the simplest version" },
+      { type: "h", text: "Weeks 4-8: Design the simplest version" },
       { type: "list", items: [
         "Define the single most important thing your solution must do",
-        "Sketch it — paper, slides, anything",
+        "Sketch it - paper, slides, anything",
         "Cut every feature that is not essential to that one job",
       ]},
-      { type: "h", text: "Weeks 9–12: Build and test" },
-      { type: "p", text: "Build a rough prototype and put it in front of real users. Watch what they do, not just what they say. Refine, document your work in a workspace, and you are ready for the next stage — a hub, mentorship and funding." },
+      { type: "h", text: "Weeks 9-12: Build and test" },
+      { type: "p", text: "Build a rough prototype and put it in front of real users. Watch what they do, not just what they say. Refine, document your work in a workspace, and you are ready for the next stage - a hub, mentorship and funding." },
     ],
   },
   {
@@ -142,7 +142,7 @@ export const GUIDES = [
       "Funding follows evidence. Understand the path from a working prototype to grants, investors and market linkage.",
     tags: ["Funding", "Commercialisation", "Growth"],
     body: [
-      { type: "p", text: "Funding comes once you have something worth backing. Chasing money before you have evidence usually wastes everyone's time — including yours." },
+      { type: "p", text: "Funding comes once you have something worth backing. Chasing money before you have evidence usually wastes everyone's time - including yours." },
       { type: "h", text: "The usual path" },
       { type: "list", items: [
         "Get into a hub and build a working prototype",
@@ -150,9 +150,9 @@ export const GUIDES = [
         "Then pursue grants, investors and commercialisation support",
       ]},
       { type: "h", text: "Where the money comes from" },
-      { type: "p", text: "The platform's commercialisation and linkage tools connect you to industry, investors and funders, and surface grants and sponsorship. Different sources suit different stages — grants and competitions early, investors as you show growth." },
+      { type: "p", text: "The platform's commercialisation and linkage tools connect you to industry, investors and funders, and surface grants and sponsorship. Different sources suit different stages - grants and competitions early, investors as you show growth." },
       { type: "h", text: "What backers look for" },
-      { type: "p", text: "Evidence that the problem is real, that your solution works, and that you can execute. Protect your IP, keep your documentation in order, and be ready to show — not just tell." },
+      { type: "p", text: "Evidence that the problem is real, that your solution works, and that you can execute. Protect your IP, keep your documentation in order, and be ready to show - not just tell." },
     ],
   },
 ];

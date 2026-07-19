@@ -57,6 +57,7 @@ export const statusTone = (status) => {
 export const ROLES = [
   { id: "government", label: "Government / STI", path: "/government" },
   { id: "university", label: "University Admin", path: "/university" },
+  { id: "tvet", label: "TVET Institute", path: "/tvet" },
   { id: "innovator", label: "Innovator", path: "/innovator" },
   { id: "public", label: "Public (Career Guidance)", path: "/career-guidance" },
 ];

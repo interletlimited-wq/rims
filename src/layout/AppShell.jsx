@@ -1,10 +1,10 @@
 import { NavLink, useNavigate, Link } from "react-router-dom";
 import { useStore, selectors } from "../store/store";
-import { Landmark, Building2, Lightbulb, Network, RotateCcw, LogOut, ChevronDown, Menu, X } from "lucide-react";
+import { Landmark, Building2, Lightbulb, Network, Wrench, RotateCcw, LogOut, ChevronDown, Menu, X } from "lucide-react";
 import { useState } from "react";
 
-const roleIcon = { government: Landmark, university: Building2, innovator: Lightbulb, hub: Network };
-const roleLabel = { government: "Government / STI", university: "University", innovator: "Innovator", hub: "Hub Manager", receiver: "Application Receiver", committee: "Review Committee" };
+const roleIcon = { government: Landmark, university: Building2, tvet: Wrench, innovator: Lightbulb, hub: Network };
+const roleLabel = { government: "Government / STI", university: "University", tvet: "TVET Institute", innovator: "Innovator", hub: "Hub Manager", receiver: "Application Receiver", committee: "Review Committee" };
 
 const NAV = {
   government: [
@@ -13,13 +13,22 @@ const NAV = {
     { to: "/government/onboarding", label: "University Onboarding" },
     { to: "/government/approvals", label: "Innovator Approvals" },
     { to: "/government/standards", label: "Collaboration Standards" },
+    { to: "/government/research", label: "Research & Innovation" },
+    { to: "/government/users", label: "User Management" },
+    { to: "/government/settings", label: "System Settings" },
   ],
   university: [
     { to: "/university", label: "Dashboard", end: true },
     { to: "/university/structure", label: "Academic Structure" },
     { to: "/university/staff", label: "Staff & Committees" },
     { to: "/university/students", label: "Students" },
-    { to: "/university/research", label: "Research & Innovations" },
+    { to: "/university/research", label: "Research & Innovation" },
+  ],
+  tvet: [
+    { to: "/tvet", label: "Dashboard", end: true },
+    { to: "/tvet/programmes", label: "Trade Departments" },
+    { to: "/tvet/trainees", label: "Trainees" },
+    { to: "/tvet/research", label: "Research & Innovation" },
   ],
   innovator: [
     { to: "/innovator", label: "Workspace", end: true },

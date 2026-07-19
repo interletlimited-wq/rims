@@ -1,4 +1,4 @@
-/* Self-hosted fonts (18.1) — Inter for the product, Roboto Slab for public headings. */
+/* Self-hosted fonts (18.1) - Inter for the product, Roboto Slab for public headings. */
 @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/inter-400.woff2') format('woff2'); }
 @font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/inter-500.woff2') format('woff2'); }
 @font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/inter-600.woff2') format('woff2'); }
@@ -18,7 +18,7 @@
   }
   /* Public / editorial headings (18.3) */
   .font-display { font-family: 'Roboto Slab', Georgia, serif; }
-  /* Marketing display headings on the ported public pages — same self-hosted slab. */
+  /* Marketing display headings on the ported public pages - same self-hosted slab. */
   .font-hero { font-family: 'Roboto Slab', Georgia, serif; }
 
   /* Tabular figures so table columns align (18.2) */
@@ -60,7 +60,7 @@
     line-height: 1;
     white-space: nowrap;
   }
-  /* Square icon-only button (close, etc.) — never 112px wide */
+  /* Square icon-only button (close, etc.) - never 112px wide */
   .btn-icon { min-width: 0; width: 40px; height: 40px; padding: 0; }
   /* Dense variant for table rows */
   .btn-sm { height: 32px; min-width: 0; padding: 0 14px; }
@@ -79,7 +79,7 @@
   /* Cancel / dismiss: ghost */
   .btn-ghost   { @apply btn bg-transparent text-secondary hover:bg-slate-100 focus:ring-navy; }
 
-  /* Editorial CTA for the public/landing pages (18.3) — larger, self-sized, not the 40px app button */
+  /* Editorial CTA for the public/landing pages (18.3) - larger, self-sized, not the 40px app button */
   .btn-cta { @apply inline-flex items-center justify-center gap-2 font-semibold transition; border-radius: 2px; }
 
   /* Text inputs, selects, textareas (11.5) */

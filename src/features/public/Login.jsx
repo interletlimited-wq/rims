@@ -3,12 +3,13 @@ import { Link, useNavigate } from "react-router-dom";
 import { useStore } from "../../store/store";
 import { ArrowRight, KeyRound } from "lucide-react";
 
-const roleHome = { government: "/government", university: "/university", innovator: "/innovator", hub: "/hub", receiver: "/receiver", committee: "/committee", manager: "/hub" };
+const roleHome = { government: "/government", university: "/university", tvet: "/tvet", innovator: "/innovator", hub: "/hub", receiver: "/receiver", committee: "/committee", manager: "/hub" };
 
-// Representative accounts for the evaluation panel — one per console.
+// Representative accounts for the evaluation panel - one per console.
 const DEMO_CARDS = [
   { id: "acct_gov", label: "Government / STI" },
   { id: "acct_uni_mak", label: "University Admin" },
+  { id: "acct_tvet", label: "TVET Institute" },
   { id: "acct_inv", label: "Innovator" },
   { id: "acct_hub", label: "Hub Manager" },
   { id: "acct_receiver", label: "Application Receiver" },
@@ -57,7 +58,7 @@ export default function Login() {
         <div className="flex items-center gap-2 text-[13px] font-semibold text-ink mb-1">
           <KeyRound size={14} /> Demo accounts for evaluation
         </div>
-        <p className="text-xs text-secondary mb-3">Click any card to sign in — no password needed.</p>
+        <p className="text-xs text-secondary mb-3">Click any card to sign in - no password needed.</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           {DEMO_CARDS.map((card) => {
             const a = state.accounts.find((x) => x.id === card.id);

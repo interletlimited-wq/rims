@@ -8,6 +8,7 @@ import { ArrowRight, Info, User, Building } from "lucide-react";
 const ACCOUNT_TYPES = [
   { id: "innovator", label: "Innovator / Researcher" },
   { id: "university", label: "University" },
+  { id: "tvet", label: "TVET" },
   { id: "government", label: "Government / STI" },
 ];
 
@@ -65,7 +66,7 @@ export default function Register() {
 
   return (
     <AuthLayout title="Create your account" subtitle="Join the national research & innovation ecosystem.">
-      <div className="grid grid-cols-3 gap-2 mb-6">
+      <div className="grid grid-cols-2 gap-2 mb-6">
         {ACCOUNT_TYPES.map((t) => (
           <button key={t.id} onClick={() => setType(t.id)}
             className={`rounded-lg border p-2.5 text-xs font-semibold transition ${type === t.id ? "border-navy bg-navy text-white" : "border-slate-200 text-slate-600 hover:border-slate-300"}`}>
@@ -118,6 +119,14 @@ export default function Register() {
       {type === "university" && (
         <div className="rounded-lg border border-slate-200 p-5 text-sm text-slate-600 space-y-3">
           <div className="flex items-start gap-2"><Info size={18} className="text-navy shrink-0 mt-0.5" /><p>Universities are onboarded by the <strong>Ministry of ICT &amp; National Guidance</strong>, which provisions a University Admin account.</p></div>
+          <div className="text-slate-500">Contact: <span className="font-medium">admin@moict.go.ug</span></div>
+          <Link to="/login" className="btn-outline">Go to Login</Link>
+        </div>
+      )}
+
+      {type === "tvet" && (
+        <div className="rounded-lg border border-slate-200 p-5 text-sm text-slate-600 space-y-3">
+          <div className="flex items-start gap-2"><Info size={18} className="text-navy shrink-0 mt-0.5" /><p>TVET institutions are onboarded by the <strong>Ministry of ICT &amp; National Guidance</strong>, which provisions a TVET Admin account.</p></div>
           <div className="text-slate-500">Contact: <span className="font-medium">admin@moict.go.ug</span></div>
           <Link to="/login" className="btn-outline">Go to Login</Link>
         </div>

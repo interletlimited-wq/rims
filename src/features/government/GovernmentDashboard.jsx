@@ -1,6 +1,6 @@
 import { useStore } from "../../store/store";
 import { PageHeader, StatCard, Status } from "../../components/ui";
-import { Landmark, Building2, Lightbulb, ClipboardCheck } from "lucide-react";
+import { Landmark, Building2, Wrench, Lightbulb } from "lucide-react";
 
 export default function GovernmentDashboard() {
   const { state } = useStore();
@@ -10,14 +10,14 @@ export default function GovernmentDashboard() {
     <div>
       <PageHeader
         title="Government / STI Dashboard"
-        subtitle="National coordination of the research & innovation ecosystem: regional hubs, innovator approvals and collaboration standards."
+        subtitle="National coordination of the research & innovation ecosystem: regional hubs, universities and TVETs, innovator approvals, and the national research & innovation programme."
       />
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
         <StatCard label="Regional Hubs" value={state.hubs.length} icon={Landmark} />
         <StatCard label="Universities" value={state.universities.length} icon={Building2} />
-        <StatCard label="Innovators" value={state.innovators.length} icon={Lightbulb} />
-        <StatCard label="Pending approvals" value={pending} icon={ClipboardCheck} tone="accent" />
+        <StatCard label="TVET institutions" value={state.tvets.length} icon={Wrench} />
+        <StatCard label="Innovators" value={state.innovators.length} icon={Lightbulb} tone="accent" />
       </div>
 
       <div className="card p-5">
@@ -47,7 +47,7 @@ export default function GovernmentDashboard() {
           </table>
         </div>
         <p className="text-xs text-muted mt-4">
-          Coordinating four regional hubs across Uganda. Figures read live from the platform data — register hubs, onboard universities, and configure collaboration standards from the sections in the left navigation.
+          Coordinating four regional hubs across Uganda, with {pending} innovator {pending === 1 ? "application" : "applications"} awaiting approval. Figures read live from the platform data - register hubs, onboard universities and TVETs, oversee the national research & innovation programme, and manage users and system settings from the sections in the left navigation.
         </p>
       </div>
     </div>

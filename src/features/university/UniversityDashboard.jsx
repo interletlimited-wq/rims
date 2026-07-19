@@ -48,7 +48,7 @@ export default function UniversityDashboard() {
             ))}
           </ul>
           <p className="text-xs text-muted mt-4">
-            The institution's academic hierarchy — colleges, schools and faculties, departments and programmes, with deans and heads assigned at each level.
+            The institution's academic hierarchy - colleges, schools and faculties, departments and programmes, with deans and heads assigned at each level.
           </p>
         </div>
       </div>

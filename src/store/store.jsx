@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useReducer } from "react";
 import { seed } from "../data/seed";
 import { uid } from "../lib/helpers";
 
-const STORAGE_KEY = "rims_demo_state_v2";
+const STORAGE_KEY = "rims_demo_state_v3";
 
 const loadInitial = () => {
   try {
@@ -18,6 +18,12 @@ function reducer(state, action) {
   switch (action.type) {
     case "SET_ROLE":
       return { ...state, role: action.role };
+
+    case "UPDATE_SETTINGS": {
+      // Merge a patch into one section of the settings object (System Settings module).
+      const settings = state.settings || {};
+      return { ...state, settings: { ...settings, [action.section]: { ...(settings[action.section] || {}), ...action.patch } } };
+    }
 
     case "RESET":
       return { ...structuredClone(seed), role: state.role, session: null };

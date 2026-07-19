@@ -16,7 +16,7 @@ export default function AcademicStructure() {
     <div>
       <PageHeader
         title="Academic Structure"
-        subtitle={`The academic hierarchy at ${uni.name} — colleges, schools and faculties, departments and programmes, with heads assigned at each level.`}
+        subtitle={`The academic hierarchy at ${uni.name} - colleges, schools and faculties, departments and programmes, with heads assigned at each level.`}
       />
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">

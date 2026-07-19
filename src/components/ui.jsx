@@ -1,7 +1,7 @@
 import { X } from "lucide-react";
 import { statusTreatment, statusLabel, TREATMENTS } from "../lib/status";
 
-// Non-status chips (types, counts, disciplines). Tinted, 2px radius — never a bright blue (11.4).
+// Non-status chips (types, counts, disciplines). Tinted, 2px radius - never a bright blue (11.4).
 const toneClasses = {
   success: "bg-success-bg text-success-text",
   green: "bg-success-bg text-success-text",

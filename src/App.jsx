@@ -16,6 +16,12 @@ import UniversityDashboard from "./features/university/UniversityDashboard";
 import AcademicStructure from "./features/university/AcademicStructure";
 import StaffCommittees from "./features/university/StaffCommittees";
 import Students from "./features/university/Students";
+import UserManagement from "./features/government/UserManagement";
+import SystemSettings from "./features/government/SystemSettings";
+import TvetDashboard from "./features/tvet/TvetDashboard";
+import TvetPrograms from "./features/tvet/TvetPrograms";
+import Trainees from "./features/tvet/Trainees";
+import ResearchInnovations from "./features/research/ResearchInnovations";
 import { InnovatorOverview, InnovatorProjects, InnovatorOpportunities } from "./features/innovator/InnovatorWorkspace";
 import ApplicationWizard from "./features/innovator/ApplicationWizard";
 import Chat from "./features/innovator/Chat";
@@ -31,8 +37,6 @@ import { HubOverview, HubMembers, HubMentorship, HubActivities, HubResources, Hu
 import ReceiverConsole from "./features/hub/ReceiverConsole";
 import CommitteeConsole from "./features/hub/CommitteeConsole";
 import ManagerDecision from "./features/hub/ManagerDecision";
-import ComingSoon from "./components/ComingSoon";
-import { FlaskConical } from "lucide-react";
 
 import { useStore } from "./store/store";
 
@@ -61,15 +65,20 @@ export default function App() {
       <Route path="/government/onboarding" element={<Shell><UniversityOnboarding /></Shell>} />
       <Route path="/government/approvals" element={<Shell><InnovatorApprovals /></Shell>} />
       <Route path="/government/standards" element={<Shell><CollaborationStandards /></Shell>} />
+      <Route path="/government/research" element={<Shell><ResearchInnovations /></Shell>} />
+      <Route path="/government/users" element={<Shell><UserManagement /></Shell>} />
+      <Route path="/government/settings" element={<Shell><SystemSettings /></Shell>} />
 
       <Route path="/university" element={<Shell><UniversityDashboard /></Shell>} />
       <Route path="/university/structure" element={<Shell><AcademicStructure /></Shell>} />
       <Route path="/university/staff" element={<Shell><StaffCommittees /></Shell>} />
       <Route path="/university/students" element={<Shell><Students /></Shell>} />
-      <Route path="/university/research" element={<Shell><ComingSoon title="Research & Innovations" icon={FlaskConical}
-        headline="Research & innovation pipeline"
-        lines={["Submit research proposals and route them through departmental, college and university committees for assessment.",
-                "Track each proposal from submission to approved, funded or published — with outcomes carried into the national ecosystem."]} /></Shell>} />
+      <Route path="/university/research" element={<Shell><ResearchInnovations /></Shell>} />
+
+      <Route path="/tvet" element={<Shell><TvetDashboard /></Shell>} />
+      <Route path="/tvet/programmes" element={<Shell><TvetPrograms /></Shell>} />
+      <Route path="/tvet/trainees" element={<Shell><Trainees /></Shell>} />
+      <Route path="/tvet/research" element={<Shell><ResearchInnovations /></Shell>} />
 
       <Route path="/innovator" element={<Shell><InnovatorOverview /></Shell>} />
       <Route path="/innovator/apply" element={<Shell><ApplicationWizard /></Shell>} />
